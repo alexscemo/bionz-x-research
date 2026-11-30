@@ -363,6 +363,7 @@ records = [
   "E4009",
   "E4010",
   "E4014",
+  "E4015",
   "E1939",
   "E1940",
   "E1941",
@@ -5911,6 +5912,13 @@ entities = ["qemu.avcam-map"]
 status = "verified-offline"
 text = "On av-cam.bin dd8f8d0c, S2A tags CDIAG and DBGCMD were re-baselined with no state change (both remain DECOMPILED). CDIAG: 37 tagged strings at 44 LDR/LDR.W + add(,pc) sites in 29 functions, every site passing r0=format to the 8-byte discard stub 0x63c26e94, so no downstream log sink is reachable in-image; only 27 of the 44 sites have string_ref rows (17 missing), strings 0x63f71365 and 0x63f7161e have zero references, and index function row 0x63a0f390 overextends past its body end 0x63a0f5fe (literal pool at 0x63a0f684, two tiny helpers 0x63a0f65c/0x63a0f674). DBGCMD: 89 tagged [ADF][DBGCMD] strings at 91 sites in 79 true handler entries, all BL 0x63c26e94; nine handlers are indexed 2 bytes late (e.g. true entry 0x6360b0b4 vs index 0x6360b0b6), proven by the adf console table at 0x6452aecc registered by 0x6360e04c (BL 0x636427f8) with rows 0x6452af88..0x6452bab0 and 75/79 handlers having a direct row. The same census finds 122 distinct [ADF][DBGCMD] strings at 136 sites, so 33 strings / 45 sites remain untagged (coverage gap, not promoted). No SPEC_READY claim: linked-VM binaries are absent and the sink is a discard stub."
 evidence = ["E4014"]
+
+[[claim]]
+id = "C4015"
+entities = ["qemu.avcam-map"]
+status = "verified-offline"
+text = "On av-cam.bin dd8f8d0c the Shard 2A DBGCMD string ledger is closed to the image surface: 122 distinct [ADF][DBGCMD] strings at 136 LDR+add(,pc) sites (every target an exact string start, zero absolute pointer words) in 101 true handler entries, all 136 sites loading r0 with the format pointer and BL 0x63c26e94 (the 8-byte discard stub), so no downstream log sink is reachable in-image; 97 handlers have a direct row in the adf console table 0x6452aecc and the only four without one are the same helpers/wrappers as E4014 (0x6360c71c, 0x6360cda8, 0x6360e26c, 0x6360e414). The 33 strings / 45 sites E4014 left untagged resolve to 28 handlers: 27 console commands (countq, ctime, eboot, ghsid, gmem, gmix, gzoom, rpinc, rpindc, sagclink, santi, secho, sfade, shon, shson, sint, slimit, smanlink, smix, source, spath, speak, srlmode, sshoe, ssreqp, strim, stype) plus the 0x6360e414 wrapper. Root cause: tools/research/avcam_image.extract_strings rejects any NUL-terminated run with a byte outside 0x20..0x7e, so all 33 (ending in a newline) are absent from string, string_ref and string_tag; the same measurement over data/rodata counts 21,112 accepted runs (exactly the index count), 4,022 lost runs, 2,988 of them tagged, 3,689 tag occurrences over 148 tags, and 83 tag tokens absent from the index denominator (not rebuilt in this PR; E4015 section 5). A second gap: string_ref has only 29 (function,string) rows for the 89 already-tagged DBGCMD strings (91 sites / 79 handlers). DBGCMD stays DECOMPILED (discard stub, linked-VM binaries absent); the full 136-site ledger is docs/avcam-map/dbgcmd-site-ledger.jsonl."
+evidence = ["E4015", "E4014"]
 
 [[claim]]
 id = "C6011"

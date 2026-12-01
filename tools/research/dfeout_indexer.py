@@ -116,7 +116,7 @@ def build_index(image_path: Path, avcam_db: Path, out_dir: Path) -> Path:
     # a second origin for accessor functions (object-held bases the scan misses).
     avcam_refs: dict[int, set[int]] = defaultdict(set)
     for fva, addr in mmio_rows:
-        if domains.page_of(addr) in domains.PAGE_BY_ADDR:
+        if domains.is_target(addr):
             avcam_refs[fva].add(addr)
 
     callers_of: dict[int, set[int]] = defaultdict(set)
@@ -145,8 +145,10 @@ def build_index(image_path: Path, avcam_db: Path, out_dir: Path) -> Path:
         if fva in avcam_refs:
             origins.append("avcam-mmio-ref")
         pages = sorted({domains.page_of(a) for a in addrs})
+        # Vote by distinct register, so several values written at one site (one row
+        # per object-base instance) count once.
         function_rows.append((
-            fva, func_size.get(fva, 0), domains.majority_domain(addrs), ",".join(origins),
+            fva, func_size.get(fva, 0), domains.majority_domain(sorted(set(addrs))), ",".join(origins),
             ",".join(_hx(p) for p in pages),
             sum(1 for s in fs if s.kind == "read"), sum(1 for s in fs if s.kind == "write"),
             sum(1 for s in fs if s.kind == "base"),

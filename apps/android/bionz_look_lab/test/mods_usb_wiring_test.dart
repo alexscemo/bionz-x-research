@@ -113,10 +113,7 @@ Future<ModsController> _pumpSetup(
   tester.view.physicalSize = const Size(393, 852);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  final controller = ModsController(
-    UsbModsBridge(),
-    loadCatalog: () async => const ModsCatalog([]),
-  );
+  final controller = ModsController(UsbModsBridge());
   addTearDown(controller.dispose);
   await tester.pumpWidget(
     MaterialApp(
@@ -143,9 +140,22 @@ Future<void> _tapKey(WidgetTester tester, String key) async {
 Future<void> _tapDetect(WidgetTester tester) =>
     _tapKey(tester, 'modsCheckCamera');
 
+/// The camera card, in the "How it works" sheet.
+Future<void> _openCard(WidgetTester tester) => _tapKey(tester, 'modsHelp');
+
+/// Closes the sheet, back to the page and its bar.
+Future<void> _closeCard(WidgetTester tester) async {
+  await tester.tapAt(const Offset(10, 10));
+  await tester.pumpAndSettle();
+}
+
 /// The camera card's "Technical details" fold.
-Future<void> _openDetails(WidgetTester tester) =>
-    _tapKey(tester, 'modsTechDetails');
+Future<void> _openDetails(WidgetTester tester) async {
+  if (find.byKey(const ValueKey('modsHelpSheet')).evaluate().isEmpty) {
+    await _openCard(tester);
+  }
+  await _tapKey(tester, 'modsTechDetails');
+}
 
 void main() {
   group('detectCameraMap is the Mac\'s detect_camera()', () {
@@ -264,6 +274,10 @@ void main() {
       expect(native.calls, [
         'peekCamera',
       ], reason: 'opening the tab reads nothing');
+      // Nothing to check without a camera: the bar waits.
+      expect(find.byKey(const ValueKey('modsCheckCamera')), findsNothing);
+      expect(find.text('Plug in the camera to install.'), findsOneWidget);
+      await _openCard(tester);
       expect(find.text('Plug in your camera'), findsOneWidget);
       expect(
         find.text(
@@ -277,9 +291,6 @@ void main() {
         find.textContaining('Never accept: it would erase your photos.'),
         findsOneWidget,
       );
-      // Nothing to check without a camera: the bar waits.
-      expect(find.byKey(const ValueKey('modsCheckCamera')), findsNothing);
-      expect(find.text('Check the camera first.'), findsOneWidget);
       expect(find.textContaining('Check done.'), findsNothing);
     });
 
@@ -289,17 +300,21 @@ void main() {
         _read(staged: ['MenuTouchFull.mod']),
       );
       await _pumpSetup(tester, native);
+      expect(find.byKey(const ValueKey('modsAndroidWarning')), findsOneWidget);
+      await _openCard(tester);
       expect(find.text('Camera plugged in'), findsOneWidget);
       expect(find.text('Tap Check the camera.'), findsOneWidget);
       expect(find.byKey(const ValueKey('usbSafetyReminder')), findsOneWidget);
       await _openDetails(tester);
       expect(find.text('Plugged in'), findsOneWidget);
       expect(find.text('Not checked yet'), findsNothing);
+      await _closeCard(tester);
 
       await _tapDetect(tester);
       expect(native.calls, ['peekCamera', 'scanCamera']);
-      expect(find.text('ILCE-6400 is ready: choose your mods'), findsOneWidget);
-      expect(find.text('On the camera now: MenuTouchFull.mod'), findsOneWidget);
+      await _openCard(tester);
+      expect(find.text('A6400 is ready: choose your mods'), findsOneWidget);
+      expect(find.text('On the camera now: Touch menus'), findsOneWidget);
       expect(
         find.text('Check done. You can unplug the camera, or install mods.'),
         findsOneWidget,
@@ -342,7 +357,8 @@ void main() {
       );
       await _pumpSetup(tester, native);
       await _tapDetect(tester);
-      expect(find.text('ILCE-6400 is ready'), findsOneWidget);
+      await _openCard(tester);
+      expect(find.text('A6400 is ready'), findsOneWidget);
       await _openDetails(tester);
       expect(find.text('Running'), findsOneWidget);
     });
@@ -383,8 +399,12 @@ void main() {
       );
       await _pumpSetup(tester, native, language: 'fr');
       await _tapDetect(tester);
+      // Said on the page itself, before the list.
       expect(
-        find.text("Éjectez d'abord la carte de l'appareil"),
+        find.descendant(
+          of: find.byKey(const ValueKey('modsCardMounted')),
+          matching: find.text("Éjectez d'abord la carte de l'appareil"),
+        ),
         findsOneWidget,
       );
       expect(
@@ -401,7 +421,6 @@ void main() {
       );
       await _pumpSetup(tester, native);
       await _tapDetect(tester);
-      expect(find.text('Camera plugged in'), findsOneWidget);
       expect(
         find.text(
           'USB access was refused. Unplug the camera, plug it back in, and '
@@ -410,16 +429,25 @@ void main() {
         findsOneWidget,
       );
       expect(find.byKey(const ValueKey('modsCheckCamera')), findsOneWidget);
+      await _openCard(tester);
+      expect(find.text('Camera plugged in'), findsOneWidget);
     });
 
     testWidgets('the debugger does not answer', (tester) async {
       final native = _FakeNative(_stage('not_read'), _read(debugger: false));
       await _pumpSetup(tester, native, language: 'fr');
       await _tapDetect(tester);
+      // On the page: the short notice; in "Comment ça marche": all of it.
       expect(
-        find.text("ILCE-6400\u00a0: une préparation unique d'abord"),
+        find.descendant(
+          of: find.byKey(const ValueKey('modsNeedsSetup')),
+          matching: find.text(
+            "A6400\u00a0: d'abord une préparation unique, sur ordinateur",
+          ),
+        ),
         findsOneWidget,
       );
+      await _openCard(tester);
       expect(
         find.text(
           "Préparation sur ordinateur déjà faite sur cet appareil\u00a0? "
@@ -428,10 +456,7 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(
-        find.textContaining('Vos photos seraient effacées'),
-        findsOneWidget,
-      );
+      expect(find.textContaining('vos photos seraient effacées'), findsWidgets);
       expect(
         find.text(
           "Vérification terminée. Vous pouvez débrancher l'appareil, ou "
@@ -450,7 +475,7 @@ void main() {
     ) async {
       final native = _FakeNative(_stage('no_camera'));
       await _pumpSetup(tester, native);
-      expect(find.text('Plug in your camera'), findsOneWidget);
+      expect(find.byKey(const ValueKey('chipNotPlugged')), findsOneWidget);
 
       native.peek = _stage('not_read');
       await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
@@ -462,7 +487,8 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(native.calls, ['peekCamera', 'peekCamera']);
-      expect(find.text('Camera plugged in'), findsOneWidget);
+      expect(find.byKey(const ValueKey('chipPlugged')), findsOneWidget);
+      expect(find.byKey(const ValueKey('modsCheckCamera')), findsOneWidget);
     });
   });
 }

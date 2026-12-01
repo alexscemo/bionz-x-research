@@ -271,9 +271,13 @@
       "address": "0xfc0a0000",
       "offset": "0x000",
       "reads": 0,
-      "writes": 1,
-      "functions": 1,
-      "constant_values": [],
+      "writes": 4,
+      "functions": 2,
+      "constant_values": [
+        "0x00000400",
+        "0x00000800",
+        "0x00800000"
+      ],
       "state": "UNMAPPED",
       "evidence": []
     },
@@ -281,8 +285,8 @@
       "address": "0xfc0a0004",
       "offset": "0x004",
       "reads": 0,
-      "writes": 1,
-      "functions": 1,
+      "writes": 2,
+      "functions": 2,
       "constant_values": [],
       "state": "UNMAPPED",
       "evidence": []

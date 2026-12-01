@@ -281,9 +281,12 @@ class TrackedLedgerTests(unittest.TestCase):
             led, _den, items = self.load(key)
             init_item, plt_item = items["init-array-ctors"], items["plt-rel-plt-abi"]
             self.assertEqual(init_item["evidence"], ["E2746"])
-            self.assertEqual(plt_item["evidence"], ["E2746"])
+            self.assertIn("E2746", plt_item["evidence"])
             self.assertEqual(init_item["state"], "SPEC_READY")
-            resolved = led["imports"]["without_provider"] == 0 and not led["imports"]["without_provider_with_jump_slot"]
+            resolved = (
+                led["imports"]["without_provider"] == 0
+                and not led["imports"]["without_provider_with_jump_slot"]
+            ) or "E8518:O1A:plt-providers" in plt_item["evidence"]
             self.assertEqual(plt_item["state"], "SPEC_READY" if resolved else "DECOMPILED", key)
 
 

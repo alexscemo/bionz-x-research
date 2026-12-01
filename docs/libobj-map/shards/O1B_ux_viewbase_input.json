@@ -854,16 +854,16 @@
       "vaddr": "0x003edab4",
       "size": 212,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
     },
     {
       "symbol": "_ZN8ViewBaseC2EP11ViewManager",
       "vaddr": "0x003edbac",
       "size": 208,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
     },
     {
       "symbol": "_ZN8ViewBase4MainEPiS0_",
@@ -1604,16 +1604,16 @@
       "vaddr": "0x004130f8",
       "size": 208,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBaseC2Ev",
       "vaddr": "0x00413280",
       "size": 184,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase20sendLocalEventToSelfEmP5Event",
@@ -2968,16 +2968,16 @@
       "vaddr": "0x005ed5e0",
       "size": 52,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
     },
     {
       "symbol": "_ZN2ux6wgtsys6WidgetC1Ev",
       "vaddr": "0x005ed624",
       "size": 172,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
     },
     {
       "symbol": "_ZN2ux6wgtsys6Widget9setParentERNS0_10WidgetBaseE",
@@ -3818,9 +3818,10 @@
       "tag": "WRPPR_INPUT",
       "occurrences": 15,
       "sample_vaddr": "0x00faec89",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8516"
       ]
     },
     {

@@ -27,6 +27,11 @@ class PhoneModsController extends ChangeNotifier {
   /// The camera the last read found ([noteCameraRead]): its build.
   CameraFacts? camera;
 
+  /// The build chosen at the top of the Mods tab (the one the last read
+  /// found, or one the owner picked); null when none is known. Set while
+  /// building, before anything is read: setting it does not notify.
+  String? chosenBuild;
+
   /// The mods switched on (catalog ids and `custom:<file>`).
   final Set<String> selected = {};
 
@@ -100,21 +105,25 @@ class PhoneModsController extends ChangeNotifier {
     _lastStaged = null;
   }
 
-  /// The build the phone may send files for: the target's one build, or the
-  /// one the last read found on this camera; null before a read or when the
-  /// build is unknown (never guessed).
+  /// The build the phone may send files for: the target's one build, the
+  /// one chosen ([chosenBuild]), or the one the last read found on this
+  /// camera; null before either or when the build is unknown (never
+  /// guessed).
   String? get build {
     final t = target;
     if (t == null) return null;
+    final chosen = chosenBuild;
+    if (chosen != null) return t.resolve(chosen);
     final c = camera;
     return t.resolve(c != null && c.target == t.targetId ? c.build : null);
   }
 
-  /// The camera was read for this target, whatever its build turned out.
+  /// A build was chosen, or the camera was read for this target, whatever
+  /// its build turned out.
   bool get buildRead {
     final t = target;
     final c = camera;
-    if (t == null || !t.buildProbe) return true;
+    if (t == null || !t.buildProbe || chosenBuild != null) return true;
     return c != null &&
         c.target == t.targetId &&
         (c.buildStatus == BuildStatus.known ||

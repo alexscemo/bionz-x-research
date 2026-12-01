@@ -8,7 +8,7 @@ title = "CXD90045 multi-device platform"
 scope = """
 Thirteen official updaters, nine kernels, command tables, IPC and call graphs, update-chain integrity, firmware signatures, additional bodies (ILCE-7RM4A, ILCE-7M3, ILCE-7RM3A QEMU profile) and the project checkpoint inventory."""
 evidence_span = "see record index"
-reviewed = "2026-11-30"
+reviewed = "2026-12-01"
 records = [
   "notes/README.md",
   "notes/a6100-picture-profiles.md",
@@ -22,6 +22,7 @@ records = [
   "0678-ilce-7rm4a-usb-pids-are-bk4-preset-units.md",
   "0789-ilce-7m3-host-usb-identity-and-pmbp-lun.md",
   "E0809",
+  "E0811",
   "E0663",
   "E0666",
   "cross_model/aes-key-blocks.tsv",
@@ -211,6 +212,20 @@ text = "On firmware 4.04 the ILCE-7M3's host-visible PID follows Setup > USB Con
 evidence = ["E0809", "E0789:ilce-7m3"]
 
 [[claim]]
+id = "C19"
+entities = ["platform.ilce7m3"]
+status = "verified-physical"
+text = "On the owner's ILCE-7M3 4.04, Jiritsu MOUNT 00 00, SET_FILE_PATH and SET_FILE2 of /tmp/jiritsu/libJit.so made the firmware load the library, and its DT_INIT constructor (vfork, setsid, close fds, execve /bin/sh -c) started a uid 0 worker that kept running after the host deleted libJit.so with FILE_DELETE2; im.elf stayed alive. The worker mounted its own tmpfs on /tmp_bt (size 3m) and exchanged files with the host through GET_FILE2 and FILE_DELETE2 with ../../tmp_bt names; it read 14 nflasha partitions and the first MiB of nflasha read-only, each verified by on-camera chunk SHA-1, a three-point re-read and an on-camera whole-partition SHA-256 (15/15), never reading nflasha2, 11, 12 or 23. /etc/ld.so.preload stayed absent and the nine top-level /setting files kept their SHA-256; the only NAND effects are libJit.so written to and deleted from nflasha6 and libJiritsu's /tmp/jiritsu entry on nflasha10. MemFree was 1,224 kB. Whether the constructor ran in im.elf is inferred from E0808."
+evidence = ["E0811", "E0808"]
+
+[[claim]]
+id = "C20"
+entities = ["platform.ilce7m3"]
+status = "verified-physical"
+text = "The owner's ILCE-7M3 4.04 nflasha3 (/system), nflasha5 (/wbi), nflasha7 (/) and nflasha15 (/usr) equal the 4.04 updater partition images byte for byte, followed only by zero bytes up to the partition size, so the images the sony-a7m3 QEMU machine boots are the camera's."
+evidence = ["E0811"]
+
+[[claim]]
 id = "R01"
 entities = ["platform.ipc-graph"]
 status = "retracted"
@@ -225,6 +240,13 @@ title = "macOS automounts a camera's SD LUNs read-write"
 effect = "On connection in Mass Storage or Auto, macOS mounted both ILCE-7M3 exFAT SD LUNs read-write before any command ran; only the read-only PMBP LUN was mounted read-only."
 rule = "For host-side read-only sessions remove the SD cards before connecting, or unmount their partitions first, and check partitions (diskN s1), not only whole disks."
 evidence = ["E0809"]
+
+[[hazard]]
+id = "H02"
+title = "The USB-debugger preload route does not apply to the ILCE-7M3"
+effect = "tools/setup_usb_debugger.py --check-only entered Senser on an ILCE-7M3 4.04, then readFile('/etc/ld.so.preload') failed with Senser file-control error 128; the camera answered the debugger's vendor SCSI command with sense 0x5/0x20/0x00 (no native debugger), and the body is not a qualified debugger target."
+rule = "Do not install a preload or debugger module on the ILCE-7M3; for in-camera reads use the Jiritsu SET_FILE2 RAM route of E0811 with per-command owner approval."
+evidence = ["E0811"]
 
 [[frontier]]
 id = "F01"

@@ -31,6 +31,8 @@ for optional_mod in (
     ROOT / "mods" / "rear_lcd_60fps" / "RearLcd60fps.mod",
     ROOT / "mods" / "open_gate" / "OpenGateSensor.mod",
     ROOT / "mods" / "open_gate" / "OpenGate32.mod",
+    # One package for both catalog targets (ilce_6400 and ilce_6400a).
+    ROOT / "mods" / "wifisync" / "WiFiSync.mod",
 ):
     if optional_mod.is_file():
         datas.append((str(optional_mod), "bundled_mods"))

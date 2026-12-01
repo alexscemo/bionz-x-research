@@ -17,6 +17,25 @@ from .tools_bundle import (
 
 MAX_ACTIVE_RUNTIME_MODS = 12
 
+# WiFiSync is one package for every body it has a camera profile for
+# (mods/wifisync/README.md, "Camera profiles"): the same file and texts on each target.
+_WIFISYNC_SUMMARY = (
+    "Sends your photos to the phone over Wi-Fi: a 5 GHz access point on the camera serves "
+    "new .JPG / .ARW files in the background (port 8765)."
+)
+_WIFISYNC_DETAILS = (
+    "One SMOD v2 package for the ILCE-6400 2.00 (builds 8.2.5.7 and 8.2.6.0), ILCE-6400A 1.01, "
+    "ILCE-6100 and ILCE-7RM3A: at ON it picks the camera profile that matches the body and its "
+    "libraries, and refuses ON on any other. Reads the card read-only; E:\\mods\\wifisync.cfg "
+    "sets the network name, password and channel."
+)
+_WIFISYNC_WARNING = (
+    "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg "
+    "on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos."
+)
+_WIFISYNC_PATHS = ("bundled_mods/WiFiSync.mod", "mods/wifisync/WiFiSync.mod")
+_WIFISYNC_BUILD_GLOBS = ("artifacts/tests/wifisync-build/WiFiSync.mod",)
+
 
 @dataclass(frozen=True)
 class BuiltinModSpec:
@@ -161,6 +180,19 @@ BUILTIN_RUNTIME_MODS: tuple[BuiltinModSpec, ...] = (
             "3240x2160 3:2). Verify Sensor Stage first."
         ),
     ),
+    BuiltinModSpec(
+        id="wifisync",
+        title="WiFiSync (Wi-Fi Photo Transfer)",
+        filename="WiFiSync.mod",
+        summary=_WIFISYNC_SUMMARY,
+        details=_WIFISYNC_DETAILS,
+        status="usable",
+        target_note="ILCE-6400 (FW 2.00) · Tried on a real ILCE-6400 (8.2.5.7)",
+        candidate_paths=_WIFISYNC_PATHS,
+        artifact_globs=_WIFISYNC_BUILD_GLOBS,
+        requires_ack=True,
+        warning=_WIFISYNC_WARNING,
+    ),
 )
 
 SUPPORTED_CATALOG_TARGETS: tuple[str, ...] = ("ilce_6400", "ilce_6400a")
@@ -288,6 +320,19 @@ BUILTIN_RUNTIME_MODS_ILCE6400A: tuple[BuiltinModSpec, ...] = (
             "Emulator-verified. Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2) and restores stock on OFF. "
             "Verify Sensor Stage first."
         ),
+    ),
+    BuiltinModSpec(
+        id="wifisync",
+        title="WiFiSync (Wi-Fi Photo Transfer)",
+        filename="WiFiSync.mod",
+        summary=_WIFISYNC_SUMMARY,
+        details=_WIFISYNC_DETAILS,
+        status="usable",
+        target_note="ILCE-6400A (FW 1.01) · QEMU/Unicorn Verified",
+        candidate_paths=_WIFISYNC_PATHS,
+        artifact_globs=_WIFISYNC_BUILD_GLOBS,
+        requires_ack=True,
+        warning=_WIFISYNC_WARNING,
     ),
     BuiltinModSpec(
         id="open_gate_5400_test",

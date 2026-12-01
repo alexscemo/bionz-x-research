@@ -1602,11 +1602,157 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modsTitle => 'Mods';
 
   @override
-  String get modsSubtitle =>
-      'Ajoutez des fonctions à votre appareil, depuis le téléphone';
+  String get modsHelpTitle => 'Comment ça marche';
 
   @override
-  String get modsSectionGuides => 'Aide';
+  String get modsHowTo => 'Comment faire';
+
+  @override
+  String get modsChooseTitle => 'Votre appareil';
+
+  @override
+  String get modsChooseIntro =>
+      'Les mods affichés suivent l\'appareil et la version choisis ici. Quand un appareil est branché et vérifié, le téléphone le choisit pour vous.';
+
+  @override
+  String modsChooseVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String modsChooseSameMenu(String firmware) {
+    return 'Les deux versions affichent le firmware $firmware dans le menu de l\'appareil. Pour connaître la vôtre, branchez l\'appareil et vérifiez-le.';
+  }
+
+  @override
+  String get modsChooseOthers => 'Pas encore de mods';
+
+  @override
+  String get modsUnknownVersion => 'version inconnue';
+
+  @override
+  String get modsTabUntilOff => 'Jusqu\'à l\'extinction';
+
+  @override
+  String modsAvailableTitle(String model) {
+    return 'Disponibles pour votre $model';
+  }
+
+  @override
+  String get modsAvailableNote =>
+      'Ils s\'effacent quand vous éteignez l\'appareil. Vous les remettez en un geste.';
+
+  @override
+  String modsNotYetTitle(String model) {
+    return 'Pas encore pour votre $model';
+  }
+
+  @override
+  String modsTriedReal(String model) {
+    return 'Essayé sur un vrai $model';
+  }
+
+  @override
+  String get modsTriedSimulation => 'Essayé en simulation seulement';
+
+  @override
+  String modsOnlyBuilds(String builds) {
+    return 'Seulement pour la version $builds. Le téléphone vérifie la version de votre appareil avant l\'envoi.';
+  }
+
+  @override
+  String modsWhyOtherBuild(String builds, String build) {
+    return 'Existe pour la version $builds, pas encore pour votre version $build.';
+  }
+
+  @override
+  String modsWhyOtherBody(
+    String other,
+    String otherVowel,
+    String model,
+    String modelVowel,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(otherVowel, {
+      'yes': 'l\'',
+      'other': 'le ',
+    });
+    String _temp1 = intl.Intl.selectLogic(modelVowel, {
+      'yes': 'l\'',
+      'other': 'le ',
+    });
+    return 'Existe pour $_temp0$other, pas encore pour $_temp1$model.';
+  }
+
+  @override
+  String modsWhyNotMade(String model) {
+    return 'Pas encore fait pour votre $model.';
+  }
+
+  @override
+  String get modsWhyKeepsSetting =>
+      'Garde un réglage dans l\'appareil après l\'extinction : pas encore proposé sur le téléphone.';
+
+  @override
+  String modsWhyUnknownBuild(String builds) {
+    return 'Fait pour la version $builds : le téléphone n\'a pas reconnu celle de votre appareil.';
+  }
+
+  @override
+  String get modsWhyMissingFile =>
+      'Ce fichier manque dans cette version de l\'app : mettez l\'app à jour.';
+
+  @override
+  String modsWhyNotOnPhone(String model) {
+    return 'Pas encore sur le téléphone pour votre $model.';
+  }
+
+  @override
+  String modsNoneForModel(String model) {
+    return 'Pas encore de mods pour votre $model';
+  }
+
+  @override
+  String get modsNoneForCamera => 'Pas encore de mods pour cet appareil';
+
+  @override
+  String modsNoneBody(String models) {
+    return 'Pour l\'instant, les mods existent pour : $models.';
+  }
+
+  @override
+  String get modsOwnTitle => 'Ajouter mon propre fichier .mod';
+
+  @override
+  String modsOwnFor(String camera) {
+    return 'Seulement un fichier fait pour votre $camera.';
+  }
+
+  @override
+  String get modsOwnChoose => 'Choisir';
+
+  @override
+  String phoneModsInstallOn(int count, String model, String vowel) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count mods ',
+      one: '1 mod ',
+      zero: '',
+    );
+    String _temp1 = intl.Intl.selectLogic(vowel, {
+      'yes': 'l\'',
+      'other': 'le ',
+    });
+    return 'Installer ${_temp0}sur $_temp1$model';
+  }
+
+  @override
+  String get modsNoteOffline => 'Branchez l\'appareil pour installer.';
+
+  @override
+  String modsNoteOtherCamera(String camera) {
+    return 'Branché : $camera. Choisissez-le en haut pour installer.';
+  }
 
   @override
   String get modsSafeTitle => 'Sûr par défaut';
@@ -1648,12 +1794,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String modsStateFound(String model) {
-    return '$model : une préparation unique d\'abord';
+    return '$model : d\'abord une préparation unique, sur ordinateur';
   }
 
   @override
   String get modsStateFoundHint =>
-      'Elle se fait une fois, depuis un ordinateur. Ensuite, les mods s\'installent depuis le téléphone.';
+      'Elle se fait une fois, avec le Mod Manager sur un ordinateur. Ensuite, les mods s\'installent depuis ce téléphone.';
 
   @override
   String get modsNextFound =>
@@ -1738,9 +1884,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Fermez puis rouvrez l\'app, puis rebranchez l\'appareil.\nSi cela se répète, installez les mods avec le Mod Manager sur un ordinateur.';
 
   @override
-  String get modsNextStep => 'Étape suivante';
-
-  @override
   String get modsComputerTitle => 'Préparation unique, sur ordinateur';
 
   @override
@@ -1776,7 +1919,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get usbSafetyFormatShort =>
-      'Rappel : si Android propose de « configurer » la carte de l\'appareil, refusez. Vos photos seraient effacées.';
+      'Si Android vous propose de « configurer » la carte, refusez : vos photos seraient effacées.';
 
   @override
   String get usbSafetyAdapter =>
@@ -1924,20 +2067,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get modsRuntimeTitle => 'Choisissez vos mods';
-
-  @override
-  String get modsBadgeMemory => 'Jusqu\'à l\'extinction';
-
-  @override
-  String get modsRuntimeNote =>
-      'Ils s\'effacent quand vous éteignez l\'appareil : réinstallez-les la fois suivante.';
-
-  @override
-  String get modsTickToInstall =>
-      'Cochez ce que vous voulez, puis touchez Installer en bas.';
-
-  @override
   String modsForTarget(String model, String firmware, int count) {
     return 'Pour $model, firmware $firmware. Jusqu\'à $count mods actifs à la fois.';
   }
@@ -1952,10 +2081,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Textes exacts du Mod Manager de l\'ordinateur, traduits, avec l\'original anglais.';
 
   @override
-  String get modsBadgeRecommended => 'Recommandé';
-
-  @override
-  String get modsStatusVerified => 'Testé sur un appareil';
+  String get modsStatusVerified => 'Essayé sur un vrai appareil';
 
   @override
   String get modsStatusUsable => 'Fonctionne, moins testé';
@@ -1964,70 +2090,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modsStatusExperimental => 'Expérimental';
 
   @override
-  String get modsStatusSimulation => 'Testé seulement en simulation';
-
-  @override
-  String get modsStatusCustom => 'Votre fichier';
+  String get modsStatusSimulation => 'Essayé en simulation seulement';
 
   @override
   String get modsWorksWith => 'Compatible avec';
 
   @override
-  String get phoneModsNotForCamera =>
-      'Pas encore disponible pour votre appareil';
-
-  @override
-  String phoneModsNoFileYet(String firmware, String build) {
-    return 'Aucun fichier n\'existe encore pour la version de votre appareil (firmware $firmware, version interne $build).';
-  }
-
-  @override
-  String phoneModsNoFileModel(String model, String firmware) {
-    return 'Aucun fichier n\'existe encore pour l\'$model (firmware $firmware).';
-  }
-
-  @override
-  String get modsComputerOnly => 'Sur ordinateur seulement, pour l\'instant';
-
-  @override
-  String get phoneModsComputerOnlyWhy =>
-      'Il peut laisser un changement enregistré dans l\'appareil, et le téléphone n\'installe que ce qu\'un redémarrage efface.';
-
-  @override
-  String get phoneModsNotInBuild => 'Absent de cette version de l\'app';
-
-  @override
-  String get phoneModsNotInBuildWhy =>
-      'Cette version de l\'app a été construite sans le fichier de ce mod.';
-
-  @override
-  String phoneModsOtherBody(String model, String firmware, String build) {
-    return 'Le téléphone n\'a de fichiers de mods que pour l\'$model (firmware $firmware, version interne $build).';
-  }
-
-  @override
-  String phoneModsBuildsBeforeRead(String builds) {
-    return 'Fait pour la version interne $builds : le téléphone vérifie la version de votre appareil avant de l\'envoyer.';
-  }
-
-  @override
-  String get phoneModsUnknownBuild =>
-      'Le téléphone n\'a pas pu reconnaître la version interne de votre appareil : il n\'envoie aucun fichier fait pour une seule version.';
-
-  @override
   String phoneModsNoLoader(String model) {
-    return 'Installez-le depuis un ordinateur pour l\'instant : le téléphone ne sait pas encore installer de mods sur l\'$model.';
-  }
-
-  @override
-  String modsNotAvailableGroup(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count autres mods, pas disponibles depuis ce téléphone',
-      one: '1 autre mod, pas disponible depuis ce téléphone',
-    );
-    return '$_temp0';
+    return 'Le téléphone ne sait pas encore installer de mods sur votre $model. Pour l\'instant, passez par un ordinateur.';
   }
 
   @override
@@ -2052,12 +2122,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get modsDetailTested => 'Niveau de test';
-
-  @override
-  String get modsDetailWhere => 'Où l\'installer';
-
-  @override
-  String get modsDetailOnPhone => 'Installable depuis ce téléphone';
 
   @override
   String get modsDetailPowerOff =>
@@ -2089,19 +2153,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modsMacStatus => 'Statut';
 
   @override
-  String get modsMacIfMissing => 'Si absent';
-
-  @override
   String get modsFile => 'Fichier';
 
   @override
   String get modsPersistence => 'Durée';
-
-  @override
-  String get modsPhoneFile => 'Fichier du téléphone';
-
-  @override
-  String get modsPhoneNote => 'Note de l\'app';
 
   @override
   String get modsInEnglish => 'Texte original (anglais)';
@@ -2110,36 +2165,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get modsMacSays => 'Sur l\'ordinateur :';
 
   @override
-  String modsUndoable(String restore) {
-    return 'Annulable depuis l\'ordinateur : $restore.';
-  }
-
-  @override
-  String get phoneModsCustomTitle => 'Vos fichiers .mod (avancé)';
-
-  @override
-  String get phoneModsCustomIntro =>
-      'Pour un mod qu\'on vous a envoyé, ou que vous avez compilé vous-même.';
-
-  @override
-  String phoneModsCustomNote(String model, String firmware, String build) {
-    return 'Un fichier .mod ne dit pas pour quel appareil il a été fait : n\'ajoutez que des fichiers faits pour votre $model, firmware $firmware (version interne $build).';
-  }
-
-  @override
-  String phoneModsCustomNoteModel(String model, String firmware) {
-    return 'Un fichier .mod ne dit pas pour quel appareil il a été fait : n\'ajoutez que des fichiers faits pour votre $model, firmware $firmware.';
-  }
-
-  @override
   String get phoneModsNotOfficial => 'Hors version officielle';
-
-  @override
-  String get phoneModsAddCustom => 'Ajouter un fichier .mod';
-
-  @override
-  String get phoneModsAddCustomHelp =>
-      'Choisissez-le sur votre téléphone. L\'app le vérifie comme l\'ordinateur avant tout envoi.';
 
   @override
   String phoneModsCustomSummary(String size) {
@@ -2195,75 +2221,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pas de sélecteur de fichiers sur ce téléphone.';
 
   @override
-  String get modsTweaksTitle => 'Changements permanents';
-
-  @override
-  String get modsBadgePermanent => 'Reste après l\'extinction';
-
-  @override
-  String get modsTweaksIntro =>
-      'Ils restent dans l\'appareil après l\'extinction. Ils se font, et s\'annulent, depuis un ordinateur seulement.';
-
-  @override
-  String get modsTweaksComputerOnly => 'Sur ordinateur';
-
-  @override
-  String get modsPermWhyTitle => 'Pourquoi pas depuis le téléphone';
-
-  @override
-  String get modsPermWhy =>
-      'Le téléphone n\'installe que ce qu\'un redémarrage efface. Ces changements restent dans les réglages enregistrés de l\'appareil : ils se font avec le Mod Manager de l\'ordinateur, qui garde la liste de ce qu\'il a changé pour pouvoir l\'annuler.';
-
-  @override
-  String get modsPermHowTitle => 'Comment faire sur l\'ordinateur';
-
-  @override
-  String modsPermStepConnect(String guided, String connect) {
-    return 'Branchez l\'appareil à l\'ordinateur et ouvrez le Mod Manager. Il s\'ouvre sur « $guided » ; l\'étape 1, « $connect », dit quoi régler sur l\'appareil.';
-  }
-
-  @override
-  String modsPermStepAdvanced(String safe, String advanced, String tab) {
-    return 'Dans la colonne de gauche, sous « $safe », cochez « $advanced ». Ouvrez ensuite « $tab ».';
-  }
-
-  @override
-  String modsPermStepSwitch(String section, String install) {
-    return 'Dans « $section », activez les ajustements voulus, puis cliquez sur « $install » en bas de la fenêtre.';
-  }
-
-  @override
-  String modsPermStepConfirm(String title, String check, String button) {
-    return 'La fenêtre « $title » liste chaque changement enregistré dans l\'appareil. Cochez « $check », puis cliquez sur « $button ».';
-  }
-
-  @override
-  String modsPermFirstTime(String setup) {
-    return 'Si des mods sont aussi activés et que la préparation unique n\'a jamais été faite sur cet appareil, cette fenêtre liste aussi « $setup » : l\'ordinateur vous demande alors de redémarrer l\'appareil une fois.';
-  }
-
-  @override
-  String modsPermShortcut(
-    String tweak,
-    String guided,
-    String preset,
-    String install,
-    String recommended,
-  ) {
-    return 'Le plus simple, pour « $tweak » : dans « $guided », étape 2, choisissez « $preset », cliquez sur « $install », puis confirmez. Cela installe aussi les mods « $recommended ».';
-  }
-
-  @override
-  String modsPermUndo(
-    String guided,
-    String section,
-    String undoLast,
-    String restore,
-  ) {
-    return 'Pour annuler, appareil branché à l\'ordinateur : dans « $guided », « $section », cliquez sur « $undoLast » ou « $restore », puis éteignez et rallumez l\'appareil.';
-  }
-
-  @override
   String get phoneModsIntro =>
       'Décochez un mod pour le retirer de l\'appareil.';
 
@@ -2278,27 +2235,14 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String phoneModsInstallSelected(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Installer $count mods',
-      one: 'Installer 1 mod',
-      zero: 'Installer',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get phoneModsNeedsScan => 'Vérifiez d\'abord l\'appareil.';
 
   @override
   String get phoneModsReadyNote =>
-      'Prêt. Rien n\'est écrit avant votre confirmation.';
+      'Rien n\'est écrit avant votre confirmation.';
 
   @override
-  String get phoneModsNoneSelected =>
-      'Cochez au moins un mod. Pour tout enlever, éteignez simplement l\'appareil.';
+  String get phoneModsNoneSelected => 'Cochez au moins un mod.';
 
   @override
   String phoneModsBlockedNote(String reason) {
@@ -2482,7 +2426,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get installReceiptSaved =>
-      'Un compte rendu de l\'installation est gardé sur le téléphone. Pour l\'envoyer vers un ordinateur : Détails techniques, Partager les comptes rendus.';
+      'Un compte rendu de l\'installation est gardé sur le téléphone. Pour l\'envoyer vers un ordinateur : Comment ça marche, Détails techniques, Partager les comptes rendus.';
 
   @override
   String get phoneModsBlockedTitle => 'Installation impossible pour l\'instant';
@@ -2740,7 +2684,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get modWarnOpenGateSensor =>
-      'Testé seulement en simulation pour l\'instant. Essayez cette étape avant la version complète. Un seul mod Open Gate à la fois.';
+      'Essayé en simulation seulement pour l\'instant. Essayez cette étape avant la version complète. Un seul mod Open Gate à la fois.';
 
   @override
   String get modTitleOpenGate32 => 'Vidéo Open Gate, 3:2';
@@ -2750,38 +2694,18 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get modWarnOpenGate32 =>
-      'Testé seulement en simulation pour l\'instant. Vérifiez d\'abord l\'étape 1. Un seul mod Open Gate à la fois.';
+      'Essayé en simulation seulement pour l\'instant. Vérifiez d\'abord l\'étape 1. Un seul mod Open Gate à la fois.';
 
   @override
-  String get tweakTitleRecLimit => 'Plus de limite de 30 min en vidéo';
+  String get modTitleWifiSync => 'Photos vers le téléphone par Wi-Fi';
 
   @override
-  String get tweakPlainRecLimit => 'Supprime l\'arrêt à 29 min 50 s en vidéo.';
+  String get modPlainWifiSync =>
+      'Envoie vos photos au téléphone par Wi-Fi. L\'appareil crée son propre réseau Wi-Fi et le téléphone récupère les nouvelles photos en arrière-plan.';
 
   @override
-  String get tweakTitleRecLimit4k => '4K plus longue';
-
-  @override
-  String get tweakPlainRecLimit4k =>
-      'Allonge l\'enregistrement 4K sur les anciens boîtiers limités à 5 minutes.';
-
-  @override
-  String get tweakKnowRecLimit4k =>
-      'Ne change rien sur les boîtiers sans cette limite.';
-
-  @override
-  String get tweakTitleLanguage => 'Les 35 langues du menu';
-
-  @override
-  String get tweakPlainLanguage =>
-      'Affiche les 35 langues du menu sur les appareils bridés par région.';
-
-  @override
-  String get tweakTitlePalNtscSelector => 'Choix PAL / NTSC';
-
-  @override
-  String get tweakPlainPalNtsc =>
-      'Affiche le choix PAL / NTSC dans le menu Réglage de l\'appareil.';
+  String get modWarnWifiSync =>
+      'Coupez-le dans MENU → Mods avant d\'éteindre l\'appareil. Mettez votre propre mot de passe Wi-Fi dans wifisync.cfg sur la carte mémoire : sans lui, n\'importe qui à proximité qui connaît le mot de passe par défaut peut prendre vos photos.';
 
   @override
   String get modTitleOpenGate5400Test => 'Test Open Gate 5400 (diagnostic)';
@@ -2823,7 +2747,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get modKnowPhotonBin6mp =>
-      'Expérimental, testé seulement en simulation.';
+      'Expérimental, essayé en simulation seulement.';
 
   @override
   String get modTitleUsbStreamingTest =>

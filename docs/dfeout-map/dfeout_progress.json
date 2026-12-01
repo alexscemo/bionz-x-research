@@ -1,7 +1,7 @@
 {
   "image_sha256": "90d515cfec8b936f1ba9a69dcac462816b880297752a652474d67c4bba39125e",
   "image_bytes": 16674456,
-  "overall_pct": 5.785743246566207,
+  "overall_pct": 7.312427278977899,
   "metrics": {
     "contracts": {
       "weight": 0.2,
@@ -15,38 +15,39 @@
     "pages": {
       "weight": 0.1,
       "denominator": 29,
-      "maturity_pct": 2.0689655172413794,
+      "maturity_pct": 4.137931034482759,
       "states": {
-        "UNMAPPED": 28,
-        "DECOMPILED": 1
+        "UNMAPPED": 27,
+        "DECOMPILED": 2
       }
     },
     "registers": {
       "weight": 0.3,
-      "denominator": 515,
-      "maturity_pct": 9.514563106796116,
+      "denominator": 545,
+      "maturity_pct": 10.36697247706422,
       "states": {
         "UNMAPPED": 319,
-        "LOCATED": 196
+        "LOCATED": 226
       }
     },
     "functions": {
       "weight": 0.25,
-      "denominator": 56,
-      "maturity_pct": 7.946428571428571,
+      "denominator": 66,
+      "maturity_pct": 12.045454545454545,
       "states": {
-        "UNMAPPED": 41,
-        "LOCATED": 13,
-        "DECOMPILED": 2
+        "UNMAPPED": 40,
+        "LOCATED": 23,
+        "DECOMPILED": 2,
+        "SPEC_READY": 1
       }
     },
     "strings": {
       "weight": 0.15,
       "denominator": 477,
-      "maturity_pct": 0.15723270440251572,
+      "maturity_pct": 0.4192872117400419,
       "states": {
-        "UNMAPPED": 474,
-        "LOCATED": 3
+        "UNMAPPED": 469,
+        "LOCATED": 8
       }
     }
   },
@@ -106,10 +107,10 @@
       "title": "Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc",
       "contracts": 3,
       "pages": 2,
-      "registers": 50,
-      "functions": 15,
+      "registers": 80,
+      "functions": 25,
       "strings": 13,
-      "maturity_pct": 22.650602409638555
+      "maturity_pct": 25.73170731707317
     },
     {
       "id": "O2C",

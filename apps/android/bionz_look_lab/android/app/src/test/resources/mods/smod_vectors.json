@@ -12,7 +12,8 @@
   "rcraw_enable_test.mod",
   "rcraw_w2_probe.mod",
   "rearlcd60fps.mod",
-  "usbstreamingtest.mod"
+  "usbstreamingtest.mod",
+  "wifisync.mod"
  ],
  "cases": [
   {

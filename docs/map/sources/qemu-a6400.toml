@@ -398,9 +398,12 @@ records = [
   "E4024",
   "E4025",
   "E4026",
+  "E4031",
   "E4027",
+  "E4033",
   "E4028",
   "E4029",
+  "E4032",
   "E4034",
   "E1939",
   "E1940",
@@ -6495,10 +6498,11 @@ status = "verified-offline"
 text = "Linked Unicorn Function Scale Engine v10 (tools/research/avcam_linked_v10_specs.py, docs/avcam-map/linked-v10-{upgrades-1,functions-1,decompiled-functions-1}.jsonl: 0x70000000..0x80000000 uncached MMIO, Dual-Pool 0x644071a8/0x644089e8 + std::locale::_S_initialize_once 0x63aa2cec, breadth-first VT_ITA_NEG1 0x6367439e / VT_ITA_DEREF4 0x63c15e4a & direct callback structs, 64-KiB wide48 extents, all-byte-nonzero 0x20041104 .bss seeding, [first, last) iterator & small-count container modes, 6-deep greedy concolic hill-climber, and LDR/VLDR [PC] + 0x63dc7280 .text boundary guards, stub_hits == []) cold-verifies 474 Slot-5-band (0x63c40000..0x63dc7280) Shard 9R contracts with 0 diffs: 464 DECOMPILED -> SPEC_READY (10,888 / 10,888 insns across 2,172 runs), 3 UNMAPPED -> SPEC_READY (50 / 50 insns across 6 runs), and 7 UNMAPPED -> DECOMPILED (267 insns), advancing S9R spec_ready 39,816 -> 40,283 and overall maturity 95.19819257% -> 95.29766973%."
 evidence = ["E7047", "E7043", "E6019", "E6021"]
 
-[[claims]]
+[[claim]]
 id = "C6029"
-statement = "FullOrilKuserKoGraphHarnessV20 links all 8 kernel modules in strict dependency order (osal_utm -> osal_uipc -> backup -> utimer -> dmm -> dmac -> dma330 -> liro) with non-overlapping 512-KiB __get_free_pages arenas and k_osal_init(), binds all 11 R_ARM_ABS32 kernel data imports (cpu_online_mask, udif_km_debug, malloc_sizes, cpu_cache, outer_cache, mem_section, udif_devnodes/devices, param_ops_*) to clean RAM descriptors, maps the genuine vmlinux.bin ARM Linux __kuser_helper page at 0xFFFF0FA0..0xFFFF1000 (__kuser_memory_barrier, __kuser_cmpxchg, __kuser_get_tls), and supports out-of-body .text tail-call B/B.W CFGs, upgrading 23 forward- and reverse-order cold-verified DECOMPILED functions (1,326 instructions, 86 conditional-branch sites) in Slot-4 band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-15.jsonl with stub_hits == []."
-status = "verified-model"
+entities = ["qemu.avcam-map"]
+text = "FullOrilKuserKoGraphHarnessV20 links all 8 kernel modules in strict dependency order (osal_utm -> osal_uipc -> backup -> utimer -> dmm -> dmac -> dma330 -> liro) with non-overlapping 512-KiB __get_free_pages arenas and k_osal_init(), binds all 11 R_ARM_ABS32 kernel data imports (cpu_online_mask, udif_km_debug, malloc_sizes, cpu_cache, outer_cache, mem_section, udif_devnodes/devices, param_ops_*) to clean RAM descriptors, maps the genuine vmlinux.bin ARM Linux __kuser_helper page at 0xFFFF0FA0..0xFFFF1000 (__kuser_memory_barrier, __kuser_cmpxchg, __kuser_get_tls), and supports out-of-body .text tail-call B/B.W CFGs, upgrading 23 forward- and reverse-order cold-verified DECOMPILED functions (1,326 instructions, 86 conditional-branch sites) in Slot-4 band 0x63aa0000..0x63c40000 to SPEC_READY in docs/avcam-map/s4-band-upgrades-15.jsonl with stub_hits == []."
+status = "verified-offline"
 evidence = ["E6029", "E6028"]
 tests = ["tests/test_avcam_s9r_s4_band_depko_kuser_abs32_v20_upgrades.py"]
 

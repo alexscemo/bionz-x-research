@@ -44,7 +44,8 @@ come from literal pools, `MOVW`/`MOVT`, `MOV`/`MVN` immediates, and
 `ADD`/`SUB`/`ORR`/`BIC`/`AND`/`EOR`/`LSL`/`LSR` with an immediate. Calls clobber
 `r0..r3`, `r12` and `lr`. At a join, only single-assignment registers and spill slots
 keep their value. The scan records every load or store whose base resolves into one of
-the 29 target pages, with width, direction and the stored constant. It also records a
+the 29 target pages or the register windows (below), with width, direction and the
+stored constant. It also records a
 target-page constant that only reaches a callee argument or an object field (`base`).
 These sites are **static candidates (LOCATED leads)**, not runtime proof.
 
@@ -52,13 +53,15 @@ These sites are **static candidates (LOCATED leads)**, not runtime proof.
 cover registers the literal scan cannot see:
 
 - `objbase-replay`: each class declared in `dfeout_objbase.CLASSES` (now `Ofmt_OutSgc`
-  and `Ofmt_Mwrap`, see [E8100](evidence/8100-dfeout-o2b-outsgc-mwrap-object-base-census.md))
+  and `Ofmt_Mwrap`, see [E8100](evidence/8100-dfeout-o2b-outsgc-mwrap-object-base-census.md),
+  and `TrsSgc`, see [E8102](evidence/8102-dfeout-o2b-trssgc-object-base-census.md))
   is constructed with its original constructor, and its declared methods run on the
-  original bytes in Unicorn. Accesses to target pages are recorded per method. Each
-  method runs with MMIO reading all zeros and all ones, and a written value is kept only
-  if both runs agree. The logger, the `liro.ko` lock/unlock stubs and the Mwrap
-  pre-check are intercepted; the build report lists every interception and every call
-  that did not return.
+  original bytes in Unicorn. Accesses to target pages and register windows are recorded
+  per method and per instance. Each method runs with MMIO reading all zeros and all ones,
+  and a written value is kept only if both runs agree. Values that come from a call's
+  fixture arguments (the `TrsSgc` size setters and slot [4]) are never kept. The logger,
+  the `liro.ko` lock/unlock stubs and the Mwrap pre-check are intercepted; the build
+  report lists every interception and every call that did not return.
 - `objbase-script`: the per-drive-mode header records come from replaying the
   original lookup `0x637899bc` for drive IDs 0..255 (13 headers,
   [E8101](evidence/8101-dfeout-drive-mode-header-lookup-and-script-players.md)). Scripts
@@ -68,14 +71,23 @@ cover registers the literal scan cannot see:
   (`objbase.script_leads` in `dfeout_index_report.json`). Today these are 30 on
   `0xFC0A1000` (mostly the unverified `+0x00` slot) and 3 on `0xFC099000` (`+0x54`).
 
+**Register windows (`dfeout_domains.REGISTER_WINDOWS`).** A window is a register block
+smaller than a page with its own owning domain. It is a target range even on a page that
+is not a target page, and it overrides the page's domain for the addresses it covers.
+It does not add to the `pages` metric. The only windows are the three `TrsSgc` blocks
+`0xFC0A1500`, `0xFC0A2500` and `0xFC0AB500` `+0x00..+0x2C`, all `O2B`
+([E8102](evidence/8102-dfeout-o2b-trssgc-object-base-census.md) addendum explains the
+choice). An accessor function's domain is the majority over the distinct registers it
+touches.
+
 ## 3. Measured Phase 0 profile
 
 | Metric | Weight | Denominator | Notes |
 | --- | ---: | ---: | --- |
 | Research contracts | 20% | **21** | The questions the project must answer (`dfeout_domains.CONTRACTS`) |
 | Target MMIO pages | 10% | **29** | DfeTop, VIC, mailbox, SRAM, DrvSGC, SyncSeq, P2S, SLVS-EC, Ifmt, DFE setters, Ofmt, Mwrap, TrsSgc, RdcW0/AIF, IIF/MIF |
-| Register sites | 30% | **515** | Distinct addresses read or written: 319 literal-resolved (357 reads, 127 writes) plus 196 object-base (144 `O1B`, 50 `O2B`, 2 `O1A`) |
-| Accessor functions | 25% | **56** | Scan derefs + base holders, unioned with avcam E4000 MMIO refs (43), plus 13 object-base methods and the script player |
+| Register sites | 30% | **545** | Distinct addresses read or written: 319 literal-resolved (357 reads, 127 writes) plus 226 object-base only (144 `O1B`, 80 `O2B`, 2 `O1A`; `0xFC0A0000`/`0xFC0A0004` are also literal-resolved) |
+| Accessor functions | 25% | **66** | Scan derefs + base holders, unioned with avcam E4000 MMIO refs (43), plus 22 object-base methods and the script player |
 | DFE-path strings | 15% | **477** | Keyword-matched strings (address + keyword only in shards) |
 
 | Domain | Contracts | Pages | Registers | Functions | Strings |
@@ -84,7 +96,7 @@ cover registers the literal scan cannot see:
 | `O1B` Sensor timing: DrvSGC, SyncSeq & P2S | 3 | 5 | 168 | 5 | 39 |
 | `O1C` Receiver: SLVS-EC & Ifmt framing | 2 | 2 | 73 | 4 | 78 |
 | `O2A` Formatter core & Ofmt_OfSgc | 2 | 6 | 168 | 5 | 23 |
-| `O2B` Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 3 | 2 | 50 | 15 | 13 |
+| `O2B` Formatter output: Ofmt_OutSgc, Mwrap & TrsSgc | 3 | 2 | 80 | 25 | 13 |
 | `O2C` RdcW0 & AIF RAW DMA writers | 3 | 5 | **0** | 5 | 97 |
 | `O2D` IIF/MIF handoff into the ISP | 2 | 4 | 12 | 16 | 10 |
 | `O2E` Stock preview arming sequence | 3 | 0 | 0 | 0 | 60 |
@@ -157,6 +169,15 @@ separate from this register-accessor census and is not changed here.
      (`+0x08`) and `Img_imgSgc` (`+0x18`) header scripts add 144 registers on
      `0xFC0A1000` (`O1B` by page). The Mwrap script is at `+0x38` (sub 0). The `+0x00`
      and `+0x54` (sync) slot players are not verified yet.
+   - **`TrsSgc` ([E8102](evidence/8102-dfeout-o2b-trssgc-object-base-census.md)).**
+     `0xFC00A000` is only the id 2 *bias*: the constructor `0x63787264` stores
+     `0xFC000000`/`0xFC001000`/`0xFC00A000` and every helper adds `0xA1500`, so the
+     registers are `0xFC0A1500`, `0xFC0A2500` and `0xFC0AB500` `+0x00..+0x2C`. Start/stop
+     gate `0xFC021024` bits 8..10 and DfeTop bits `0x0A`/`0x0B`/`0x17`. The constructor is
+     `SPEC_READY`; the page is `DECOMPILED`. `dfeout_objbase.CLASSES` now has a `TrsSgc`
+     entry, so the 30 registers (10 offsets per id) and 10 methods are `O2B`
+     denominators, `LOCATED` with E8102 (register windows, §2). `O2B` has 80 registers and
+     25 functions; overall maturity 6.48 % → 7.31 %.
 2. **Status bits (`formatter-bof-semantics`, `dfetop-isr-source-map`).** Decode the
    17-code DFE top ISR `0x6377dc08` and the dumpers `0x63951742`/`0x63951bf6`. For each
    bit, record where it is read and which source it clears, and which strings name it

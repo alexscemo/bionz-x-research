@@ -11,15 +11,20 @@ import '../ui/usb_scan_widgets.dart';
 import 'mods_guides.dart';
 import 'mods_tab.dart';
 
-/// The camera card, at the top of the Mods tab: where the camera stands in
-/// one line, what to do next, the card warning when it matters, and folded
-/// under "Technical details" everything the phone read (the Mod Manager's
-/// camera pill, Guided Setup step 1 and its Tools & Setup facts), its full
-/// log and the install reports to share.
+/// The camera card, in the Mods tab's "How it works" sheet: where the
+/// camera stands in one line, what to do next, the card warning when it
+/// matters, and folded under "Technical details" everything the phone
+/// read (the Mod Manager's camera pill, Guided Setup step 1 and its Tools &
+/// Setup facts), its full log and the install reports to share.
 class ModsCameraCard extends StatelessWidget {
-  const ModsCameraCard({super.key, required this.controller});
+  const ModsCameraCard({
+    super.key,
+    required this.controller,
+    this.color = LabColors.surface,
+  });
 
   final ModsController controller;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +35,7 @@ class ModsCameraCard extends StatelessWidget {
     return Container(
       key: const ValueKey('modsCameraCard'),
       padding: const EdgeInsets.all(Space.md),
-      color: LabColors.surface,
+      color: color,
       child: AnimatedSwitcher(
         duration: Motion.of(context, Motion.base),
         switchInCurve: Motion.curve,

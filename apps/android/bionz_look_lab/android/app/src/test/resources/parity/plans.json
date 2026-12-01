@@ -106,6 +106,17 @@
      "unavailable_reason": "Missing OpenGate32.mod",
      "path": null,
      "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
+     "path": null,
+     "smod": null
     }
    ],
    "pmca_tweaks": []
@@ -270,6 +281,17 @@
      "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first.",
      "available": false,
      "unavailable_reason": "Missing OpenGate32.mod",
+     "path": null,
+     "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
      "path": null,
      "smod": null
     }
@@ -438,6 +460,17 @@
      "unavailable_reason": "Missing OpenGate32.mod",
      "path": null,
      "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
+     "path": null,
+     "smod": null
     }
    ],
    "pmca_tweaks": []
@@ -602,6 +635,17 @@
      "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first.",
      "available": false,
      "unavailable_reason": "Missing OpenGate32.mod",
+     "path": null,
+     "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
      "path": null,
      "smod": null
     }
@@ -776,6 +820,17 @@
      "unavailable_reason": "Missing OpenGate32.mod",
      "path": null,
      "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
+     "path": null,
+     "smod": null
     }
    ],
    "pmca_tweaks": []
@@ -941,6 +996,17 @@
      "unavailable_reason": "Missing OpenGate32.mod",
      "path": null,
      "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
+     "path": null,
+     "smod": null
     }
    ],
    "pmca_tweaks": []
@@ -1101,6 +1167,17 @@
      "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first.",
      "available": false,
      "unavailable_reason": "Missing OpenGate32.mod",
+     "path": null,
+     "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
      "path": null,
      "smod": null
     }
@@ -1265,6 +1342,17 @@
      "unavailable_reason": "Missing OpenGate32.mod",
      "path": null,
      "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
+     "path": null,
+     "smod": null
     }
    ],
    "pmca_tweaks": []
@@ -1417,6 +1505,17 @@
      "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first.",
      "available": false,
      "unavailable_reason": "Missing OpenGate32.mod",
+     "path": null,
+     "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
      "path": null,
      "smod": null
     }
@@ -1581,6 +1680,17 @@
      "unavailable_reason": "Missing OpenGate32.mod",
      "path": null,
      "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
+     "path": null,
+     "smod": null
     }
    ],
    "pmca_tweaks": []
@@ -1742,6 +1852,17 @@
      "unavailable_reason": "Missing OpenGate32.mod",
      "path": null,
      "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
+     "path": null,
+     "smod": null
     }
    ],
    "pmca_tweaks": []
@@ -1901,6 +2022,17 @@
      "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first.",
      "available": false,
      "unavailable_reason": "Missing OpenGate32.mod",
+     "path": null,
+     "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
      "path": null,
      "smod": null
     }
@@ -2068,6 +2200,17 @@
      "unavailable_reason": "Missing OpenGate32.mod",
      "path": null,
      "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
+     "path": null,
+     "smod": null
     }
    ],
    "pmca_tweaks": []
@@ -2208,6 +2351,17 @@
      "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first.",
      "available": false,
      "unavailable_reason": "Missing OpenGate32.mod",
+     "path": null,
+     "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
      "path": null,
      "smod": null
     }
@@ -2367,6 +2521,17 @@
      "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first.",
      "available": false,
      "unavailable_reason": "Missing OpenGate32.mod",
+     "path": null,
+     "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": false,
+     "unavailable_reason": "Missing WiFiSync.mod",
      "path": null,
      "smod": null
     }

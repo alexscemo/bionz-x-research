@@ -1,13 +1,16 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../l10n/l10n.dart';
 import '../ui/lab_icons.dart';
 import '../ui/lab_widgets.dart';
 import '../ui/tokens.dart';
+import 'mods_setup.dart';
 import 'mods_tab.dart';
 
 /// Read-only help pages, short and in plain words, behind the Mods tab's
-/// "Help" link. Their content comes from the Mod Manager's Guided Setup
+/// "How it works" sheet. Their content comes from the Mod Manager's Guided Setup
 /// (tools/mod_manager_ui/index.html: the connect checklist, "Camera not
 /// found?", "All done!", "What changed & undo") and from
 /// docs/MOD_MANAGER_GUI.md (Reversibility).
@@ -62,10 +65,19 @@ Future<void> openModsGuide(BuildContext context, ModsGuide guide) =>
       MaterialPageRoute(builder: (_) => ModsGuideScreen(guide: guide)),
     );
 
-/// "Help": the guides, the "Safe by default" note first.
-Future<void> openModsHelp(BuildContext context) =>
-    Navigator.of(context)
-        .push<void>(MaterialPageRoute(builder: (_) => const ModsHelpScreen()));
+/// "How it works": a sheet with the camera card (where the camera stands,
+/// what to do next, the technical details), then the "Safe by default"
+/// note and the guides.
+Future<void> openModsHelp(BuildContext context, ModsController controller) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => ListenableBuilder(
+        listenable: controller,
+        builder: (ctx, _) => ModsHelpSheet(controller: controller),
+      ),
+    );
 
 /// The guides as a list of titles under the "Safe by default" note; each
 /// opens its own page.
@@ -80,44 +92,76 @@ class ModsGuidesSection extends StatelessWidget {
       children: [
         const ModsSafeNote(),
         const SizedBox(height: Space.md),
-        RowGroup(
-          children: [
-            for (final g in ModsGuide.values)
-              SettingRow(
-                key: ValueKey('guide-${g.name}'),
-                title: l.guideTitle(g),
-                subtitle: l.guideSummary(g),
-                trailing: const RotatedBox(
-                  quarterTurns: 2,
-                  child: LabIcon(
-                    LabGlyph.back,
-                    size: 16,
-                    color: LabColors.muted,
+        // A hairline frame: the rows sit on the sheet's white.
+        DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(border: Border.all(color: LabColors.line)),
+          child: RowGroup(
+            children: [
+              for (final g in ModsGuide.values)
+                SettingRow(
+                  key: ValueKey('guide-${g.name}'),
+                  title: l.guideTitle(g),
+                  subtitle: l.guideSummary(g),
+                  trailing: const RotatedBox(
+                    quarterTurns: 2,
+                    child: LabIcon(
+                      LabGlyph.back,
+                      size: 16,
+                      color: LabColors.muted,
+                    ),
                   ),
+                  onTap: () => openModsGuide(context, g),
                 ),
-                onTap: () => openModsGuide(context, g),
-              ),
-          ],
+            ],
+          ),
         ),
       ],
     );
   }
 }
 
-/// "Help" on its own page: the note and the guides.
-class ModsHelpScreen extends StatelessWidget {
-  const ModsHelpScreen({super.key});
+/// The "How it works" sheet's body.
+class ModsHelpSheet extends StatelessWidget {
+  const ModsHelpSheet({super.key, required this.controller});
+
+  final ModsController controller;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return _Page(
-      children: [
-        const SizedBox(height: Space.sm),
-        Text(l.modsSectionGuides, style: LabType.headline),
-        const SizedBox(height: Space.lg),
-        const ModsGuidesSection(),
-      ],
+    final height = MediaQuery.sizeOf(context).height;
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: math.max(320, height * 0.88)),
+      child: SafeArea(
+        child: SingleChildScrollView(
+          key: const ValueKey('modsHelpSheet'),
+          padding: const EdgeInsets.fromLTRB(
+            Space.gutter,
+            0,
+            Space.gutter,
+            Space.lg,
+          ),
+          child: MaxWidth(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  l.modsHelpTitle,
+                  style: LabType.heading.copyWith(fontSize: 22),
+                ),
+                const SizedBox(height: Space.md),
+                ModsCameraCard(
+                  controller: controller,
+                  color: LabColors.background,
+                ),
+                const SizedBox(height: Space.lg),
+                const ModsGuidesSection(),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

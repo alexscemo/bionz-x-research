@@ -40,26 +40,26 @@ class CustomModStoreTest {
     fun reimportReplacesAndReadParsesAgain() {
         val dir = tmp.newFolder()
         val store = CustomModStore(dir)
-        store.import("WiFiSync.mod", good)
-        store.import("WiFiSync.mod", v1)
-        val (mod, bytes) = store.read("WiFiSync.mod")!!
+        store.import("WiFiSyncTest.mod", good)
+        store.import("WiFiSyncTest.mod", v1)
+        val (mod, bytes) = store.read("WiFiSyncTest.mod")!!
         assertArrayEquals(v1, bytes)
         assertEquals(1, mod.info.version)
-        assertFalse("no temporary file left", File(dir, ".WiFiSync.mod.tmp").exists())
-        File(dir, "WiFiSync.mod").writeBytes(v1.copyOf(v1.size - 1))
-        assertNull("a file changed on disk is not read for an install", store.read("WiFiSync.mod"))
+        assertFalse("no temporary file left", File(dir, ".WiFiSyncTest.mod.tmp").exists())
+        File(dir, "WiFiSyncTest.mod").writeBytes(v1.copyOf(v1.size - 1))
+        assertNull("a file changed on disk is not read for an install", store.read("WiFiSyncTest.mod"))
         assertNull(store.read("Gone.mod"))
     }
 
     @Test
     fun removeOnlyCustomIds() {
         val store = CustomModStore(tmp.newFolder())
-        store.import("WiFiSync.mod", good)
+        store.import("WiFiSyncTest.mod", good)
         val e = runCatching { store.remove("menu_touch_full") }.exceptionOrNull()
         assertTrue(e is IllegalArgumentException)
         assertEquals("Only custom mods can be removed", e!!.message)
-        assertTrue(store.remove("custom:WiFiSync.mod"))
-        assertFalse(store.remove("custom:WiFiSync.mod"))
+        assertTrue(store.remove("custom:WiFiSyncTest.mod"))
+        assertFalse(store.remove("custom:WiFiSyncTest.mod"))
         assertTrue(store.list().isEmpty())
         assertTrue(runCatching { store.remove("custom:../x.mod") }.exceptionOrNull() is SmodError)
     }
@@ -79,7 +79,7 @@ class CustomModStoreTest {
         val big = runCatching { store.import("Huge.mod", huge) }.exceptionOrNull()
         assertEquals("SMOD file exceeds 1 MiB loader bound", big?.message)
         assertTrue("stopped reading early", huge.read <= Smod.MAX_TOTAL_BYTES + 1 + 64 * 1024)
-        assertEquals("WiFiSync.mod", store.import("WiFiSync.mod", ByteArrayInputStream(good)).filename)
+        assertEquals("WiFiSyncTest.mod", store.import("WiFiSyncTest.mod", ByteArrayInputStream(good)).filename)
     }
 
     /**

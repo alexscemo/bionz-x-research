@@ -33,18 +33,27 @@ source, size and SHA-256, or the reason there is none:
 
 - ILCE-6400 2.00, build 8.2.5.7: ``MenuTouchFull.mod`` from release ``mlv2-layout-build-5``
   (its notes: "MenuTouchFull SMOD v2 for 8.2.5.7"); ``OpenGateSensor.mod`` and
-  ``OpenGate32.mod`` from ``mods/ilce_6400_8257/`` (its README: emulator only).
+  ``OpenGate32.mod`` from ``mods/ilce_6400_8257/`` (its README: emulator only);
+  ``RearLcd60fps.mod``, the same file as for 8.2.6.0: its hook and the three functions it
+  calls sit at the same offsets with the same code in both builds
+  (``tools/research/check_mod_across_builds.py``, ``mods/rear_lcd_60fps/README.md``).
 - ILCE-6400 2.00, build 8.2.6.0: the files the Mod Manager itself bundles,
   ``mods/menu_touch_full/MenuTouchFull.mod`` (SMOD v1), ``mods/rear_lcd_60fps/`` and
-  ``mods/open_gate/``. None has been run from the phone on an 8.2.6.0 camera yet.
+  ``mods/open_gate/``, and ``mods/mods_tab_look/ModsTabLook.mod``. None has been run from the
+  phone on an 8.2.6.0 camera yet.
+- ModsTabLook on build 8.2.5.7: its port (``mods/ilce_6400_8257/ModsTabLook.mod``) is not
+  offered until a Mod Loader v2 release looks for its hook there (``MTL_8257_WAITS``).
 - ILCE-6400A 1.01: ``mods/ilce_6400a/*.mod``, as the Mod Manager bundles them. No Mod
   Loader v2 build is published for this body (the Mac needs one built locally), so the
   phone cannot install them yet.
 - Arrivederci, on every target: computer only (``COMPUTER_ONLY``): it can leave its
   colour matrix saved in Backup.bin, and a phone install must be undone by a restart.
+- WiFiSync, on every target and build: ``mods/wifisync/WiFiSync.mod``, one package with a
+  camera profile per body and build (its README), the file the Mod Manager bundles.
 
 Repository files come from ivica00/bionz-x-research at commit ``f958fd4e`` (MIT licensed,
-LICENSE at its root). The binaries are never committed: ``--from DIR``, the local checkout
+LICENSE at its root), WiFiSync's at the commit that added it (``WIFISYNC_COMMIT``).
+The binaries are never committed: ``--from DIR``, the local checkout
 or ``--download`` put them under ``android/app/src/main/assets/mods/<target>[-<build>]/``
 (git-ignored), and every file must match its size and SHA-256 and parse with the Mac's
 own ``smod.py`` at the pinned SMOD version. The phone checks size and SHA-256 again before
@@ -90,7 +99,10 @@ RELEASE_URL = f"https://github.com/{REPOSITORY}/releases/download/{RELEASE_TAG}"
 # Commit of ivica00/bionz-x-research main that added mods/ilce_6400_8257/ (2026-11-28);
 # every other pinned repository file is the same at this commit and on main (2026-11-30).
 REPO_COMMIT = "f958fd4ea2e209de7961766b2bf3f1b6cbf07c28"
-RAW_URL = f"https://raw.githubusercontent.com/{REPOSITORY}/{REPO_COMMIT}"
+RAW_URL = f"https://raw.githubusercontent.com/{REPOSITORY}"
+# Commit that added the ILCE-6400 ModsTabLook files (branch feat/mods-tab-look-6400; update it
+# if that branch is rebased before it is merged).
+MTL_COMMIT = "8e0bcb7ad3a048482def77028033360c99b387ed"
 
 BUILD_8257 = "8.2.5.7"
 BUILD_8260 = "8.2.6.0"
@@ -147,17 +159,18 @@ def _release(asset: str) -> dict[str, str]:
     }
 
 
-def _repo(path: str) -> dict[str, str]:
+def _repo(path: str, commit: str = REPO_COMMIT) -> dict[str, str]:
     return {
         "kind": "repository",
         "repository": REPOSITORY,
-        "commit": REPO_COMMIT,
+        "commit": commit,
         "path": path,
-        "url": f"{RAW_URL}/{path}",
+        "url": f"{RAW_URL}/{commit}/{path}",
     }
 
 
-def _pin(filename: str, size: int, sha256: str, smod_version: int, version: str, source: dict[str, str]):
+def _pin(filename: str, size: int, sha256: str, smod_version: int, version: str, source: dict[str, str],
+         note: str | None = None):
     return {
         "filename": filename,
         "size": size,
@@ -165,20 +178,29 @@ def _pin(filename: str, size: int, sha256: str, smod_version: int, version: str,
         "smod_version": smod_version,
         "version": version,
         "source": source,
-        "note": None,
+        "note": note,
     }
 
 
-def _bundled(path: str, size: int, sha256: str, smod_version: int, layout: str, note: str | None = None):
-    pin = _pin(
+def _bundled(path: str, size: int, sha256: str, smod_version: int, layout: str, note: str | None = None,
+             commit: str = REPO_COMMIT):
+    return _pin(
         path.rsplit("/", 1)[1], size, sha256, smod_version,
-        f"{layout}, repository {REPO_COMMIT[:8]} (the file the Mod Manager bundles)", _repo(path),
+        f"{layout}, repository {commit[:8]} (the file the Mod Manager bundles)", _repo(path, commit), note,
     )
-    pin["note"] = note
-    return pin
 
 
 NOT_RUN_8260 = f"Not run from the phone on an {BUILD_8260} camera yet."
+
+# One file for both builds: RearLcd60fps.mod, checked offline on both firmware images
+# (tools/research/check_mod_across_builds.py; mods/rear_lcd_60fps/README.md, "FW 2.00 builds").
+REAR_LCD_60FPS = ("mods/rear_lcd_60fps/RearLcd60fps.mod", 768,
+                  "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af")
+SAME_FILE_8257 = (
+    f"The same file as for build {BUILD_8260}: its hook (Backup_read, libbackup.so + 0x1204) and the "
+    f"three viewUnified2.so functions it calls sit at the same offsets with the same code in {BUILD_8257}. "
+    f"Not run from the phone on an {BUILD_8257} camera yet."
+)
 
 
 def build_probe() -> dict[str, object]:
@@ -244,6 +266,10 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
             f"{BUILD_8257} port, emulator only, repository {REPO_COMMIT[:8]}",
             _repo("mods/ilce_6400_8257/OpenGate32.mod"),
         ),
+        "rear_lcd_60fps": _bundled(
+            *REAR_LCD_60FPS, 2, f"captured 2.00 build {BUILD_8260}, same code in {BUILD_8257}",
+            note=SAME_FILE_8257,
+        ),
     },
     ("ilce_6400", BUILD_8260): {
         "menu_touch_full": _bundled(
@@ -251,10 +277,15 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
             "334a3dd491d04a87e5318694ac652fca65dfe7cd2575e7e6886620bc282b1b80", 1, f"captured 2.00 build {BUILD_8260}",
             note=f"SMOD v1, as the Mod Manager bundles it. {NOT_RUN_8260}",
         ),
-        "rear_lcd_60fps": _bundled(
-            "mods/rear_lcd_60fps/RearLcd60fps.mod", 768,
-            "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af", 2, f"captured 2.00 build {BUILD_8260}",
-            note=NOT_RUN_8260,
+        "rear_lcd_60fps": _bundled(*REAR_LCD_60FPS, 2, f"captured 2.00 build {BUILD_8260}", note=NOT_RUN_8260),
+        "mods_tab_look": _pin(
+            "ModsTabLook.mod", 2_000, "07a684c6c29e08b4001708b92cc10c4847a05ec8247f60859de5e8b110e05f15", 2,
+            f"captured 2.00 build {BUILD_8260}, repository {MTL_COMMIT[:8]}",
+            _repo("mods/mods_tab_look/ModsTabLook.mod", MTL_COMMIT),
+            note=(
+                "Built with mods/mods_tab_look/build_mtl_v2_wsl.sh --target ilce_6400, checked in Unicorn "
+                f"with the Mod Loader v2 core. {NOT_RUN_8260}"
+            ),
         ),
         "open_gate_sensor": _bundled(
             "mods/open_gate/OpenGateSensor.mod", 6_672,
@@ -284,18 +315,39 @@ PINS: dict[tuple[str, str], dict[str, dict[str, object]]] = {
     },
 }
 
+# WiFiSync: one package for every body and build it has a camera profile for, pinned at
+# the commit that added it. Upstream merges pull requests with merge commits (#1034 and
+# #1035 kept their commits), so this one is on the upstream branch once merged.
+WIFISYNC_COMMIT = "0c0248f5ccbd932125f7893d59aef81aa76cf439"
+WIFISYNC = ("mods/wifisync/WiFiSync.mod", 72_452, "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d")
+WIFISYNC_LAYOUT = "one package, a camera profile per body and build"
+WIFISYNC_NOTES = {
+    ("ilce_6400", BUILD_8257): (
+        f"Ran on one ILCE-6400 {BUILD_8257} on 2026-11-30 (owner's observation): Wi-Fi up after ON, "
+        "a RAW+JPG burst arrived in full, the sync resumed after a power-save sleep. "
+        "Switching it OFF was not seen on a camera yet."
+    ),
+    ("ilce_6400", BUILD_8260): (
+        f"Not run on an {BUILD_8260} camera yet: its camera profile is checked offline in "
+        "Unicorn against that build's files."
+    ),
+    ("ilce_6400a", ""): "Not run on a physical ILCE-6400A yet: ran in the ILCE-6400A 1.01 emulator.",
+}
+for _key, _note in WIFISYNC_NOTES.items():
+    PINS[_key]["wifisync"] = _bundled(*WIFISYNC, 2, WIFISYNC_LAYOUT, note=_note, commit=WIFISYNC_COMMIT)
+
+# ModsTabLook's 8.2.5.7 port exists, but the core the phone installs could not show it.
+MTL_8257_WAITS = (
+    f"ModsTabLook.mod for build {BUILD_8257} is in the repository (mods/ilce_6400_8257/), but the Mod "
+    f"Loader v2 core the phone installs (release {RELEASE_TAG}) looks for its hook at the {BUILD_8260} "
+    "address only: the mod would switch on and the Mods tab would keep the sixth tab's icon. It is "
+    "offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present())."
+)
+
 # (target, build) -> catalog id -> why there is no file for that build.
 NOT_PUBLISHED: dict[tuple[str, str], dict[str, str]] = {
-    ("ilce_6400", BUILD_8257): {
-        "rear_lcd_60fps": (
-            f"No RearLcd60fps.mod is published for build {BUILD_8257}: the repository's "
-            f"mods/rear_lcd_60fps/RearLcd60fps.mod is the captured {BUILD_8260} build."
-        ),
-        "mods_tab_look": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
-    },
-    ("ilce_6400", BUILD_8260): {
-        "mods_tab_look": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
-    },
+    ("ilce_6400", BUILD_8257): {"mods_tab_look": MTL_8257_WAITS},
+    ("ilce_6400", BUILD_8260): {},
     ("ilce_6400a", ""): {},
 }
 

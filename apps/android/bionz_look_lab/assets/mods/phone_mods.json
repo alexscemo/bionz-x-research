@@ -94,8 +94,21 @@
           "files": [
             {
               "build": "8.2.5.7",
-              "available": false,
-              "reason": "No RearLcd60fps.mod is published for build 8.2.5.7: the repository's mods/rear_lcd_60fps/RearLcd60fps.mod is the captured 8.2.6.0 build."
+              "available": true,
+              "asset": "ilce_6400-8.2.5.7/RearLcd60fps.mod",
+              "size": 768,
+              "sha256": "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af",
+              "smod_version": 2,
+              "version": "captured 2.00 build 8.2.6.0, same code in 8.2.5.7, repository f958fd4e (the file the Mod Manager bundles)",
+              "source": {
+                "kind": "repository",
+                "repository": "ivica00/bionz-x-research",
+                "commit": "f958fd4ea2e209de7961766b2bf3f1b6cbf07c28",
+                "path": "mods/rear_lcd_60fps/RearLcd60fps.mod",
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/f958fd4ea2e209de7961766b2bf3f1b6cbf07c28/mods/rear_lcd_60fps/RearLcd60fps.mod"
+              },
+              "note": "The same file as for build 8.2.6.0: its hook (Backup_read, libbackup.so + 0x1204) and the three viewUnified2.so functions it calls sit at the same offsets with the same code in 8.2.5.7. Not run from the phone on an 8.2.5.7 camera yet.",
+              "reason": null
             },
             {
               "build": "8.2.6.0",
@@ -130,12 +143,25 @@
             {
               "build": "8.2.5.7",
               "available": false,
-              "reason": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none."
+              "reason": "ModsTabLook.mod for build 8.2.5.7 is in the repository (mods/ilce_6400_8257/), but the Mod Loader v2 core the phone installs (release mlv2-layout-build-5) looks for its hook at the 8.2.6.0 address only: the mod would switch on and the Mods tab would keep the sixth tab's icon. It is offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present())."
             },
             {
               "build": "8.2.6.0",
-              "available": false,
-              "reason": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none."
+              "available": true,
+              "asset": "ilce_6400-8.2.6.0/ModsTabLook.mod",
+              "size": 2000,
+              "sha256": "07a684c6c29e08b4001708b92cc10c4847a05ec8247f60859de5e8b110e05f15",
+              "smod_version": 2,
+              "version": "captured 2.00 build 8.2.6.0, repository 8e0bcb7a",
+              "source": {
+                "kind": "repository",
+                "repository": "ivica00/bionz-x-research",
+                "commit": "8e0bcb7ad3a048482def77028033360c99b387ed",
+                "path": "mods/mods_tab_look/ModsTabLook.mod",
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/8e0bcb7ad3a048482def77028033360c99b387ed/mods/mods_tab_look/ModsTabLook.mod"
+              },
+              "note": "Built with mods/mods_tab_look/build_mtl_v2_wsl.sh --target ilce_6400, checked in Unicorn with the Mod Loader v2 core. Not run from the phone on an 8.2.6.0 camera yet.",
+              "reason": null
             }
           ]
         },
@@ -231,6 +257,54 @@
                 "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/f958fd4ea2e209de7961766b2bf3f1b6cbf07c28/mods/open_gate/OpenGate32.mod"
               },
               "note": "Not run from the phone on an 8.2.6.0 camera yet.",
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": "wifisync",
+          "filename": "WiFiSync.mod",
+          "title": "WiFiSync (Wi-Fi Photo Transfer)",
+          "exclusive_group": null,
+          "requires_ack": true,
+          "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+          "computer_only": false,
+          "reason": null,
+          "files": [
+            {
+              "build": "8.2.5.7",
+              "available": true,
+              "asset": "ilce_6400-8.2.5.7/WiFiSync.mod",
+              "size": 72452,
+              "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d",
+              "smod_version": 2,
+              "version": "one package, a camera profile per body and build, repository 0c0248f5 (the file the Mod Manager bundles)",
+              "source": {
+                "kind": "repository",
+                "repository": "ivica00/bionz-x-research",
+                "commit": "0c0248f5ccbd932125f7893d59aef81aa76cf439",
+                "path": "mods/wifisync/WiFiSync.mod",
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/0c0248f5ccbd932125f7893d59aef81aa76cf439/mods/wifisync/WiFiSync.mod"
+              },
+              "note": "Ran on one ILCE-6400 8.2.5.7 on 2026-11-30 (owner's observation): Wi-Fi up after ON, a RAW+JPG burst arrived in full, the sync resumed after a power-save sleep. Switching it OFF was not seen on a camera yet.",
+              "reason": null
+            },
+            {
+              "build": "8.2.6.0",
+              "available": true,
+              "asset": "ilce_6400-8.2.6.0/WiFiSync.mod",
+              "size": 72452,
+              "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d",
+              "smod_version": 2,
+              "version": "one package, a camera profile per body and build, repository 0c0248f5 (the file the Mod Manager bundles)",
+              "source": {
+                "kind": "repository",
+                "repository": "ivica00/bionz-x-research",
+                "commit": "0c0248f5ccbd932125f7893d59aef81aa76cf439",
+                "path": "mods/wifisync/WiFiSync.mod",
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/0c0248f5ccbd932125f7893d59aef81aa76cf439/mods/wifisync/WiFiSync.mod"
+              },
+              "note": "Not run on an 8.2.6.0 camera yet: its camera profile is checked offline in Unicorn against that build's files.",
               "reason": null
             }
           ]
@@ -405,6 +479,36 @@
                 "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/f958fd4ea2e209de7961766b2bf3f1b6cbf07c28/mods/ilce_6400a/OpenGate32.mod"
               },
               "note": null,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": "wifisync",
+          "filename": "WiFiSync.mod",
+          "title": "WiFiSync (Wi-Fi Photo Transfer)",
+          "exclusive_group": null,
+          "requires_ack": true,
+          "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+          "computer_only": false,
+          "reason": null,
+          "files": [
+            {
+              "build": "",
+              "available": true,
+              "asset": "ilce_6400a/WiFiSync.mod",
+              "size": 72452,
+              "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d",
+              "smod_version": 2,
+              "version": "one package, a camera profile per body and build, repository 0c0248f5 (the file the Mod Manager bundles)",
+              "source": {
+                "kind": "repository",
+                "repository": "ivica00/bionz-x-research",
+                "commit": "0c0248f5ccbd932125f7893d59aef81aa76cf439",
+                "path": "mods/wifisync/WiFiSync.mod",
+                "url": "https://raw.githubusercontent.com/ivica00/bionz-x-research/0c0248f5ccbd932125f7893d59aef81aa76cf439/mods/wifisync/WiFiSync.mod"
+              },
+              "note": "Not run on a physical ILCE-6400A yet: ran in the ILCE-6400A 1.01 emulator.",
               "reason": null
             }
           ]

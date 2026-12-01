@@ -6,15 +6,16 @@
 area = "mods"
 title = "Mod Loader and firmware mods"
 scope = """
-Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, and the external ZV-E10 adapted menu."""
+Mod Loader v2 in QEMU and on cameras, command items, nested SMNU submenus, standalone SD auto-boot, the ILCE-6100 Picture Profile unlock and Mod Loader port, mod qualification, candidate 36-exposure film-roll tracking, the external ZV-E10 adapted menu, and the external ILCE-6000 (CXD90014) Mods menu rows (Look, PhotonBin 6MP)."""
 evidence_span = "see record index"
-reviewed = "2026-11-27"
+reviewed = "2026-12-01"
 records = [
   "E0575-E0577",
   "E0592",
   "E9101-E9104",
   "E9203",
   "E0807",
+  "E0811",
   "E9204",
   "0680-photonbin-6mp-and-mlv2-nested-submenus.md",
   "0681-ilce-6400a-standalone-sd-boot-and-exfat-reader.md",
@@ -31,6 +32,7 @@ records = [
   "external-dcv-soft-retail-200/*",
   "external-slog3-ext-retail-200/*",
   "external-wifisync-retail-200/*",
+  "external-a6000-mods/*",
   "E2766",
 ]
 
@@ -115,6 +117,20 @@ name = "S-Log3 Ext"
 aliases = ["SLog3Ext.mod", "slog3_ext", "EC record 31"]
 related = ["mod.loader-v2"]
 summary = "RAM-only SMOD v2 mod for the ILCE-6400 2.00 public-updater build (8.2.5.7) that continues Sony's S-Log3 tone record (EC record 31, VA 0x63E3C9D8) above input 4096 with the published S-Log3 formula (knots 88..95: 816 ... 882 instead of 803); every knot at or below 4096 is unchanged; OFF restores the stock words."
+
+[[entity]]
+id = "mod.a6000-mods-menu"
+kind = "module"
+name = "ILCE-6000 Mods menu rows (Look, PhotonBin 6MP, PerfFix test row)"
+aliases = ["mods/a6000/mods_menu", "mm_install.py", "Look", "LogC3", "Classic Chrome", "CmnViewProcessDataMgr", "viewUnified2 +0x452e80", "ProcId 0xF1"]
+summary = "RAM-only rows on the ILCE-6000 3.21 Setup page 6: a viewUnified2 CmnViewProcessDataMgr vtable hook serves private ProcIds 0xF0-0xF2; Look writes the a6000 look kit's ISP gamma SRAM / colour matrix (Off, LogC3, S-Log2, Black & White, Classic Chrome)."
+
+[[entity]]
+id = "mod.a6000-photonbin"
+kind = "module"
+name = "PhotonBin 6MP for the ILCE-6000"
+aliases = ["mods/a6000/photon_bin_6mp", "pb_install.py", "dcf_Lib::WriteRawFile", "libmpr +0x381a18"]
+summary = "a6000 port of PhotonBin Option 1: a libmpr dcf_Lib::WriteRawFile hook bins the 6048x4024 12-bit cRAW into a 3008x2008 14-bit uncompressed ARW (+0 EV, upstream phase kernel)."
 
 [[claim]]
 id = "C01"
@@ -244,6 +260,27 @@ status = "verified-offline"
 text = "OpenGate32.mod (9,788 B) and OpenGateSensor.mod (6,672 B) SMOD v2 + SMNU nested-submenu builds for ILCE-6400 (2.00 captured) and ILCE-6400A (1.01) expose three Sensor Gate tiers -- (0) 5.1K True 4K default keeping unbinned IMX284 Mode 16/17 (5064x3376 17.1 MP @ 24p/25p, stock FE <= 3445) & Mode 15 (4140x2760 11.4 MP @ 30p) supersampled into 3240x2160, (1) 6K Reg01 Full flipping col 11 reg 0x0001 0x41 -> 0x40 + dy=+624 (6000x4000) + S-Ele 0x603F -> 0xBF00 crash guard, and (2) Full-FOV 2K Mode 10 (0x44, 1996x1332 1.00x FOV) -- synchronized across ExlHelper, DMM, VPI, ZIMA DVENC, and libmpr.so (MprLibCore::EncOpen .text immediates + .rodata) with live SMNU reconfiguration and byte-exact OFF restoration, verified in real-firmware Unicorn and full-system sony-a6400 QEMU."
 evidence = ["E0741"]
 
+[[claim]]
+id = "C32"
+entities = ["mod.a6000-mods-menu"]
+status = "verified-physical"
+text = "On one physical ILCE-6000 3.21 (OpenMemories-Tweak telnet + adb, RAM-only), the Mods menu installer's read-only probe matched the emulator and the installer wrote and read back every region; PerfFix, Look and PhotonBin 6MP rows appeared on Setup page 6, and the PerfFix test row toggled without problems. Look > LogC3 flattened the live view; the handler saved the stock (Standard) matrix [1292,-180,-88,-44,1340,-272,-24,-108,1156] and wrote [801,239,-16,9,1037,-22,-4,106,922], the AWG3 matrix the a6000 look kit applied by hand, with err 0 and both av-cam writers frozen. In the sony-a6000 emulator every option and transition read back as expected and Off restored all 96 stock gamma words and both writers. S-Log2, Black & White and Classic Chrome were not checked in camera JPEGs."
+evidence = ["doc:external-a6000-mods/README.md"]
+
+[[claim]]
+id = "C33"
+entities = ["mod.a6000-photonbin"]
+status = "verified-physical"
+text = "On one physical ILCE-6000 3.21 the PhotonBin hook on libmpr dcf_Lib::WriteRawFile (+0x381a18) binned 3 frames (second-call size re-apply 2x); off-shots before and after stayed 24 MP. _DSC6670.ARW (12,484,608 B) has a 3008x2008, bps 14, compression 1, RowsPerStrip 2008 SubIFD with the strip inside the file, channel means R/Gr/Gb/B 1450/1866/1868/831, black floor 513-519, nothing clipped, and a downscale that matches the camera's own JPEG at r = 0.988 (flipped control -0.685). Host test: 0 mismatches over 90,240 pixels against an independent cRAW model. Noise gain, converter support and busy time are not measured."
+evidence = ["doc:external-a6000-mods/README.md"]
+
+[[claim]]
+id = "C34"
+entities = ["mod.a6000-mods-menu"]
+status = "verified-physical"
+text = "On the ILCE-6000 with OpenMemories-Tweak, busybox telnetd keeps the shell of a connection the client just closes: one command per connection without exit left about 470 shells and the camera stopped forking (743 tasks) until a power cycle; ending each command with exit kept the task count flat over 20 commands. Raw telnet file transfer mangles binary bytes; adb transfer works (uid 2000), while root commands stay on telnet."
+evidence = ["doc:external-a6000-mods/README.md"]
+
 [[frontier]]
 id = "F01"
 title = "36-exposure FilmRoll.mod counter and zero-scratch roll streaming"
@@ -350,6 +387,20 @@ entities = ["mod.loader-v2"]
 status = "verified-offline"
 text = "The mlv2 a7c target called setTextDirect and setMode at viewUnified2.so +0x181c44 and +0x188b3c, 0x40 below their PLT entries (+0x181c84, +0x188b7c) in the pinned ILCE-7C 2.00 file: the old offsets are 8 bytes inside the entries of WidgetBase::setAnimate and ACT_LabelCaptureTime::cast, and the repository's own a7c_layout.verify() rejects them on that file. mlv2.h and a7c_layout.py now use the PLT entries, and verify() also checks the imported symbol. Corrects E9203 section 2; not run on an ILCE-7C or in qemu-a7c."
 evidence = ["E2766", "E9203"]
+
+[[claim]]
+id = "C35"
+entities = ["mod.loader-v2", "mod.rear-lcd-60fps"]
+status = "verified-physical"
+text = "The Mod Loader v2 ILCE-7M3 4.04 reference layout (reference_layout_ilce7m3.txt, a QEMU capture) is valid on the owner's camera: the live im.elf maps all 90 of its libraries from the same files (device and inode) with the same segments, the ELF bss of the 15 libraries that have one is covered in both captures, and only the bases differ, which the core relocates from /proc/self/maps. libObj.so, viewUnified2.so, libtestcmd.so, libSysDef.so and libbackup.so are identical including their anonymous mappings, and the single relocated word of the 4.04 RearLcd60fps build (libbackup.so +0x1213) stays inside libbackup.so. 16 USB and network service libraries are mapped only on the camera in service mode."
+evidence = ["E0811", "E0808"]
+
+[[claim]]
+id = "C36"
+entities = ["mod.loader-v2"]
+status = "verified-offline"
+text = "The anonymous mapping that follows a library in a maps capture is not always its bss: for 27 of the 90 ILCE-7M3 reference libraries it differs between QEMU and the camera because the kernel merges a neighbour into it (libInfraHdmi.so: none vs 200,704 bytes). pack_mod_v2.read_layout now caps that extension at the library's own ELF bss (page_up(p_vaddr+p_memsz) - page_up(p_vaddr+p_filesz) of the last PT_LOAD) from a <layout>.bss.json sidecar pinned to the layout's SHA-256 (tools/research/layout_bss_caps.py); in the ILCE-7M3 reference this removes 520,192 bytes from 12 library ranges, leaves libObj.so and RearLcd60fps's relocation unchanged, and layouts without a sidecar behave as before. The core uses a library's reference end only to classify hook targets."
+evidence = ["E0811"]
 
 [[frontier]]
 id = "F02"

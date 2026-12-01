@@ -2610,17 +2610,196 @@ abstract class AppLocalizations {
   /// **'Mods'**
   String get modsTitle;
 
-  /// No description provided for @modsSubtitle.
+  /// No description provided for @modsHelpTitle.
   ///
   /// In en, this message translates to:
-  /// **'Add features to your camera, from your phone'**
-  String get modsSubtitle;
+  /// **'How it works'**
+  String get modsHelpTitle;
 
-  /// No description provided for @modsSectionGuides.
+  /// No description provided for @modsHowTo.
   ///
   /// In en, this message translates to:
-  /// **'Help'**
-  String get modsSectionGuides;
+  /// **'How to do it'**
+  String get modsHowTo;
+
+  /// No description provided for @modsChooseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your camera'**
+  String get modsChooseTitle;
+
+  /// No description provided for @modsChooseIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The mods shown follow the camera and version chosen here. When a camera is plugged in and checked, the phone chooses it for you.'**
+  String get modsChooseIntro;
+
+  /// No description provided for @modsChooseVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String modsChooseVersion(String version);
+
+  /// No description provided for @modsChooseSameMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Both versions show firmware {firmware} in the camera menu. To know yours, plug the camera in and check it.'**
+  String modsChooseSameMenu(String firmware);
+
+  /// No description provided for @modsChooseOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'No mods yet'**
+  String get modsChooseOthers;
+
+  /// No description provided for @modsUnknownVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'unknown version'**
+  String get modsUnknownVersion;
+
+  /// No description provided for @modsTabUntilOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Until switched off'**
+  String get modsTabUntilOff;
+
+  /// No description provided for @modsAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available for your {model}'**
+  String modsAvailableTitle(String model);
+
+  /// No description provided for @modsAvailableNote.
+  ///
+  /// In en, this message translates to:
+  /// **'They go away when you switch the camera off. You put them back in one tap.'**
+  String get modsAvailableNote;
+
+  /// No description provided for @modsNotYetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet for your {model}'**
+  String modsNotYetTitle(String model);
+
+  /// No description provided for @modsTriedReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tried on a real {model}'**
+  String modsTriedReal(String model);
+
+  /// No description provided for @modsTriedSimulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Only tried in simulation'**
+  String get modsTriedSimulation;
+
+  /// No description provided for @modsOnlyBuilds.
+  ///
+  /// In en, this message translates to:
+  /// **'For version {builds} only. The phone checks your camera\'s version before sending it.'**
+  String modsOnlyBuilds(String builds);
+
+  /// No description provided for @modsWhyOtherBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Exists for version {builds}, not yet for your version {build}.'**
+  String modsWhyOtherBuild(String builds, String build);
+
+  /// No description provided for @modsWhyOtherBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Exists for the {other}, not yet for the {model}.{otherVowel, select, other{}}{modelVowel, select, other{}}'**
+  String modsWhyOtherBody(
+    String other,
+    String otherVowel,
+    String model,
+    String modelVowel,
+  );
+
+  /// No description provided for @modsWhyNotMade.
+  ///
+  /// In en, this message translates to:
+  /// **'Not made for your {model} yet.'**
+  String modsWhyNotMade(String model);
+
+  /// No description provided for @modsWhyKeepsSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps a setting in the camera after it is switched off: not offered on the phone yet.'**
+  String get modsWhyKeepsSetting;
+
+  /// No description provided for @modsWhyUnknownBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Made for version {builds}: the phone didn\'t recognize your camera\'s version.'**
+  String modsWhyUnknownBuild(String builds);
+
+  /// No description provided for @modsWhyMissingFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is missing from this version of the app: update the app.'**
+  String get modsWhyMissingFile;
+
+  /// No description provided for @modsWhyNotOnPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Not on the phone yet for your {model}.'**
+  String modsWhyNotOnPhone(String model);
+
+  /// No description provided for @modsNoneForModel.
+  ///
+  /// In en, this message translates to:
+  /// **'No mods yet for your {model}'**
+  String modsNoneForModel(String model);
+
+  /// No description provided for @modsNoneForCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'No mods yet for this camera'**
+  String get modsNoneForCamera;
+
+  /// No description provided for @modsNoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'For now, mods exist for: {models}.'**
+  String modsNoneBody(String models);
+
+  /// No description provided for @modsOwnTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add my own .mod file'**
+  String get modsOwnTitle;
+
+  /// No description provided for @modsOwnFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a file made for your {camera}.'**
+  String modsOwnFor(String camera);
+
+  /// No description provided for @modsOwnChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get modsOwnChoose;
+
+  /// No description provided for @phoneModsInstallOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Install {count, plural, =0{} =1{1 mod } other{{count} mods }}on the {model}{vowel, select, other{}}'**
+  String phoneModsInstallOn(int count, String model, String vowel);
+
+  /// No description provided for @modsNoteOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Plug in the camera to install.'**
+  String get modsNoteOffline;
+
+  /// No description provided for @modsNoteOtherCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Plugged in: {camera}. Choose it at the top to install.'**
+  String modsNoteOtherCamera(String camera);
 
   /// No description provided for @modsSafeTitle.
   ///
@@ -2691,13 +2870,13 @@ abstract class AppLocalizations {
   /// No description provided for @modsStateFound.
   ///
   /// In en, this message translates to:
-  /// **'{model} needs a one-time setup'**
+  /// **'{model}: a one-time setup first, on a computer'**
   String modsStateFound(String model);
 
   /// No description provided for @modsStateFoundHint.
   ///
   /// In en, this message translates to:
-  /// **'It is done once, from a computer. After that, mods install from the phone.'**
+  /// **'It is done once, with the Mod Manager on a computer. After that, mods install from this phone.'**
   String get modsStateFoundHint;
 
   /// No description provided for @modsNextFound.
@@ -2820,12 +2999,6 @@ abstract class AppLocalizations {
   /// **'Close and reopen the app, then plug the camera in again.\nIf it keeps happening, install mods with the Mod Manager on a computer.'**
   String get modsNextUnavailable;
 
-  /// No description provided for @modsNextStep.
-  ///
-  /// In en, this message translates to:
-  /// **'Next step'**
-  String get modsNextStep;
-
   /// No description provided for @modsComputerTitle.
   ///
   /// In en, this message translates to:
@@ -2889,7 +3062,7 @@ abstract class AppLocalizations {
   /// No description provided for @usbSafetyFormatShort.
   ///
   /// In en, this message translates to:
-  /// **'Reminder: if Android offers to “set up” the camera\'s card, refuse. It would erase your photos.'**
+  /// **'If Android offers to “set up” the card, refuse: it would erase your photos.'**
   String get usbSafetyFormatShort;
 
   /// No description provided for @usbSafetyAdapter.
@@ -3114,30 +3287,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =0{No install reports or logs to share yet.} =1{1 file ready to share.} other{{count} files ready to share.}}'**
   String modsExportedReceipts(int count);
 
-  /// No description provided for @modsRuntimeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose your mods'**
-  String get modsRuntimeTitle;
-
-  /// No description provided for @modsBadgeMemory.
-  ///
-  /// In en, this message translates to:
-  /// **'Until power-off'**
-  String get modsBadgeMemory;
-
-  /// No description provided for @modsRuntimeNote.
-  ///
-  /// In en, this message translates to:
-  /// **'They go away when you turn the camera off: install them again next time.'**
-  String get modsRuntimeNote;
-
-  /// No description provided for @modsTickToInstall.
-  ///
-  /// In en, this message translates to:
-  /// **'Tick what you want, then tap Install at the bottom.'**
-  String get modsTickToInstall;
-
   /// No description provided for @modsForTarget.
   ///
   /// In en, this message translates to:
@@ -3156,16 +3305,10 @@ abstract class AppLocalizations {
   /// **'Exact texts from the computer\'s Mod Manager.'**
   String get modsMacWords;
 
-  /// No description provided for @modsBadgeRecommended.
-  ///
-  /// In en, this message translates to:
-  /// **'Recommended'**
-  String get modsBadgeRecommended;
-
   /// No description provided for @modsStatusVerified.
   ///
   /// In en, this message translates to:
-  /// **'Tested on a camera'**
+  /// **'Tried on a real camera'**
   String get modsStatusVerified;
 
   /// No description provided for @modsStatusUsable.
@@ -3183,14 +3326,8 @@ abstract class AppLocalizations {
   /// No description provided for @modsStatusSimulation.
   ///
   /// In en, this message translates to:
-  /// **'Only tested in simulation'**
+  /// **'Only tried in simulation'**
   String get modsStatusSimulation;
-
-  /// No description provided for @modsStatusCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Your file'**
-  String get modsStatusCustom;
 
   /// No description provided for @modsWorksWith.
   ///
@@ -3198,77 +3335,11 @@ abstract class AppLocalizations {
   /// **'Works with'**
   String get modsWorksWith;
 
-  /// No description provided for @phoneModsNotForCamera.
-  ///
-  /// In en, this message translates to:
-  /// **'Not available for your camera yet'**
-  String get phoneModsNotForCamera;
-
-  /// No description provided for @phoneModsNoFileYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No file exists yet for your camera\'s version (firmware {firmware}, internal build {build}).'**
-  String phoneModsNoFileYet(String firmware, String build);
-
-  /// No description provided for @phoneModsNoFileModel.
-  ///
-  /// In en, this message translates to:
-  /// **'No file exists yet for the {model} (firmware {firmware}).'**
-  String phoneModsNoFileModel(String model, String firmware);
-
-  /// No description provided for @modsComputerOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Computer only, for now'**
-  String get modsComputerOnly;
-
-  /// No description provided for @phoneModsComputerOnlyWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'It can leave a change saved in the camera, and the phone only installs what a restart erases.'**
-  String get phoneModsComputerOnlyWhy;
-
-  /// No description provided for @phoneModsNotInBuild.
-  ///
-  /// In en, this message translates to:
-  /// **'Missing from this version of the app'**
-  String get phoneModsNotInBuild;
-
-  /// No description provided for @phoneModsNotInBuildWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'This version of the app was built without this mod\'s file.'**
-  String get phoneModsNotInBuildWhy;
-
-  /// No description provided for @phoneModsOtherBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The phone only has mod files for the {model} (firmware {firmware}, internal build {build}).'**
-  String phoneModsOtherBody(String model, String firmware, String build);
-
-  /// No description provided for @phoneModsBuildsBeforeRead.
-  ///
-  /// In en, this message translates to:
-  /// **'Made for internal build {builds}: the phone checks your camera\'s version before it sends it.'**
-  String phoneModsBuildsBeforeRead(String builds);
-
-  /// No description provided for @phoneModsUnknownBuild.
-  ///
-  /// In en, this message translates to:
-  /// **'The phone could not tell your camera\'s internal build, so it sends no file made for one version.'**
-  String get phoneModsUnknownBuild;
-
   /// No description provided for @phoneModsNoLoader.
   ///
   /// In en, this message translates to:
-  /// **'Install it from a computer for now: the phone can\'t install mods on the {model} yet.'**
+  /// **'The phone can\'t install mods on your {model} yet. For now, use a computer.'**
   String phoneModsNoLoader(String model);
-
-  /// No description provided for @modsNotAvailableGroup.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 more mod, not available from this phone} other{{count} more mods, not available from this phone}}'**
-  String modsNotAvailableGroup(int count);
 
   /// No description provided for @modsDevGroup.
   ///
@@ -3311,18 +3382,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How well it is tested'**
   String get modsDetailTested;
-
-  /// No description provided for @modsDetailWhere.
-  ///
-  /// In en, this message translates to:
-  /// **'Where to install it'**
-  String get modsDetailWhere;
-
-  /// No description provided for @modsDetailOnPhone.
-  ///
-  /// In en, this message translates to:
-  /// **'Can be installed from this phone'**
-  String get modsDetailOnPhone;
 
   /// No description provided for @modsDetailPowerOff.
   ///
@@ -3378,12 +3437,6 @@ abstract class AppLocalizations {
   /// **'Status'**
   String get modsMacStatus;
 
-  /// No description provided for @modsMacIfMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'If missing'**
-  String get modsMacIfMissing;
-
   /// No description provided for @modsFile.
   ///
   /// In en, this message translates to:
@@ -3395,18 +3448,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How long it lasts'**
   String get modsPersistence;
-
-  /// No description provided for @modsPhoneFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone\'s file'**
-  String get modsPhoneFile;
-
-  /// No description provided for @modsPhoneNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone app note'**
-  String get modsPhoneNote;
 
   /// No description provided for @modsInEnglish.
   ///
@@ -3420,53 +3461,11 @@ abstract class AppLocalizations {
   /// **'On the computer:'**
   String get modsMacSays;
 
-  /// No description provided for @modsUndoable.
-  ///
-  /// In en, this message translates to:
-  /// **'Can be undone from the computer: {restore}.'**
-  String modsUndoable(String restore);
-
-  /// No description provided for @phoneModsCustomTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your own .mod files (advanced)'**
-  String get phoneModsCustomTitle;
-
-  /// No description provided for @phoneModsCustomIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'For a mod someone sent you, or that you built yourself.'**
-  String get phoneModsCustomIntro;
-
-  /// No description provided for @phoneModsCustomNote.
-  ///
-  /// In en, this message translates to:
-  /// **'A .mod file doesn\'t say which camera it was made for: only add files made for your {model}, firmware {firmware} (internal build {build}).'**
-  String phoneModsCustomNote(String model, String firmware, String build);
-
-  /// No description provided for @phoneModsCustomNoteModel.
-  ///
-  /// In en, this message translates to:
-  /// **'A .mod file doesn\'t say which camera it was made for: only add files made for your {model}, firmware {firmware}.'**
-  String phoneModsCustomNoteModel(String model, String firmware);
-
   /// No description provided for @phoneModsNotOfficial.
   ///
   /// In en, this message translates to:
   /// **'Not from the official release'**
   String get phoneModsNotOfficial;
-
-  /// No description provided for @phoneModsAddCustom.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a .mod file'**
-  String get phoneModsAddCustom;
-
-  /// No description provided for @phoneModsAddCustomHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick it on your phone. The app checks it the same way as the computer before anything is sent.'**
-  String get phoneModsAddCustomHelp;
 
   /// No description provided for @phoneModsCustomSummary.
   ///
@@ -3546,101 +3545,6 @@ abstract class AppLocalizations {
   /// **'No file picker on this phone.'**
   String get phoneModsNoPicker;
 
-  /// No description provided for @modsTweaksTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Permanent changes'**
-  String get modsTweaksTitle;
-
-  /// No description provided for @modsBadgePermanent.
-  ///
-  /// In en, this message translates to:
-  /// **'Stays after power-off'**
-  String get modsBadgePermanent;
-
-  /// No description provided for @modsTweaksIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'They stay in the camera after you turn it off. They are made, and undone, from a computer only.'**
-  String get modsTweaksIntro;
-
-  /// No description provided for @modsTweaksComputerOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'On a computer'**
-  String get modsTweaksComputerOnly;
-
-  /// No description provided for @modsPermWhyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Why not from the phone'**
-  String get modsPermWhyTitle;
-
-  /// No description provided for @modsPermWhy.
-  ///
-  /// In en, this message translates to:
-  /// **'The phone only installs what a restart erases. These changes stay in the camera\'s saved settings, so they are made with the computer\'s Mod Manager, which keeps a list of what it changed in order to undo it.'**
-  String get modsPermWhy;
-
-  /// No description provided for @modsPermHowTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'How to do it on the computer'**
-  String get modsPermHowTitle;
-
-  /// No description provided for @modsPermStepConnect.
-  ///
-  /// In en, this message translates to:
-  /// **'Plug the camera into the computer and open the Mod Manager. It opens on “{guided}”; step 1, “{connect}”, tells you what to set on the camera.'**
-  String modsPermStepConnect(String guided, String connect);
-
-  /// No description provided for @modsPermStepAdvanced.
-  ///
-  /// In en, this message translates to:
-  /// **'In the left column, under “{safe}”, tick “{advanced}”. Then open “{tab}”.'**
-  String modsPermStepAdvanced(String safe, String advanced, String tab);
-
-  /// No description provided for @modsPermStepSwitch.
-  ///
-  /// In en, this message translates to:
-  /// **'In “{section}”, switch on the tweaks you want, then click “{install}” at the bottom of the window.'**
-  String modsPermStepSwitch(String section, String install);
-
-  /// No description provided for @modsPermStepConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'The window “{title}” lists each change saved in the camera. Tick “{check}”, then click “{button}”.'**
-  String modsPermStepConfirm(String title, String check, String button);
-
-  /// No description provided for @modsPermFirstTime.
-  ///
-  /// In en, this message translates to:
-  /// **'If mods are switched on too and the one-time setup was never done on this camera, that window also lists “{setup}”: the computer then asks you to restart the camera once.'**
-  String modsPermFirstTime(String setup);
-
-  /// No description provided for @modsPermShortcut.
-  ///
-  /// In en, this message translates to:
-  /// **'The easiest way, for “{tweak}”: in “{guided}”, step 2, choose “{preset}”, click “{install}”, then confirm. This also installs the “{recommended}” mods.'**
-  String modsPermShortcut(
-    String tweak,
-    String guided,
-    String preset,
-    String install,
-    String recommended,
-  );
-
-  /// No description provided for @modsPermUndo.
-  ///
-  /// In en, this message translates to:
-  /// **'To undo, camera plugged into the computer: in “{guided}”, “{section}”, click “{undoLast}” or “{restore}”, then turn the camera off and on.'**
-  String modsPermUndo(
-    String guided,
-    String section,
-    String undoLast,
-    String restore,
-  );
-
   /// No description provided for @phoneModsIntro.
   ///
   /// In en, this message translates to:
@@ -3659,12 +3563,6 @@ abstract class AppLocalizations {
   /// **'{model} · firmware {firmware}'**
   String phoneModsForModel(String model, String firmware);
 
-  /// No description provided for @phoneModsInstallSelected.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =0{Install} =1{Install 1 mod} other{Install {count} mods}}'**
-  String phoneModsInstallSelected(int count);
-
   /// No description provided for @phoneModsNeedsScan.
   ///
   /// In en, this message translates to:
@@ -3674,13 +3572,13 @@ abstract class AppLocalizations {
   /// No description provided for @phoneModsReadyNote.
   ///
   /// In en, this message translates to:
-  /// **'Ready. Nothing is written before you confirm.'**
+  /// **'Nothing is written before you confirm.'**
   String get phoneModsReadyNote;
 
   /// No description provided for @phoneModsNoneSelected.
   ///
   /// In en, this message translates to:
-  /// **'Tick at least one mod. To remove them all, just turn the camera off.'**
+  /// **'Tick at least one mod.'**
   String get phoneModsNoneSelected;
 
   /// No description provided for @phoneModsBlockedNote.
@@ -3692,7 +3590,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneModsIdentityUnconfirmed.
   ///
   /// In en, this message translates to:
-  /// **'The phone could not confirm this is a {model} with firmware {firmware}, so it won\'t write anything. Unplug the camera, plug it back in, and check it again.'**
+  /// **'The phone could not confirm this camera is the {model} with firmware {firmware}, so it won\'t write anything. Unplug the camera, plug it back in, and check it again.'**
   String phoneModsIdentityUnconfirmed(String model, String firmware);
 
   /// No description provided for @phoneModsPlanTitle.
@@ -3908,7 +3806,7 @@ abstract class AppLocalizations {
   /// No description provided for @installReceiptSaved.
   ///
   /// In en, this message translates to:
-  /// **'An install report is kept on the phone. To send it to a computer: Technical details, Share install reports.'**
+  /// **'An install report is kept on the phone. To send it to a computer: How it works, Technical details, Share install reports.'**
   String get installReceiptSaved;
 
   /// No description provided for @phoneModsBlockedTitle.
@@ -4298,7 +4196,7 @@ abstract class AppLocalizations {
   /// No description provided for @modWarnOpenGateSensor.
   ///
   /// In en, this message translates to:
-  /// **'Only tested in simulation so far. Try this step before the full version. Only one Open Gate mod at a time.'**
+  /// **'Only tried in simulation so far. Try this step before the full version. Only one Open Gate mod at a time.'**
   String get modWarnOpenGateSensor;
 
   /// No description provided for @modTitleOpenGate32.
@@ -4316,62 +4214,26 @@ abstract class AppLocalizations {
   /// No description provided for @modWarnOpenGate32.
   ///
   /// In en, this message translates to:
-  /// **'Only tested in simulation so far. Check step 1 first. Only one Open Gate mod at a time.'**
+  /// **'Only tried in simulation so far. Check step 1 first. Only one Open Gate mod at a time.'**
   String get modWarnOpenGate32;
 
-  /// No description provided for @tweakTitleRecLimit.
+  /// No description provided for @modTitleWifiSync.
   ///
   /// In en, this message translates to:
-  /// **'No 30-minute video limit'**
-  String get tweakTitleRecLimit;
+  /// **'Photos to your phone over Wi-Fi'**
+  String get modTitleWifiSync;
 
-  /// No description provided for @tweakPlainRecLimit.
+  /// No description provided for @modPlainWifiSync.
   ///
   /// In en, this message translates to:
-  /// **'Removes the stop at 29 min 50 s when recording video.'**
-  String get tweakPlainRecLimit;
+  /// **'Sends your photos to the phone over Wi-Fi. The camera makes its own Wi-Fi network and the phone picks up new photos in the background.'**
+  String get modPlainWifiSync;
 
-  /// No description provided for @tweakTitleRecLimit4k.
+  /// No description provided for @modWarnWifiSync.
   ///
   /// In en, this message translates to:
-  /// **'Longer 4K recording'**
-  String get tweakTitleRecLimit4k;
-
-  /// No description provided for @tweakPlainRecLimit4k.
-  ///
-  /// In en, this message translates to:
-  /// **'Extends 4K recording on older bodies capped at 5 minutes.'**
-  String get tweakPlainRecLimit4k;
-
-  /// No description provided for @tweakKnowRecLimit4k.
-  ///
-  /// In en, this message translates to:
-  /// **'Only changes something on bodies that have this limit.'**
-  String get tweakKnowRecLimit4k;
-
-  /// No description provided for @tweakTitleLanguage.
-  ///
-  /// In en, this message translates to:
-  /// **'All 35 menu languages'**
-  String get tweakTitleLanguage;
-
-  /// No description provided for @tweakPlainLanguage.
-  ///
-  /// In en, this message translates to:
-  /// **'Shows all 35 menu languages on region-locked cameras.'**
-  String get tweakPlainLanguage;
-
-  /// No description provided for @tweakTitlePalNtscSelector.
-  ///
-  /// In en, this message translates to:
-  /// **'PAL / NTSC choice'**
-  String get tweakTitlePalNtscSelector;
-
-  /// No description provided for @tweakPlainPalNtsc.
-  ///
-  /// In en, this message translates to:
-  /// **'Shows the PAL / NTSC choice in the camera\'s Setup menu.'**
-  String get tweakPlainPalNtsc;
+  /// **'Switch it off in MENU → Mods before you power off the camera. Put your own Wi-Fi password in wifisync.cfg on the memory card: without it, anyone nearby who knows the default password can take your photos.'**
+  String get modWarnWifiSync;
 
   /// No description provided for @modTitleOpenGate5400Test.
   ///
@@ -4442,7 +4304,7 @@ abstract class AppLocalizations {
   /// No description provided for @modKnowPhotonBin6mp.
   ///
   /// In en, this message translates to:
-  /// **'Experimental, only tested in simulation.'**
+  /// **'Experimental, only tried in simulation.'**
   String get modKnowPhotonBin6mp;
 
   /// No description provided for @modTitleUsbStreamingTest.

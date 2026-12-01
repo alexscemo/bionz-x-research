@@ -40,6 +40,13 @@
     "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first.": "Vérifié en émulateur (Unicorn + QEMU sony-a6400 en direct). 5.1K True 4K par défaut (5064x3376 -> 3240x2160 3:2). Vérifiez d'abord l'étape capteur (Sensor Stage).",
     "Missing OpenGate32.mod": "Fichier OpenGate32.mod manquant",
 
+    "Sends your photos to the phone over Wi-Fi: a 5 GHz access point on the camera serves new .JPG / .ARW files in the background (port 8765).": "Envoie vos photos au téléphone par Wi-Fi : un point d'accès 5 GHz sur l'appareil sert les nouveaux fichiers .JPG / .ARW en arrière-plan (port 8765).",
+    "One SMOD v2 package for the ILCE-6400 2.00 (builds 8.2.5.7 and 8.2.6.0), ILCE-6400A 1.01, ILCE-6100 and ILCE-7RM3A: at ON it picks the camera profile that matches the body and its libraries, and refuses ON on any other. Reads the card read-only; E:\\mods\\wifisync.cfg sets the network name, password and channel.": "Un seul paquet SMOD v2 pour l'ILCE-6400 2.00 (builds 8.2.5.7 et 8.2.6.0), l'ILCE-6400A 1.01, l'ILCE-6100 et l'ILCE-7RM3A : à ON, il choisit le profil d'appareil qui correspond au boîtier et à ses bibliothèques, et refuse ON sur tout autre boîtier. Lit la carte en lecture seule ; E:\\mods\\wifisync.cfg règle le nom du réseau, le mot de passe et le canal.",
+    "ILCE-6400 (FW 2.00) · Tried on a real ILCE-6400 (8.2.5.7)": "ILCE-6400 (FW 2.00) · essayé sur un vrai ILCE-6400 (8.2.5.7)",
+    "ILCE-6400A (FW 1.01) · QEMU/Unicorn Verified": "ILCE-6400A (FW 1.01) · vérifié sous QEMU/Unicorn",
+    "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.": "Désactivez WiFiSync dans MENU -> Mods de l'appareil avant de l'éteindre. Sans E:\\mods\\wifisync.cfg sur la carte, son Wi-Fi utilise un mot de passe publié : n'importe qui à proximité peut s'y connecter et récupérer vos photos.",
+    "Missing WiFiSync.mod": "Fichier WiFiSync.mod manquant",
+
     "Removes the 29m50s continuous movie recording cap.": "Supprime la limite de 29 min 50 s d'enregistrement vidéo continu.",
     "Updates Sony backup property 0x003c0373..75 via per-property PMCA Senser access and saves to flash.": "Modifie la propriété de sauvegarde Sony 0x003c0373..75 par l'accès PMCA Senser propriété par propriété, puis l'enregistre en mémoire flash.",
     "Extends the 4K movie recording time cap on legacy 5-minute-capped bodies.": "Allonge la limite de durée d'enregistrement vidéo 4K sur les anciens boîtiers limités à 5 minutes.",

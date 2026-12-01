@@ -58,7 +58,7 @@
     "mods": {
       "title": "Mod Loader and firmware mods",
       "doc": "docs/map/mods.md",
-      "reviewed": "2026-11-27",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "native-debugger": {
@@ -70,7 +70,7 @@
     "platform-multidevice": {
       "title": "CXD90045 multi-device platform",
       "doc": "docs/map/platform-multidevice.md",
-      "reviewed": "2026-11-30",
+      "reviewed": "2026-12-01",
       "evidence_span": "see record index"
     },
     "qemu-a6400": {
@@ -635,14 +635,23 @@
         "C8503",
         "C8501",
         "C8502",
+        "C8512",
+        "C8515",
         "C8511",
+        "C8517",
+        "C8519",
+        "C8520",
+        "C8521",
         "C8504",
         "C8505",
+        "C8522",
         "C8506",
         "C8507",
         "C8508",
         "C8509",
-        "C8514"
+        "C8514",
+        "C8516",
+        "C8518"
       ],
       "inactive_claims": [
         "R01",
@@ -1531,7 +1540,8 @@
         "C24",
         "C495",
         "C8100",
-        "C8101"
+        "C8101",
+        "C8102"
       ],
       "inactive_claims": []
     },
@@ -2092,7 +2102,9 @@
         "C19",
         "C20",
         "C22",
-        "C31"
+        "C31",
+        "C35",
+        "C36"
       ],
       "inactive_claims": []
     },
@@ -2169,7 +2181,8 @@
       ],
       "anchor": "mods.md#mod-rear-lcd-60fps",
       "active_claims": [
-        "C17"
+        "C17",
+        "C35"
       ],
       "inactive_claims": []
     },
@@ -2257,6 +2270,45 @@
       "anchor": "mods.md#mod-slog3-ext",
       "active_claims": [
         "C30"
+      ],
+      "inactive_claims": []
+    },
+    "mod.a6000-mods-menu": {
+      "area": "mods",
+      "name": "ILCE-6000 Mods menu rows (Look, PhotonBin 6MP, PerfFix test row)",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "mods/a6000/mods_menu",
+        "mm_install.py",
+        "Look",
+        "LogC3",
+        "Classic Chrome",
+        "CmnViewProcessDataMgr",
+        "viewUnified2 +0x452e80",
+        "ProcId 0xF1"
+      ],
+      "anchor": "mods.md#mod-a6000-mods-menu",
+      "active_claims": [
+        "C32",
+        "C34"
+      ],
+      "inactive_claims": []
+    },
+    "mod.a6000-photonbin": {
+      "area": "mods",
+      "name": "PhotonBin 6MP for the ILCE-6000",
+      "kind": "module",
+      "address": null,
+      "aliases": [
+        "mods/a6000/photon_bin_6mp",
+        "pb_install.py",
+        "dcf_Lib::WriteRawFile",
+        "libmpr +0x381a18"
+      ],
+      "anchor": "mods.md#mod-a6000-photonbin",
+      "active_claims": [
+        "C33"
       ],
       "inactive_claims": []
     },
@@ -2439,7 +2491,9 @@
       "active_claims": [
         "C15",
         "C16",
-        "C18"
+        "C18",
+        "C19",
+        "C20"
       ],
       "inactive_claims": []
     },
@@ -3351,6 +3405,7 @@
         "C7946",
         "C7948",
         "C7947",
+        "C6029",
         "C7949"
       ],
       "inactive_claims": [
@@ -15246,6 +15301,20 @@
     ],
     "E0808": [
       {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C35",
+        "file": "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C19",
+        "file": "0808-ilce-7m3-volatile-ram-launcher-libjiritsu-404-and-hooked-smod-in-qemu.md",
+        "status": "verified-physical"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C936",
@@ -15282,6 +15351,42 @@
         "id": "C937",
         "file": "0810-ilce-7m3-self-contained-ram-kit-libjit-and-persistent-state-lock-in-qemu.md",
         "status": "verified-offline"
+      }
+    ],
+    "E0811": [
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C35",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C36",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C19",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "claim",
+        "id": "C20",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "platform-multidevice",
+        "kind": "hazard",
+        "id": "H02",
+        "file": "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md"
       }
     ],
     "E1777": [
@@ -25085,6 +25190,13 @@
         "status": "verified-offline"
       },
       {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8102",
+        "file": "4003-avcam-s2b-dfe-mmio-and-pure-constructors.md",
+        "status": "verified-offline"
+      },
+      {
         "area": "qemu-a6400",
         "kind": "claim",
         "id": "C4003",
@@ -25157,6 +25269,13 @@
         "area": "imaging-pipeline",
         "kind": "claim",
         "id": "C8100",
+        "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
+        "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8102",
         "file": "4006-avcam-s2b-liro-linked-mmio-and-tags-closure.md",
         "status": "verified-offline"
       },
@@ -26449,6 +26568,22 @@
         "id": "C6028",
         "file": "6028-avcam-9r-s4-band-v19-209-oril-exif-ifd-and-nzgraph-upgrades.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6029",
+        "file": "6028-avcam-9r-s4-band-v19-209-oril-exif-ifd-and-nzgraph-upgrades.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E6029": [
+      {
+        "area": "qemu-a6400",
+        "kind": "claim",
+        "id": "C6029",
+        "file": "6029-avcam-9r-s4-band-v20-depko-kuser-abs32-and-tailcall-upgrades.md",
+        "status": "verified-offline"
       }
     ],
     "E7000": [
@@ -27617,6 +27752,22 @@
         "id": "C8101",
         "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8102",
+        "file": "8101-dfeout-drive-mode-header-lookup-and-script-players.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8102": [
+      {
+        "area": "imaging-pipeline",
+        "kind": "claim",
+        "id": "C8102",
+        "file": "8102-dfeout-o2b-trssgc-object-base-census.md",
+        "status": "verified-offline"
       }
     ],
     "E8501": [
@@ -27709,12 +27860,93 @@
         "status": "verified-offline"
       }
     ],
+    "E8512": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8512",
+        "file": "8512-libobj-o1b-input-callbacks.md",
+        "status": "verified-offline"
+      }
+    ],
     "E8514": [
       {
         "area": "l3-userspace",
         "kind": "claim",
         "id": "C8514",
         "file": "8514-libobj-o2f-net.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8515": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8515",
+        "file": "8515-libobj-o2d-display.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8516": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8516",
+        "file": "8516-libobj-o1b-wrppr-input.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8517": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8517",
+        "file": "8517-libobj-o2f-model-toinstance.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8518": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8518",
+        "file": "8518-libobj-o1a-plt-slot-providers.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8519": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8519",
+        "file": "8519-libobj-o1a-defroot-exports.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8520": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8520",
+        "file": "8520-libobj-o1b-widget-lifecycle.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8521": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8521",
+        "file": "8521-libobj-o1c-gen-lifecycle.md",
+        "status": "verified-offline"
+      }
+    ],
+    "E8522": [
+      {
+        "area": "l3-userspace",
+        "kind": "claim",
+        "id": "C8522",
+        "file": "8522-libobj-o2c-still-effect.md",
         "status": "verified-offline"
       }
     ],
@@ -30116,6 +30348,27 @@
         "id": "C07",
         "file": "external-zve10-menu/README.md",
         "status": "verified-offline"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C32",
+        "file": "external-a6000-mods/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C33",
+        "file": "external-a6000-mods/README.md",
+        "status": "verified-physical"
+      },
+      {
+        "area": "mods",
+        "kind": "claim",
+        "id": "C34",
+        "file": "external-a6000-mods/README.md",
+        "status": "verified-physical"
       },
       {
         "area": "mods",
@@ -32787,6 +33040,10 @@
     "0810-ilce-7m3-self-contained-ram-kit-libjit-and-persistent-state-lock-in-qemu.md": [
       "qemu-a6400"
     ],
+    "0811-ilce-7m3-jiritsu-ram-route-and-read-only-partition-capture-on-the-camera.md": [
+      "mods",
+      "platform-multidevice"
+    ],
     "1777-avcam-compound-imaging-and-lens-correction.md": [
       "qemu-a6400"
     ],
@@ -35218,6 +35475,18 @@
     "4030-avcam-s9r-error-untagged-band.md": [
       "qemu-a6400"
     ],
+    "4031-avcam-s2a-cdiag-untagged-ledger.md": [
+      "qemu-a6400"
+    ],
+    "4032-avcam-s2d-iml-handler-nl-bands.md": [
+      "qemu-a6400"
+    ],
+    "4033-avcam-s1b-sdf-int-error-nl-band.md": [
+      "qemu-a6400"
+    ],
+    "4034-avcam-s1b-sdf-nl-remainder.md": [
+      "qemu-a6400"
+    ],
     "5000-avcam-s2c-mif-pages-and-isp-contracts.md": [
       "imaging-pipeline"
     ],
@@ -35527,6 +35796,9 @@
     "8101-dfeout-drive-mode-header-lookup-and-script-players.md": [
       "imaging-pipeline"
     ],
+    "8102-dfeout-o2b-trssgc-object-base-census.md": [
+      "imaging-pipeline"
+    ],
     "8501-libobj-o1b-viewbase-model-bridge.md": [
       "l3-userspace"
     ],
@@ -35557,7 +35829,34 @@
     "8511-libobj-o1b-input-ctrl.md": [
       "l3-userspace"
     ],
+    "8512-libobj-o1b-input-callbacks.md": [
+      "l3-userspace"
+    ],
     "8514-libobj-o2f-net.md": [
+      "l3-userspace"
+    ],
+    "8515-libobj-o2d-display.md": [
+      "l3-userspace"
+    ],
+    "8516-libobj-o1b-wrppr-input.md": [
+      "l3-userspace"
+    ],
+    "8517-libobj-o2f-model-toinstance.md": [
+      "l3-userspace"
+    ],
+    "8518-libobj-o1a-plt-slot-providers.md": [
+      "l3-userspace"
+    ],
+    "8519-libobj-o1a-defroot-exports.md": [
+      "l3-userspace"
+    ],
+    "8520-libobj-o1b-widget-lifecycle.md": [
+      "l3-userspace"
+    ],
+    "8521-libobj-o1c-gen-lifecycle.md": [
+      "l3-userspace"
+    ],
+    "8522-libobj-o2c-still-effect.md": [
       "l3-userspace"
     ],
     "9001-l3-grm-osd-unit-4092e-refusal-and-newselect-timer-fix.md": [
@@ -35988,6 +36287,9 @@
     ],
     "external-a6000-emulator/README.md": [
       "a6000-emulator"
+    ],
+    "external-a6000-mods/README.md": [
+      "mods"
     ],
     "external-bitrate-boost-retail-200/README.md": [
       "mods"

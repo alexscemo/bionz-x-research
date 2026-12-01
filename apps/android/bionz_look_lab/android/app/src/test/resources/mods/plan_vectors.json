@@ -39,10 +39,12 @@
      "exclusive_group": null,
      "requires_ack": false,
      "warning": null,
-     "available": false,
-     "unavailable_reason": "No RearLcd60fps.mod is published for build 8.2.5.7: the repository's mods/rear_lcd_60fps/RearLcd60fps.mod is the captured 8.2.6.0 build.",
-     "path": null,
-     "smod": null
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/RearLcd60fps.mod",
+     "smod": {
+      "sha256": "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"
+     }
     },
     {
      "id": "mods_tab_look",
@@ -52,7 +54,7 @@
      "requires_ack": false,
      "warning": null,
      "available": false,
-     "unavailable_reason": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
+     "unavailable_reason": "ModsTabLook.mod for build 8.2.5.7 is in the repository (mods/ilce_6400_8257/), but the Mod Loader v2 core the phone installs (release mlv2-layout-build-5) looks for its hook at the 8.2.6.0 address only: the mod would switch on and the Mods tab would keep the sixth tab's icon. It is offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present()).",
      "path": null,
      "smod": null
     },
@@ -82,6 +84,20 @@
      "path": "mods/ilce_6400-8.2.5.7/OpenGate32.mod",
      "smod": {
       "sha256": "dd06fa2671da5d7b1c4693f9d18e4b12a659aeee40b514f54a26f33b46af2de4"
+     }
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "requires_ack": true,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/WiFiSync.mod",
+     "smod": {
+      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
      }
     }
    ],
@@ -124,10 +140,12 @@
      "exclusive_group": null,
      "requires_ack": false,
      "warning": null,
-     "available": false,
-     "unavailable_reason": "No RearLcd60fps.mod is published for build 8.2.5.7: the repository's mods/rear_lcd_60fps/RearLcd60fps.mod is the captured 8.2.6.0 build.",
-     "path": null,
-     "smod": null
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/RearLcd60fps.mod",
+     "smod": {
+      "sha256": "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"
+     }
     },
     {
      "id": "mods_tab_look",
@@ -137,7 +155,7 @@
      "requires_ack": false,
      "warning": null,
      "available": false,
-     "unavailable_reason": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
+     "unavailable_reason": "ModsTabLook.mod for build 8.2.5.7 is in the repository (mods/ilce_6400_8257/), but the Mod Loader v2 core the phone installs (release mlv2-layout-build-5) looks for its hook at the 8.2.6.0 address only: the mod would switch on and the Mods tab would keep the sixth tab's icon. It is offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present()).",
      "path": null,
      "smod": null
     },
@@ -167,6 +185,20 @@
      "path": "mods/ilce_6400-8.2.5.7/OpenGate32.mod",
      "smod": {
       "sha256": "dd06fa2671da5d7b1c4693f9d18e4b12a659aeee40b514f54a26f33b46af2de4"
+     }
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "requires_ack": true,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/WiFiSync.mod",
+     "smod": {
+      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
      }
     },
     {
@@ -237,10 +269,12 @@
      "exclusive_group": null,
      "requires_ack": false,
      "warning": null,
-     "available": false,
-     "unavailable_reason": "No RearLcd60fps.mod is published for build 8.2.5.7: the repository's mods/rear_lcd_60fps/RearLcd60fps.mod is the captured 8.2.6.0 build.",
-     "path": null,
-     "smod": null
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/RearLcd60fps.mod",
+     "smod": {
+      "sha256": "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"
+     }
     },
     {
      "id": "mods_tab_look",
@@ -250,7 +284,7 @@
      "requires_ack": false,
      "warning": null,
      "available": false,
-     "unavailable_reason": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
+     "unavailable_reason": "ModsTabLook.mod for build 8.2.5.7 is in the repository (mods/ilce_6400_8257/), but the Mod Loader v2 core the phone installs (release mlv2-layout-build-5) looks for its hook at the 8.2.6.0 address only: the mod would switch on and the Mods tab would keep the sixth tab's icon. It is offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present()).",
      "path": null,
      "smod": null
     },
@@ -280,6 +314,20 @@
      "path": "mods/ilce_6400-8.2.5.7/OpenGate32.mod",
      "smod": {
       "sha256": "dd06fa2671da5d7b1c4693f9d18e4b12a659aeee40b514f54a26f33b46af2de4"
+     }
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "requires_ack": true,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.5.7/WiFiSync.mod",
+     "smod": {
+      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
      }
     }
    ],
@@ -336,10 +384,12 @@
      "exclusive_group": null,
      "requires_ack": false,
      "warning": null,
-     "available": false,
-     "unavailable_reason": "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none.",
-     "path": null,
-     "smod": null
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.6.0/ModsTabLook.mod",
+     "smod": {
+      "sha256": "07a684c6c29e08b4001708b92cc10c4847a05ec8247f60859de5e8b110e05f15"
+     }
     },
     {
      "id": "open_gate_sensor",
@@ -367,6 +417,20 @@
      "path": "mods/ilce_6400-8.2.6.0/OpenGate32.mod",
      "smod": {
       "sha256": "cf782455097396083362a4b1a6dc876bd44af4633b167ea2376ed924e6384c1d"
+     }
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "requires_ack": true,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400-8.2.6.0/WiFiSync.mod",
+     "smod": {
+      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
      }
     }
    ],
@@ -443,6 +507,18 @@
      "exclusive_group": "open_gate",
      "requires_ack": true,
      "warning": "Emulator-verified (Unicorn + live sony-a6400 QEMU). Defaults to 5.1K True 4K (5064x3376 -> 3240x2160 3:2). Verify Sensor Stage first.",
+     "available": false,
+     "unavailable_reason": "The camera's build was not read, or its fingerprint is not one of the builds the phone has files for: no file made for one build is sent (the phone never guesses).",
+     "path": null,
+     "smod": null
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "requires_ack": true,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
      "available": false,
      "unavailable_reason": "The camera's build was not read, or its fingerprint is not one of the builds the phone has files for: no file made for one build is sent (the phone never guesses).",
      "path": null,
@@ -535,6 +611,20 @@
      "path": "mods/ilce_6400a/OpenGate32.mod",
      "smod": {
       "sha256": "bfc03026fec4f1cac951017d5f909721bdf81c8f0b31f788b244fc18ee7414dd"
+     }
+    },
+    {
+     "id": "wifisync",
+     "title": "WiFiSync (Wi-Fi Photo Transfer)",
+     "filename": "WiFiSync.mod",
+     "exclusive_group": null,
+     "requires_ack": true,
+     "warning": "Turn WiFiSync OFF in camera MENU -> Mods before power-off. Without E:\\mods\\wifisync.cfg on the card its Wi-Fi uses a published password: anyone nearby can join and fetch your photos.",
+     "available": true,
+     "unavailable_reason": null,
+     "path": "mods/ilce_6400a/WiFiSync.mod",
+     "smod": {
+      "sha256": "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
      }
     },
     {
@@ -1287,8 +1377,7 @@
    "mac_plan": {
     "has_changes": true,
     "blocking_errors": [
-     "No RearLcd60fps.mod is published for build 8.2.5.7: the repository's mods/rear_lcd_60fps/RearLcd60fps.mod is the captured 8.2.6.0 build.",
-     "No ModsTabLook.mod is published for the ILCE-6400: the repository and its releases have none."
+     "ModsTabLook.mod for build 8.2.5.7 is in the repository (mods/ilce_6400_8257/), but the Mod Loader v2 core the phone installs (release mlv2-layout-build-5) looks for its hook at the 8.2.6.0 address only: the mod would switch on and the Mods tab would keep the sixth tab's icon. It is offered once a Mod Loader release has the 8.2.5.7 check (core.c mtl_present())."
     ],
     "warnings": [],
     "requires_confirmation": false,
@@ -1302,6 +1391,13 @@
       "filename": "MenuTouchFull.mod",
       "path": "mods/ilce_6400-8.2.5.7/MenuTouchFull.mod",
       "sha256": "6abfd294cbd72f36cfda4e6ad4e02ece3754886b145128f823e6593c0b796ad5"
+     },
+     {
+      "id": "rear_lcd_60fps",
+      "title": "Rear LCD 60fps (High Quality)",
+      "filename": "RearLcd60fps.mod",
+      "path": "mods/ilce_6400-8.2.5.7/RearLcd60fps.mod",
+      "sha256": "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"
      }
     ],
     "mods_to_update": [],

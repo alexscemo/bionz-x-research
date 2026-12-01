@@ -189,8 +189,10 @@
       "vaddr": "0x003aea64",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "_ZN7LkmWIFID2Ev",
@@ -247,160 +249,200 @@
       "vaddr": "0x0058c2ec",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelNetBrowseToInstance",
       "vaddr": "0x0063c7f0",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelNetDeleteToInstance",
       "vaddr": "0x0064a294",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelNetHighlightMakeScenarioToInstance",
       "vaddr": "0x0064dec8",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelNetHighlightSaveToInstance",
       "vaddr": "0x006508f4",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelNetInfoToInstance",
       "vaddr": "0x00651044",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelNetSettingToInstance",
       "vaddr": "0x00655920",
       "size": 36,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelNetStreamingToInstance",
       "vaddr": "0x00659f9c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelNetTransferToInstance",
       "vaddr": "0x0065a92c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelNetworkInfoToInstance",
       "vaddr": "0x0065aba0",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelNetworkSettingToInstance",
       "vaddr": "0x0065add0",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelUsbAutoToInstance",
       "vaddr": "0x00717ed4",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelUsbHostToInstance",
       "vaddr": "0x00719bc0",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelUsbLiveViewToInstance",
       "vaddr": "0x0071a588",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelUsbMassToInstance",
       "vaddr": "0x0071a85c",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelUsbMtpToInstance",
       "vaddr": "0x0071c3dc",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelUsbPowerToInstance",
       "vaddr": "0x0071e0dc",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelWifiBackupToInstance",
       "vaddr": "0x00721d58",
       "size": 36,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelWifiInfoToInstance",
       "vaddr": "0x00723800",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "ModelWifiSettingToInstance",
       "vaddr": "0x0072781c",
       "size": 36,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8517"
+      ]
     },
     {
       "symbol": "_ZN7InfraTp15SetLineTpConfigEP22_InfraTpPositionConfig",
@@ -1094,8 +1136,8 @@
   "functions": {
     "total": 48,
     "unmapped": 0,
-    "located": 24,
-    "decompiled": 21,
+    "located": 3,
+    "decompiled": 42,
     "spec_ready": 3,
     "sample_entries": [
       {

@@ -80,7 +80,7 @@ class ScanStats:
 
 
 def _in_target(address: int) -> bool:
-    return domains.page_of(address) in domains.PAGE_BY_ADDR
+    return domains.is_target(address)
 
 
 def _cc_conditional(ins) -> bool:

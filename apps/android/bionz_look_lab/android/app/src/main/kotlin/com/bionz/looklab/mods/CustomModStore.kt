@@ -123,7 +123,7 @@ class CustomModStore(private val dir: File) {
         val BUILTIN_MOD_FILENAMES: Set<String> = setOf(
             "arrivederci.mod", "menutouchfull.mod", "modstablook.mod", "opengate32.mod",
             "opengate_5400_test.mod", "opengatesensor.mod", "photonbin6mp.mod", "rcraw_enable_test.mod",
-            "rcraw_w2_probe.mod", "rearlcd60fps.mod", "usbstreamingtest.mod",
+            "rcraw_w2_probe.mod", "rearlcd60fps.mod", "usbstreamingtest.mod", "wifisync.mod",
         )
 
         /**

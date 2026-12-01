@@ -37,10 +37,11 @@
     },
     {
       "id": "plt-rel-plt-abi",
-      "state": "DECOMPILED",
+      "state": "SPEC_READY",
       "description": ".rel.plt / .plt lazy-binding stubs and 1,919 external symbol imports",
       "evidence": [
-        "E2746"
+        "E2746",
+        "E8518:O1A:plt-providers"
       ]
     }
   ],

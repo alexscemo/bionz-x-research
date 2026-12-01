@@ -13,48 +13,60 @@
       "vaddr": "0x001ef504",
       "size": 16,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
     },
     {
       "symbol": "ModelBeautyEffectToInstance",
       "vaddr": "0x003b879c",
       "size": 46,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
     },
     {
       "symbol": "ModelEffectSlowPbToInstance",
       "vaddr": "0x0054a338",
       "size": 48,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
     },
     {
       "symbol": "ModelStillIntervalRecToInstance",
       "vaddr": "0x006cb6c8",
       "size": 34,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
     },
     {
       "symbol": "ModelStillRecToInstance",
       "vaddr": "0x006f79ec",
       "size": 36,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
     },
     {
       "symbol": "ObjStillRecorder_Init",
       "vaddr": "0x00991590",
       "size": 16,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
     },
     {
       "symbol": "ObjStillRecorder_Exit",
@@ -71,16 +83,20 @@
       "vaddr": "0x009915ac",
       "size": 38,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
     },
     {
       "symbol": "ObjStillRecorder_Destroy",
       "vaddr": "0x009915d2",
       "size": 14,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
     },
     {
       "symbol": "ObjStillRecorder_RegisterCommand",
@@ -107,8 +123,10 @@
       "vaddr": "0x0099923c",
       "size": 36,
       "cpp_class": "UtilStillSize",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
     },
     {
       "symbol": "_ZN13UtilStillSize14CheckStillSizeEPN12MprCtrlStill15_StillSizeTableEN9DefStruct10CameraModeENS_8RectSizeEPbPNS_10SizeStatusE",
@@ -145,8 +163,10 @@
       "vaddr": "0x00df59f4",
       "size": 68,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
     },
     {
       "symbol": "InfraStillPool_Exit",
@@ -163,16 +183,20 @@
       "vaddr": "0x00e2a418",
       "size": 76,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
     },
     {
       "symbol": "ObjEffect_Destroy",
       "vaddr": "0x00e2a464",
       "size": 14,
       "cpp_class": "<C/other>",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8522"
+      ]
     },
     {
       "symbol": "ObjEffect_RegisterCommand",
@@ -742,8 +766,8 @@
   "functions": {
     "total": 21,
     "unmapped": 0,
-    "located": 12,
-    "decompiled": 7,
+    "located": 0,
+    "decompiled": 19,
     "spec_ready": 2,
     "sample_entries": [
       {

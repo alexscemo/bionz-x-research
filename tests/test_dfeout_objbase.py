@@ -1,7 +1,7 @@
 """Tests for the dfeout object-base origins (tools/research/dfeout_objbase.py).
 
 The synthetic cases run without firmware (CI). The last class needs the local
-ILCE-6400 2.00 av-cam.bin and pins the E8100/E8101 counts.
+ILCE-6400 2.00 av-cam.bin and pins the E8100/E8101/E8102 counts.
 """
 from __future__ import annotations
 
@@ -99,6 +99,34 @@ class TestReplaySites(unittest.TestCase):
             (m, m + 0x0C, 0xFC0A7018, "write", 4, None),  # read+1: differs per fill -> no value
         })
 
+    def test_fixture_argument_values_are_not_kept(self) -> None:
+        data, cls = self._synthetic()
+        img = bytearray(data)
+        # method @0x20: ldr r0,[r0,#4] ; str r1,[r0,#0x20] ; bx lr
+        struct.pack_into("<3H", img, 0x20, 0x6840, 0x6201, 0x4770)
+        m = BASE + 0x20
+        for fixture, value in ((False, 0x55), (True, None)):
+            c = ob.ObjectClass(name="synthetic", ctor=BASE, vtable=BASE + 0x40, instances=((0,),),
+                               calls=(ob.MethodCall(va=m, args=(0x55,), fixture_values=fixture),))
+            sites, stats = ob.replay_sites(bytes(img), BASE, (c,))
+            self.assertEqual(stats.incomplete_calls, [])
+            self.assertEqual([(s.address, s.kind, s.value) for s in sites], [(0xFC0A7020, "write", value)])
+
+    def test_instances_keep_their_own_values_at_a_shared_site(self) -> None:
+        img = _image()
+        # ctor @0x00: str r1,[r0,#0x0c] ; bx lr     (id in r1)
+        struct.pack_into("<2H", img, 0x00, 0x60C1, 0x4770)
+        # method @0x10: ldr r1,[r0,#0x0c] ; ldr r2,[pc,#4] ; str r1,[r2] ; bx lr ; .word 0xFC0A0000
+        struct.pack_into("<4H", img, 0x10, 0x68C1, 0x4A01, 0x6011, 0x4770)
+        _put(img, 0x18, 0xFC0A0000)
+        _put(img, 0x40, BASE + 0x10 | 1)
+        cls = ob.ObjectClass(name="synthetic", ctor=BASE, vtable=BASE + 0x40, instances=((1,), (2,)),
+                             calls=(ob.MethodCall(slot=0),))
+        sites, stats = ob.replay_sites(bytes(img), BASE, (cls,))
+        self.assertEqual(stats.incomplete_calls, [])
+        self.assertEqual([(s.site_va, s.address, s.value) for s in sites],
+                         [(BASE + 0x14, 0xFC0A0000, 1), (BASE + 0x14, 0xFC0A0000, 2)])
+
 
 class TestA6400ObjectBaseCounts(unittest.TestCase):
     @classmethod
@@ -116,20 +144,24 @@ class TestA6400ObjectBaseCounts(unittest.TestCase):
         for a in regs:
             d = domains.domain_for_address(a)
             by_domain[d] = by_domain.get(d, 0) + 1
-        self.assertEqual(by_domain, {"O1B": 144, "O2B": 50, "O1A": 2})
-        self.assertIn(0xFC0A0200, regs)
-        self.assertIn(0xFC0A0204, regs)
-        self.assertEqual(len({s.function_va for s in self.replay + self.scripts}), 13)
+        self.assertEqual(by_domain, {"O1B": 144, "O2B": 80, "O1A": 4})
+        for a in (0xFC0A0000, 0xFC0A0004, 0xFC0A0200, 0xFC0A0204):
+            self.assertIn(a, regs)
+        self.assertEqual(len({s.function_va for s in self.replay + self.scripts}), 23)
         self.assertEqual(len(self.stats.headers), 13)
         self.assertEqual(self.stats.lookup_failed_ids, [])
         self.assertEqual(self.stats.script_slots, {"+0x08": 12, "+0x0c": 1, "+0x18": 6, "+0x38": 12})
         self.assertEqual((self.stats.scripts, len(self.scripts)), (31, 1536))
         self.assertEqual(self.stats.script_leads, {"0xfc099000": 3, "0xfc0a1000": 30})
 
-    def test_only_the_unbounded_outsgc_stop_poll_is_incomplete(self) -> None:
+    def test_only_the_unbounded_stop_polls_are_incomplete(self) -> None:
+        # OutSgc stop (E8100) and TrsSgc stop [1] (E8102) wait on a busy bit without a bound.
         self.assertEqual(self.stats.incomplete_calls, [
             "Camera::DFECore::Ofmt_OutSgc 0x63cd79d4 (0,) fill=0xffffffff",
             "Camera::DFECore::Ofmt_OutSgc 0x63cd79d4 (1,) fill=0xffffffff",
+            "Camera::DFECore::TrsSgc 0x63cdaa10 (0,) fill=0xffffffff",
+            "Camera::DFECore::TrsSgc 0x63cdaa10 (1,) fill=0xffffffff",
+            "Camera::DFECore::TrsSgc 0x63cdaa10 (2,) fill=0xffffffff",
         ])
         self.assertEqual(set(self.stats.stub_hits), {"0x6393ff0c", "0x635dcfa4", "0x635dcfc0", "0x637856c8"})
 
@@ -139,6 +171,25 @@ class TestA6400ObjectBaseCounts(unittest.TestCase):
         self.assertIn((0xFC0A0200, 0x20), writes)
         self.assertIn((0xFC0A7000, 1), writes)
         self.assertIn((0xFC0A7400, 1), writes)
+
+    def test_trssgc_register_windows(self) -> None:
+        trs = [s for s in self.replay if domains.window_of(s.address) is not None]
+        offsets = {s.address - domains.window_of(s.address).start for s in trs}
+        self.assertEqual(offsets, {0x00, 0x08, 0x10, 0x14, 0x18, 0x1C, 0x20, 0x24, 0x28, 0x2C})
+        self.assertEqual({domains.window_of(s.address).start for s in trs},
+                         {0xFC0A1500, 0xFC0A2500, 0xFC0AB500})
+        self.assertFalse([s for s in self.replay if domains.page_of(s.address) == 0xFC00A000])
+        writes = {(s.function_va, s.address, s.value) for s in self.replay if s.kind == "write"}
+        # Start [0]: DfeTop set bit per id, then +0x00 = 1; stop [1]: +0x2c = 0, +0x00 = 0.
+        for bit in (0x0A, 0x0B, 0x17):
+            self.assertIn((0x63CDA932, 0xFC0A0000, 1 << bit), writes)
+        for regs in (0xFC0A1500, 0xFC0A2500, 0xFC0AB500):
+            self.assertIn((0x63CDA932, regs, 1), writes)
+            self.assertIn((0x63CDAA10, regs, 0), writes)
+            self.assertIn((0x63CDAA10, regs + 0x2C, 0), writes)
+            # Values from fixture arguments (size setters, slot [4] source id) are not kept.
+            self.assertIn((0x63CDAAE6, regs + 0x24, None), writes)
+            self.assertIn((0x63CDA9E6, regs + 0x2C, None), writes)
 
 
 if __name__ == "__main__":

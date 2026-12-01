@@ -113,11 +113,54 @@ PAGES: tuple[PageDef, ...] = (
 PAGE_BY_ADDR = {p.page: p for p in PAGES}
 
 
+@dataclass(frozen=True)
+class RegisterWindow:
+    """A register block smaller than a page, owned by one domain.
+
+    A window is a target range in its own right, also on a page that is not a
+    target page, and it overrides the page's domain for the addresses it covers.
+    The ``pages`` metric is unchanged: a window is not a target page.
+    """
+
+    start: int
+    end: int  # exclusive
+    domain: str
+    block: str
+    evidence: tuple[str, ...]
+
+
+# Camera::DFECore::TrsSgc (E8102): the constructor stores a per-id bias
+# (0xFC000000 / 0xFC001000 / 0xFC00A000) and every register helper adds 0xA1500,
+# so the three instances use the same +0x00..+0x2C layout at +0x500 of three
+# pages. The class belongs to O2B; 0xFC0A1000 is an O1B (DrvSGC) page and
+# 0xFC0A2000 / 0xFC0AB000 are not target pages.
+REGISTER_WINDOWS: tuple[RegisterWindow, ...] = (
+    RegisterWindow(0xFC0A1500, 0xFC0A1530, "O2B", "TrsSgc id 0 (bias 0xFC000000 + 0xA1500)", ("E8102",)),
+    RegisterWindow(0xFC0A2500, 0xFC0A2530, "O2B", "TrsSgc id 1 (bias 0xFC001000 + 0xA1500)", ("E8102",)),
+    RegisterWindow(0xFC0AB500, 0xFC0AB530, "O2B", "TrsSgc id 2 (bias 0xFC00A000 + 0xA1500)", ("E8102",)),
+)
+
+
 def page_of(address: int) -> int:
     return address & ~0xFFF
 
 
+def window_of(address: int) -> RegisterWindow | None:
+    for w in REGISTER_WINDOWS:
+        if w.start <= address < w.end:
+            return w
+    return None
+
+
+def is_target(address: int) -> bool:
+    """True for an address on a target page or in a register window."""
+    return page_of(address) in PAGE_BY_ADDR or window_of(address) is not None
+
+
 def domain_for_address(address: int) -> str | None:
+    window = window_of(address)
+    if window is not None:
+        return window.domain
     page = PAGE_BY_ADDR.get(page_of(address))
     return page.domain if page else None
 

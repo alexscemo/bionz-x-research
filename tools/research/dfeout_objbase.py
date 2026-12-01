@@ -20,6 +20,9 @@ adds those sites with two separate origins:
     ``Ofmt_Mwrap`` pre-check ``0x637856c8`` (return 1). E8100 shows both pre-check
     results give the same register traffic. These are disclosed boundaries, so
     the sites are leads (``LOCATED`` at most from this origin), not replay proofs.
+    Values that come from a call's fixture arguments (``MethodCall.fixture_values``)
+    are not kept either. Accesses are keyed per instance, so instances that write
+    different values at the same site (DfeTop set/clear bits) all keep theirs.
 
 ``objbase-script``
     Per-drive-mode DFE header records are obtained by replaying the original
@@ -34,7 +37,7 @@ adds those sites with two separate origins:
 
 Evidence: E4003 (classes, constructors, vtables), E4004 (header scripts of
 ``Ifmt_LnkSgc`` / ``Img_imgSgc``), E8100 (Mwrap/OutSgc contract and scripts),
-E8101 (header lookup, slot players). Nothing here claims a register is written at
+E8101 (header lookup, slot players), E8102 (TrsSgc bias, helpers and method contract). Nothing here claims a register is written at
 runtime in a given mode.
 """
 from __future__ import annotations
@@ -61,6 +64,7 @@ _STACK = 0x62100000
 _SCRATCH = 0x62200000
 _OBJ = _SCRATCH + 0x100
 _ARG = _SCRATCH + 0x400
+_SUB = _SCRATCH + 0x800
 _DFE_LO, _DFE_HI = 0xFC000000, 0xFC100000
 _MAX_INSNS = 200000  # Mwrap stop gives up after 1,001 status polls
 _MAX_SCRIPT_PAIRS = 512
@@ -73,6 +77,9 @@ class MethodCall:
     slot: int | None = None
     va: int | None = None
     arg_id: int | None = None  # r1 = object whose id byte (+8) is ``arg_id``
+    arg_sub: bool = False  # the r1 object's first word points to a zeroed sub-object
+    args: tuple[int, ...] = ()  # plain r1/r2 values (fixtures); excludes ``arg_id``
+    fixture_values: bool = False  # written values derive from the arguments: keep none
 
 
 @dataclass(frozen=True)
@@ -107,6 +114,27 @@ CLASSES: tuple[ObjectClass, ...] = (
                MethodCall(va=0x63785DDC)),
         stubs=((0x637856C8, 1),),
         evidence=("E4003", "E8100"),
+    ),
+    ObjectClass(
+        # this+4 holds a bias, not a base: every helper adds 0xA1500, so ids 0/1/2 reach
+        # 0xFC0A1500 / 0xFC0A2500 / 0xFC0AB500 +0x00..+0x2C (dfeout_domains.REGISTER_WINDOWS).
+        name="Camera::DFECore::TrsSgc",
+        ctor=0x63787264,
+        vtable=0x644FB180,
+        instances=((0,), (1,), (2,)),
+        # [0] start (lock 0x29); the non-virtual size setters 0x63cdaae6(this, a, b) /
+        # 0x63cdab18(this, a); guarded start 0x637872b4 (before [2], which sets +0x10
+        # bit 0: with that bit clear the zero fill reaches the +0x08 read); [2] frame-start
+        # request; [5]/[6] status; [7] dump; [4] route (source id 1; clears [this+9], so
+        # it runs after every [this+9]-gated call); [1] stop. [3] is left out: it plays
+        # header +0x48/+0x4c, 0 in all 13 E8101 headers, and touches no device memory.
+        calls=(MethodCall(slot=0),
+               MethodCall(va=0x63CDAAE6, args=(1125, 2000), fixture_values=True),
+               MethodCall(va=0x63CDAB18, args=(1125,), fixture_values=True),
+               MethodCall(va=0x637872B4), MethodCall(slot=2), MethodCall(slot=5), MethodCall(slot=6),
+               MethodCall(slot=7), MethodCall(slot=4, arg_id=1, arg_sub=True, fixture_values=True),
+               MethodCall(slot=1)),
+        evidence=("E4003", "E8102"),
     ),
 )
 
@@ -153,16 +181,16 @@ def _u32(data: bytes, base: int, va: int) -> int:
 
 # --------------------------------------------------------------------------- replay
 def _replay_class(data: bytes, base: int, cls: ObjectClass, fill: int, stats: ObjbaseStats):
-    """Return {(fn, site, addr, kind, width): value-or-None} for one read fill."""
+    """Return {(instance, fn, site, addr, kind, width): value-or-None} for one read fill."""
     from unicorn import (UC_ARCH_ARM, UC_HOOK_CODE, UC_HOOK_MEM_READ, UC_HOOK_MEM_WRITE,
                          UC_MEM_WRITE, UC_MODE_THUMB, Uc, UcError)
     from unicorn.arm_const import (UC_ARM_REG_CPSR, UC_ARM_REG_LR, UC_ARM_REG_PC, UC_ARM_REG_R0,
                                    UC_ARM_REG_R1, UC_ARM_REG_R2, UC_ARM_REG_R3, UC_ARM_REG_SP,
                                    UC_CPU_ARM_CORTEX_A9)
 
-    out: dict[tuple[int, int, int, str, int], int | None] = {}
+    out: dict[tuple[int, int, int, int, str, int], int | None] = {}
     stubs = {LOGGER: 0, LIRO_LOCK: 0, LIRO_UNLOCK: 0, **dict(cls.stubs)}
-    for inst in cls.instances:
+    for n_inst, inst in enumerate(cls.instances):
         mu = Uc(UC_ARCH_ARM, UC_MODE_THUMB)
         mu.ctl_set_cpu_model(UC_CPU_ARM_CORTEX_A9)
         mu.mem_map(_STOP, 0x1000)
@@ -174,15 +202,15 @@ def _replay_class(data: bytes, base: int, cls: ObjectClass, fill: int, stats: Ob
         mu.mem_map(_DFE_LO, _DFE_HI - _DFE_LO)
         if fill:
             mu.mem_write(_DFE_LO, struct.pack("<I", fill) * ((_DFE_HI - _DFE_LO) // 4))
-        state = {"fn": cls.ctor}
+        state = {"fn": cls.ctor, "fixture": False}
 
         def on_mem(uc, access, address, size, value, _ud):
-            if domains.page_of(address) not in domains.PAGE_BY_ADDR:
+            if not domains.is_target(address):
                 return
             pc = uc.reg_read(UC_ARM_REG_PC) & ~1
             kind = "write" if access == UC_MEM_WRITE else "read"
-            val = value & ((1 << (8 * size)) - 1) if kind == "write" else None
-            out[(state["fn"], pc, address, kind, size)] = val
+            val = value & ((1 << (8 * size)) - 1) if kind == "write" and not state["fixture"] else None
+            out[(n_inst, state["fn"], pc, address, kind, size)] = val
 
         def make_stub(va, ret):
             def hook(uc, _a, _s, _d):
@@ -196,8 +224,8 @@ def _replay_class(data: bytes, base: int, cls: ObjectClass, fill: int, stats: Ob
         for va, ret in stubs.items():
             mu.hook_add(UC_HOOK_CODE, make_stub(va, ret), begin=va, end=va + 1)
 
-        def call(fn: int, r0: int, r1: int = 0, r2: int = 0) -> bool:
-            state["fn"] = fn
+        def call(fn: int, r0: int, r1: int = 0, r2: int = 0, fixture: bool = False) -> bool:
+            state["fn"], state["fixture"] = fn, fixture
             mu.reg_write(UC_ARM_REG_CPSR, mu.reg_read(UC_ARM_REG_CPSR) & ~((3 << 25) | (0x3F << 10)))
             for reg, v in ((UC_ARM_REG_R0, r0), (UC_ARM_REG_R1, r1), (UC_ARM_REG_R2, r2), (UC_ARM_REG_R3, 0)):
                 mu.reg_write(reg, v)
@@ -217,12 +245,13 @@ def _replay_class(data: bytes, base: int, cls: ObjectClass, fill: int, stats: Ob
             continue
         for mc in cls.calls:
             fn = mc.va if mc.va is not None else _u32(data, base, cls.vtable + 4 * mc.slot) & ~1
-            r1 = 0
+            regs = list(mc.args) + [0, 0]
             if mc.arg_id is not None:
                 mu.mem_write(_ARG + 8, bytes((mc.arg_id,)))
-                r1 = _ARG
+                mu.mem_write(_ARG, struct.pack("<I", _SUB if mc.arg_sub else 0))
+                regs[0] = _ARG
             stats.replayed_calls += 1
-            if not call(fn, _OBJ, r1):
+            if not call(fn, _OBJ, regs[0], regs[1], mc.fixture_values):
                 # A poll that never sees its exit bit (all-ones fill) ends here.
                 stats.incomplete_calls.append(f"{cls.name} {fn:#x} {inst} fill={fill:#x}")
     return out
@@ -234,12 +263,15 @@ def replay_sites(data: bytes, base: int = ORIL_BASE,
     sites: list[AccessSite] = []
     for cls in classes:
         runs = [_replay_class(data, base, cls, fill, stats) for fill in (0, 0xFFFFFFFF)]
-        for key in sorted(set(runs[0]) | set(runs[1])):
-            fn, site, addr, kind, width = key
+        found: set[AccessSite] = set()
+        for key in set(runs[0]) | set(runs[1]):
+            _inst, fn, site, addr, kind, width = key
             value = None
             if kind == "write" and key in runs[0] and key in runs[1] and runs[0][key] == runs[1][key]:
                 value = runs[0][key]
-            sites.append(AccessSite(fn, site, addr, kind, width, value, False))
+            found.add(AccessSite(fn, site, addr, kind, width, value, False))
+        sites.extend(sorted(found, key=lambda s: (s.function_va, s.site_va, s.address, s.kind,
+                                                   s.width, -1 if s.value is None else s.value)))
     return sites, stats
 
 
@@ -328,12 +360,12 @@ def script_sites(data: bytes, base: int, headers: list[int],
     sites: list[AccessSite] = []
     for start in sorted(used):
         for pair_va, addr, value in used[start]:
-            if domains.page_of(addr) in domains.PAGE_BY_ADDR:
+            if domains.is_target(addr):
                 sites.append(AccessSite(SCRIPT_PLAYER, pair_va, addr, "write", 4, value, False))
     # Leads: every other pointer-referenced terminated script that touches a target page.
     starts: set[int] = set()
     for i, w in enumerate(words):
-        if domains.page_of(w) in domains.PAGE_BY_ADDR and i + 1 < n:
+        if domains.is_target(w) and i + 1 < n:
             j = i
             while j - 2 >= 0 and _is_dev(words[j - 2]):
                 j -= 2
@@ -345,10 +377,9 @@ def script_sites(data: bytes, base: int, headers: list[int],
             candidates[s] = pairs
     leads: dict[str, int] = {}
     for start in sorted({w for w in words if w in candidates} - set(used)):
-        for page in sorted({domains.page_of(a) for _va, a, _v in candidates[start]}):
-            if page in domains.PAGE_BY_ADDR:
-                key = f"{page:#x}"
-                leads[key] = leads.get(key, 0) + 1
+        for page in sorted({domains.page_of(a) for _va, a, _v in candidates[start] if domains.is_target(a)}):
+            key = f"{page:#x}"
+            leads[key] = leads.get(key, 0) + 1
     stats.scripts = len(used)
     stats.script_pairs_on_target = len(sites)
     stats.script_slots = {k: len(v) for k, v in sorted(per_slot.items())}

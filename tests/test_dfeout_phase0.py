@@ -96,6 +96,26 @@ class TestDfeoutScan(unittest.TestCase):
         self.assertEqual(domains.classify_string("RdcW0 start"), "O2C")
         self.assertIsNone(domains.classify_string("battery level"))
 
+    def test_register_windows_override_the_page_domain(self) -> None:
+        windows = domains.REGISTER_WINDOWS
+        for w in windows:
+            self.assertIn(w.domain, domains.DOMAIN_IDS)
+            self.assertTrue(w.evidence)
+            self.assertEqual(domains.page_of(w.start), domains.page_of(w.end - 1))
+        for a, b in zip(windows, windows[1:]):
+            self.assertLessEqual(a.end, b.start)
+        # TrsSgc (E8102): id 0 sits on the O1B page 0xFC0A1000, ids 1/2 on pages that
+        # are not target pages; all three windows belong to O2B.
+        self.assertEqual(domains.domain_for_address(0xFC0A1500), "O2B")
+        self.assertEqual(domains.domain_for_address(0xFC0A152C), "O2B")
+        self.assertEqual(domains.domain_for_address(0xFC0A1530), "O1B")
+        self.assertEqual(domains.domain_for_address(0xFC0A14FC), "O1B")
+        self.assertEqual(domains.domain_for_address(0xFC0AB510), "O2B")
+        self.assertTrue(domains.is_target(0xFC0A2524))
+        self.assertFalse(domains.is_target(0xFC0A2530))
+        self.assertIsNone(domains.domain_for_address(0xFC0AB000))
+        self.assertNotIn(0xFC0AB000, domains.PAGE_BY_ADDR)
+
 
 class TestDfeoutPipeline(unittest.TestCase):
     def test_synthetic_pipeline_and_state_carry_over(self) -> None:

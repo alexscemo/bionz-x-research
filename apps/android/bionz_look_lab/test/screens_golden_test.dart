@@ -1001,6 +1001,54 @@ Future<void> _modsConfirm(WidgetTester t, {bool install = false}) async {
   }
 }
 
+/// A camera checked at build 8.2.6.0: the smoother screen is ready there.
+ModsBridge _ready8260() {
+  final ready = FakeModsBridge.ready().status;
+  final usb = ready.usb!;
+  final facts = usb.camera!;
+  return FakeModsBridge(
+    ModsCameraStatus(
+      state: ready.state,
+      model: ready.model,
+      firmware: ready.firmware,
+      loader: ready.loader,
+      stagedMods: ready.stagedMods,
+      usb: CameraScan(
+        stage: usb.stage,
+        usbVendorId: usb.usbVendorId,
+        usbProductId: usb.usbProductId,
+        detect: usb.detect,
+        installReady: true,
+        camera: CameraFacts(
+          identityRead: true,
+          model: facts.model,
+          modelCode: facts.modelCode,
+          firmware: facts.firmware,
+          target: facts.target,
+          hasCatalog: true,
+          build: '8.2.6.0',
+          buildStatus: BuildStatus.known,
+          fingerprint: 'e1c5b626',
+        ),
+      ),
+    ),
+  );
+}
+
+/// A camera the project has no mods for, checked over USB.
+ModsBridge _unknownCamera() => FakeModsBridge(
+  const ModsCameraStatus(state: ModsCameraState.unsupported, model: 'ILCE-7M3'),
+);
+
+/// An ILCE-6400A, checked: its mods are not installable from the phone yet.
+ModsBridge _a6400a() => FakeModsBridge(
+  const ModsCameraStatus(
+    state: ModsCameraState.found,
+    model: 'ILCE-6400A',
+    firmware: '1.01',
+  ),
+);
+
 /// Mods tab scenes: (language, camera, scene). Committed on the phone and
 /// the unfolded landscape screen, in English and French.
 final _modsScenes = <String, (String, ModsBridge Function(), _Scene)>{
@@ -1010,126 +1058,168 @@ final _modsScenes = <String, (String, ModsBridge Function(), _Scene)>{
   'mods_card_mounted': ('en', FakeModsBridge.cardMounted, _openMods),
   'mods_needs_setup': ('en', FakeModsBridge.withoutDebugger, _openMods),
   'mods_ready': ('en', FakeModsBridge.ready, _openMods),
+  'mods_unknown_camera': ('en', _unknownCamera, _openMods),
+  'mods_6400a': ('en', _a6400a, _openMods),
   'fr_mods_no_camera': ('fr', FakeModsBridge.noCamera, _openMods),
   'fr_mods_needs_setup': ('fr', FakeModsBridge.withoutDebugger, _openMods),
   'fr_mods_ready': ('fr', FakeModsBridge.ready, _openMods),
+  'fr_mods_unknown_camera': ('fr', _unknownCamera, _openMods),
 };
 
-/// Phone only: the list, a mod's sheet, the folds, help, and the install
-/// (language, phone side, scene), camera ready.
-final _modsPhoneScenes = <String, (String, PhoneModsBridge Function(), _Scene)>{
-  'mods_list': (
-    'en',
-    _GoldenPhone.new,
-    (t) => _modsAtTop(t, find.text('Choose your mods')),
-  ),
-  'mods_more': (
-    'en',
-    _GoldenPhone.new,
-    (t) async {
-      await _modsAtTop(t, find.text('Choose your mods'));
-      await _tapMods(
-        t,
-        find.text('3 more mods, not available from this phone'),
-      );
-      await _modsAtTop(
-        t,
-        find.text('3 more mods, not available from this phone'),
-      );
-    },
-  ),
-  'mods_sheet': (
-    'en',
-    _GoldenPhone.new,
-    (t) async {
-      await _openMods(t);
-      await _tapMods(t, find.text('Open Gate video, step 1'));
-    },
-  ),
-  'fr_mods_sheet': (
-    'fr',
-    _GoldenPhone.new,
-    (t) async {
-      await _openMods(t);
-      await _tapMods(t, find.text('Vidéo Open Gate, étape 1'));
-      await _tapMods(t, find.text('Détails du Mod Manager (ordinateur)'));
-    },
-  ),
-  'mods_own': (
-    'en',
-    _GoldenPhone.new,
-    (t) async {
-      await _modsAtTop(t, find.text('Your own .mod files (advanced)'));
-      await _tapMods(t, find.text('Your own .mod files (advanced)'));
-    },
-  ),
-  'mods_permanent': (
-    'en',
-    _GoldenPhone.new,
-    (t) => _modsAtTop(t, find.text('Permanent changes')),
-  ),
-  'fr_mods_permanent': (
-    'fr',
-    _GoldenPhone.new,
-    (t) async {
-      await _modsAtTop(t, find.text('Changements permanents'));
-      await _tapMods(t, find.text("Comment faire sur l'ordinateur"));
-    },
-  ),
-  'mods_details': (
-    'en',
-    _GoldenPhone.new,
-    (t) async {
-      await _openMods(t);
-      await _tapMods(t, find.byKey(const ValueKey('modsTechDetails')));
-      await _modsAtTop(t, find.text('Technical details'));
-    },
-  ),
-  'mods_help': (
-    'en',
-    _GoldenPhone.new,
-    (t) async {
-      await _openMods(t);
-      await _tapMods(t, find.byKey(const ValueKey('modsHelp')));
-    },
-  ),
-  'mods_guide': (
-    'en',
-    _GoldenPhone.new,
-    (t) async {
-      await _openMods(t);
-      await _tapMods(t, find.byKey(const ValueKey('modsHelp')));
-      await _tapMods(t, find.text('Camera not found?'));
-    },
-  ),
-  'fr_mods_guide': (
-    'fr',
-    _GoldenPhone.new,
-    (t) async {
-      await _openMods(t);
-      await _tapMods(t, find.byKey(const ValueKey('modsHelp')));
-      await _tapMods(t, find.text('Brancher votre appareil'));
-    },
-  ),
-  'mods_plan': ('en', _GoldenPhone.new, _modsPlan),
-  'fr_mods_plan': ('fr', _GoldenPhone.new, _modsPlan),
-  'mods_confirm': ('en', _GoldenPhone.new, _modsConfirm),
-  'mods_done': ('en', _GoldenPhone.new, (t) => _modsConfirm(t, install: true)),
-  'mods_stopped': (
-    'en',
-    () => _GoldenPhone(result: _goldenStopped),
-    (t) async {
-      await _modsConfirm(t, install: true);
-      await _tapMods(t, find.byKey(const ValueKey('installFailureDetails')));
-    },
-  ),
-  'fr_mods_stopped': (
-    'fr',
-    () => _GoldenPhone(result: _goldenStopped),
-    (t) => _modsConfirm(t, install: true),
-  ),
-  'mods_refused': ('en', () => _GoldenPhone(plan: _goldenRefused), _modsPlan),
-};
+/// Phone only: the lists, a mod's sheet, the camera choice, help, and the
+/// install (language, phone side, scene), camera ready unless the scene
+/// says otherwise.
+final _modsPhoneScenes =
+    <
+      String,
+      (String, PhoneModsBridge Function(), _Scene, ModsBridge Function())
+    >{
+      'mods_list': (
+        'en',
+        _GoldenPhone.new,
+        (t) => _modsAtTop(t, find.byKey(const ValueKey('modsNotYet'))),
+        FakeModsBridge.ready,
+      ),
+      'fr_mods_list': (
+        'fr',
+        _GoldenPhone.new,
+        (t) => _modsAtTop(t, find.byKey(const ValueKey('modsNotYet'))),
+        FakeModsBridge.ready,
+      ),
+      'mods_ready_8260': ('en', _GoldenPhone.new, _openMods, _ready8260),
+      'fr_mods_6400a': ('fr', _GoldenPhone.new, _openMods, _a6400a),
+      'mods_sheet': (
+        'en',
+        _GoldenPhone.new,
+        (t) async {
+          await _openMods(t);
+          await _tapMods(
+            t,
+            find.byKey(const ValueKey('modInfo-open_gate_sensor')),
+          );
+        },
+        FakeModsBridge.ready,
+      ),
+      'fr_mods_sheet': (
+        'fr',
+        _GoldenPhone.new,
+        (t) async {
+          await _openMods(t);
+          await _tapMods(t, find.text("Icône de l'onglet Mods"));
+        },
+        FakeModsBridge.ready,
+      ),
+      'mods_own': (
+        'en',
+        _GoldenPhone.new,
+        (t) => _modsAtTop(t, find.byKey(const ValueKey('ownMods'))),
+        FakeModsBridge.ready,
+      ),
+      'mods_chooser': (
+        'en',
+        _GoldenPhone.new,
+        (t) async {
+          await _openMods(t);
+          await _tapMods(t, find.byKey(const ValueKey('modsCameraChip')));
+        },
+        FakeModsBridge.ready,
+      ),
+      'fr_mods_chooser': (
+        'fr',
+        _GoldenPhone.new,
+        (t) async {
+          await _openMods(t);
+          await _tapMods(t, find.byKey(const ValueKey('modsCameraChip')));
+        },
+        FakeModsBridge.noCamera,
+      ),
+      'mods_help': (
+        'en',
+        _GoldenPhone.new,
+        (t) async {
+          await _openMods(t);
+          await _tapMods(t, find.byKey(const ValueKey('modsHelp')));
+        },
+        FakeModsBridge.ready,
+      ),
+      'fr_mods_help': (
+        'fr',
+        _GoldenPhone.new,
+        (t) async {
+          await _openMods(t);
+          await _tapMods(t, find.byKey(const ValueKey('modsHelp')));
+        },
+        FakeModsBridge.noCamera,
+      ),
+      'mods_details': (
+        'en',
+        _GoldenPhone.new,
+        (t) async {
+          await _openMods(t);
+          await _tapMods(t, find.byKey(const ValueKey('modsHelp')));
+          await _tapMods(t, find.byKey(const ValueKey('modsTechDetails')));
+        },
+        FakeModsBridge.ready,
+      ),
+      'mods_guide': (
+        'en',
+        _GoldenPhone.new,
+        (t) async {
+          await _openMods(t);
+          await _tapMods(t, find.byKey(const ValueKey('modsHelp')));
+          await _tapMods(t, find.text('Camera not found?'));
+        },
+        FakeModsBridge.ready,
+      ),
+      'fr_mods_guide': (
+        'fr',
+        _GoldenPhone.new,
+        (t) async {
+          await _openMods(t);
+          await _tapMods(t, find.byKey(const ValueKey('modsHelp')));
+          await _tapMods(t, find.text('Brancher votre appareil'));
+        },
+        FakeModsBridge.ready,
+      ),
+      'mods_plan': ('en', _GoldenPhone.new, _modsPlan, FakeModsBridge.ready),
+      'fr_mods_plan': ('fr', _GoldenPhone.new, _modsPlan, FakeModsBridge.ready),
+      'mods_confirm': (
+        'en',
+        _GoldenPhone.new,
+        _modsConfirm,
+        FakeModsBridge.ready,
+      ),
+      'mods_done': (
+        'en',
+        _GoldenPhone.new,
+        (t) => _modsConfirm(t, install: true),
+        FakeModsBridge.ready,
+      ),
+      'mods_stopped': (
+        'en',
+        () => _GoldenPhone(result: _goldenStopped),
+        (t) async {
+          await _modsConfirm(t, install: true);
+          await _tapMods(
+            t,
+            find.byKey(const ValueKey('installFailureDetails')),
+          );
+        },
+        FakeModsBridge.ready,
+      ),
+      'fr_mods_stopped': (
+        'fr',
+        () => _GoldenPhone(result: _goldenStopped),
+        (t) => _modsConfirm(t, install: true),
+        FakeModsBridge.ready,
+      ),
+      'mods_refused': (
+        'en',
+        () => _GoldenPhone(plan: _goldenRefused),
+        _modsPlan,
+        FakeModsBridge.ready,
+      ),
+    };
 
 void main() {
   // The local preview may show them: it writes to git-ignored goldens/local/.
@@ -1306,14 +1396,14 @@ void main() {
       });
     }
   }
-  for (final MapEntry(key: name, value: (language, phoneMods, scene))
+  for (final MapEntry(key: name, value: (language, phoneMods, scene, mods))
       in _modsPhoneScenes.entries) {
     testWidgets('phone $name', skip: _skip, (tester) async {
       await _pumpApp(
         tester,
         _phone,
         language: language,
-        mods: FakeModsBridge.ready(),
+        mods: mods(),
         phoneMods: phoneMods(),
       );
       await scene(tester);

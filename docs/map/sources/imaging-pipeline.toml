@@ -443,6 +443,7 @@ records = [
   "E0803",
   "E8100",
   "E8101",
+  "E8102",
 ]
 
 [[entity]]
@@ -3629,3 +3630,10 @@ entities = ["img.recording-paths"]
 status = "verified-offline"
 text = "Booting all 8 firmware subsystem singletons (0x6388eb70..0x639e8480) and 3rd C++ Pool (0x64407240) with pre-Data_init backup.ko dual-state COW, cycling VT4K_PER_SLOT (0x2060c010) across 30 genuine .text `ldr r0, [r0, #4*k]; bx lr` getters, adding genuine .text r3 output-struct writer vtables (0x63630059) and OPS_OBJ multi-vptr arenas, and seeding abort-rescue concolic frontiers forward- and reverse-order cold-verifies 28 disjoint DECOMPILED -> SPEC_READY upgrades in Slot-3 band 0x63900000..0x63aa0000 in s3-band-upgrades-7.jsonl (963 instructions, 84 conditional-branch edges across 83 runs, stub_hits == [])."
 evidence = ["E5020", "E5019", "E3112", "E6027"]
+
+[[claim]]
+id = "C8102"
+entities = ["img.dfe-sgc0-syncseq"]
+status = "verified-offline"
+text = "On ILCE-6400 2.00 av-cam.bin (90d515cf...), Camera::DFECore::TrsSgc (ctor 0x63787264, vtable 0x644fb180 via GOT word 0x645a4f94 and typeinfo 0x6452c518; E4006's 0x644fafe8 is slot [4] of the Ofmt vtable 0x644fafd8) stores a bias at this+4 (0xFC000000/0xFC001000/0xFC00A000 for ids 0/1/2, constructed by 0x63780ed4) and every register helper adds 0xA1500, so its registers are 0xFC0A1500, 0xFC0A2500 and 0xFC0AB500 +0x00..+0x2C and page 0xFC00A000 is never accessed. The constructor replays with zero interceptions and 29/29 code instructions. Method replays (logger and liro.ko lock 0x29 intercepted): start [0] clears 0xFC021024 bit 8/9/10, writes DfeTop 0xFC0A0000 = 1 << 0x0A/0x0B/0x17 and +0x00 = 1; stop [1] writes +0x2c = 0, clears +0x10 bit 0, writes +0x00 = 0, waits for +0x10 bit 16 to clear without a bound, writes 0xFC0A0004 with the same bit and sets the Clkgen bit; 0x637872b4 sets +0x10 bit 0 only when bits 0 and 16 of +0x10 are clear and +0x08 bit 0 is set, logging 0x63ef42e5, 0x63ef430a or 0x63ef4325 otherwise; 0x63cdaae6 writes +0x20 bits 13:0 and 29:16 and +0x24."
+evidence = ["E8102", "E4003", "E4006", "E8101"]

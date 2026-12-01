@@ -8,13 +8,14 @@ import '../ui/lab_widgets.dart';
 import '../ui/mods_labels.dart';
 import '../ui/mods_widgets.dart';
 import '../ui/tokens.dart';
+import 'mods_camera_choice.dart';
 import 'mods_tab.dart';
 import 'phone_mods_controller.dart';
 
 /// The bar fixed at the bottom of the Mods tab: the screen's one action,
 /// named for what it does ("Check the camera" until the camera is checked,
-/// then "Install 2 mods"), and one line saying why it waits or that
-/// nothing is written before the confirmation.
+/// then "Install 2 mods on the A6400"), and one line saying why it waits
+/// or that nothing is written before the confirmation.
 class ModsInstallBar extends StatelessWidget {
   const ModsInstallBar({super.key, required this.controller});
 
@@ -28,19 +29,28 @@ class ModsInstallBar extends StatelessWidget {
     final usb = c.status?.usb;
     final count = c.onPhone ? c.phoneMods.orderedSelection.length : 0;
     final check = c.reading || phase == ModsPhase.attached;
+    // Nothing the phone can install on this camera (the list says why):
+    // no bar, unless a camera waits for its check.
+    if (!check && !c.hasInstallable) return const SizedBox.shrink();
+    final name = modsCameraName(c.choice.model);
+    final plugged = c.plugged;
     final VoidCallback? onPressed;
-    final String? note;
-    var ready = false;
+    final String note;
     if (check) {
       onPressed = c.scanning ? null : c.scan;
-      note = c.reading ? null : l.modsCheckReadOnly;
+      note = c.reading ? l.usbReading : l.modsCheckReadOnly;
+    } else if (!c.isPlugged) {
+      onPressed = null;
+      note = l.modsNoteOffline;
     } else if (usb == null || !usb.done) {
       onPressed = null;
       note = l.phoneModsNeedsScan;
+    } else if (plugged != null && !c.matchesPlugged) {
+      onPressed = null;
+      note = l.modsNoteOtherCamera(modsCameraLabel(l, c, plugged));
     } else {
       final why = _whyNot(l);
-      ready = why == null && count > 0;
-      onPressed = ready
+      onPressed = why == null && count > 0
           ? () => startPhoneModsInstall(context, controller)
           : null;
       note =
@@ -70,23 +80,29 @@ class ModsInstallBar extends StatelessWidget {
                     key: ValueKey(check ? 'modsCheckCamera' : 'installMods'),
                     onPressed: onPressed,
                     style: FilledButton.styleFrom(
-                      minimumSize: const Size.fromHeight(48),
+                      minimumSize: const Size.fromHeight(52),
                     ),
                     child: Text(
-                      check ? l.modsDetect : l.phoneModsInstallSelected(count),
+                      check
+                          ? l.modsDetect
+                          : l.phoneModsInstallOn(count, name, vowelOf(name)),
+                      textAlign: TextAlign.center,
                     ),
                   ),
-                  if (note != null) ...[
-                    const SizedBox(height: Space.xxs),
-                    Text(
-                      note,
-                      key: const ValueKey('modsBarNote'),
-                      style: LabType.caption.copyWith(
-                        color: ready ? LabColors.live : LabColors.inkSoft,
-                        fontWeight: ready ? FontWeight.w700 : null,
-                      ),
-                    ),
+                  if (c.reading) ...[
+                    const SizedBox(height: Space.xs),
+                    const LinearProgressIndicator(),
                   ],
+                  const SizedBox(height: Space.xxs),
+                  Text(
+                    note,
+                    key: const ValueKey('modsBarNote'),
+                    textAlign: TextAlign.center,
+                    style: LabType.caption.copyWith(
+                      color: c.reading ? LabColors.danger : LabColors.inkSoft,
+                      fontWeight: c.reading ? FontWeight.w700 : null,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -105,7 +121,10 @@ class ModsInstallBar extends StatelessWidget {
         t != null &&
         t.loaderRelease != null &&
         !usb.identityConfirmed(t.model, t.firmware)) {
-      return l.phoneModsIdentityUnconfirmed(t.model, t.firmware);
+      return l.phoneModsIdentityUnconfirmed(
+        modsCameraName(t.model),
+        t.firmware,
+      );
     }
     if (c.canInstallMods) return null;
     if (usb.installBlockers.isEmpty) return l.phoneModsNeedsScan;

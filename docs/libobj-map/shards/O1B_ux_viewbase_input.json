@@ -272,96 +272,120 @@
       "vaddr": "0x003d1938",
       "size": 532,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
     },
     {
       "symbol": "_ZN12InputService31callback_lens_dial_signed_speedEiP16_InfraInputEvent",
       "vaddr": "0x003d1b4c",
       "size": 424,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
     },
     {
       "symbol": "_ZN12InputService26callback_dial_signed_speedEiP16_InfraInputEvent",
       "vaddr": "0x003d1cf4",
       "size": 256,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
     },
     {
       "symbol": "_ZN12InputService18callback_mode_dialEiP16_InfraInputEvent",
       "vaddr": "0x003d21ec",
       "size": 44,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
     },
     {
       "symbol": "_ZN12InputService20callback_convert_capEiP16_InfraInputEvent",
       "vaddr": "0x003d22ec",
       "size": 264,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
     },
     {
       "symbol": "_ZN12InputService16callback_um_zoomEiP16_InfraInputEvent",
       "vaddr": "0x003d2954",
       "size": 160,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
     },
     {
       "symbol": "_ZN12InputService14callback_panelEiP16_InfraInputEvent",
       "vaddr": "0x003d2aa0",
       "size": 220,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
     },
     {
       "symbol": "_ZN12InputService53callback_direct_not_user_operation_and_not_reload_mssEiP16_InfraInputEvent",
       "vaddr": "0x003d2cb4",
       "size": 14,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
     },
     {
       "symbol": "_ZN12InputService15callback_directEiP16_InfraInputEvent",
       "vaddr": "0x003d2d06",
       "size": 18,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
     },
     {
       "symbol": "_ZN12InputService16callback_convertEiP16_InfraInputEvent",
       "vaddr": "0x003d2e10",
       "size": 16,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
     },
     {
       "symbol": "_ZN12InputService11callback_tpEiP16_InfraInputEvent",
       "vaddr": "0x003d2e20",
       "size": 388,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
     },
     {
       "symbol": "_ZN12InputService14setPrevKeymodeEiii",
       "vaddr": "0x003d3284",
       "size": 44,
       "cpp_class": "InputService",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8512"
+      ]
     },
     {
       "symbol": "_ZN12InputService16UpdateInputTableEv",
@@ -830,16 +854,16 @@
       "vaddr": "0x003edab4",
       "size": 212,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
     },
     {
       "symbol": "_ZN8ViewBaseC2EP11ViewManager",
       "vaddr": "0x003edbac",
       "size": 208,
       "cpp_class": "ViewBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
     },
     {
       "symbol": "_ZN8ViewBase4MainEPiS0_",
@@ -1580,16 +1604,16 @@
       "vaddr": "0x004130f8",
       "size": 208,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBaseC2Ev",
       "vaddr": "0x00413280",
       "size": 184,
       "cpp_class": "LayoutableWidgetBase",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
     },
     {
       "symbol": "_ZN20LayoutableWidgetBase20sendLocalEventToSelfEmP5Event",
@@ -2944,16 +2968,16 @@
       "vaddr": "0x005ed5e0",
       "size": 52,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
     },
     {
       "symbol": "_ZN2ux6wgtsys6WidgetC1Ev",
       "vaddr": "0x005ed624",
       "size": 172,
       "cpp_class": "ux",
-      "state": "LOCATED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": ["E8520"]
     },
     {
       "symbol": "_ZN2ux6wgtsys6Widget9setParentERNS0_10WidgetBaseE",
@@ -3794,9 +3818,10 @@
       "tag": "WRPPR_INPUT",
       "occurrences": 15,
       "sample_vaddr": "0x00faec89",
-      "state": "LOCATED",
+      "state": "DECOMPILED",
       "evidence": [
-        "E2742"
+        "E2742",
+        "E8516"
       ]
     },
     {

@@ -1214,7 +1214,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(_ringProgress(tester, 'Mods'), 1);
     expect(_ringProgress(tester, 'Home'), 0);
-    expect(find.text('Plug in your camera'), findsOneWidget);
+    expect(find.text('Plug in the camera to install.'), findsOneWidget);
   });
 
   testWidgets('With animations off the ring moves to Mods at once',
@@ -1241,7 +1241,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Mods'));
     await tester.pumpAndSettle();
-    expect(find.text('Install 1 mod'), findsOneWidget);
+    expect(find.text('Install 1 mod on the A6400'), findsOneWidget);
     final tick = find.byKey(const ValueKey('phoneMod-open_gate_sensor'));
     await tester.ensureVisible(tick);
     await tester.pumpAndSettle();
@@ -1251,8 +1251,36 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Mods'));
     await tester.pumpAndSettle();
-    expect(find.text('Install 2 mods'), findsOneWidget);
+    expect(find.text('Install 2 mods on the A6400'), findsOneWidget);
     expect(mods.scans, 2);
+  });
+
+  testWidgets('A camera picked in the Mods tab becomes the app\'s camera',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(
+      BionzLookLabApp(
+        bridge: _FakeSyncBridge(),
+        modsBridge: FakeModsBridge.noCamera(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Mods'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('modsCameraChip')));
+    await tester.pumpAndSettle();
+    final pick = find.byKey(const ValueKey('modsChoice-ILCE-6400A'));
+    await tester.ensureVisible(pick);
+    await tester.pumpAndSettle();
+    await tester.tap(pick);
+    await tester.pumpAndSettle();
+    expect(find.text('Not yet for your A6400A'), findsOneWidget);
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.text('ILCE-6400A'), findsOneWidget);
+    // Back on Mods: still the camera picked.
+    await tester.tap(find.byTooltip('Mods'));
+    await tester.pumpAndSettle();
+    expect(find.text('Not yet for your A6400A'), findsOneWidget);
   });
 
   testWidgets('The read-only USB scan lives in the Mods tab, not in Settings',

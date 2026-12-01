@@ -321,6 +321,10 @@ class ModsCatalog {
     return targets.first;
   }
 
+  /// The catalog for [model] only; null for a body without one.
+  ModsTarget? exactly(String? model) =>
+      targets.where((t) => t.model == model).firstOrNull;
+
   factory ModsCatalog.fromJson(String text) {
     final root = (json.decode(text) as Map).cast<String, dynamic>();
     final ui = root['mod_manager_ui'];
@@ -341,6 +345,25 @@ class ModsCatalog {
     final data = await (bundle ?? rootBundle).load(assetPath);
     return ModsCatalog.fromJson(utf8.decode(data.buffer.asUint8List()));
   }
+}
+
+/// The camera the Mods tab is for: a body (Sony's model code) and, when it
+/// is known, its build ("8.2.5.7").
+class ModsChoice {
+  const ModsChoice(this.model, [this.build]);
+
+  final String model;
+  final String? build;
+
+  @override
+  bool operator ==(Object other) =>
+      other is ModsChoice && other.model == model && other.build == build;
+
+  @override
+  int get hashCode => Object.hash(model, build);
+
+  @override
+  String toString() => build == null ? model : '$model $build';
 }
 
 /// Where the camera stands for mods, in the terms of the Mod Manager's

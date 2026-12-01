@@ -305,6 +305,7 @@ class TestSmodParser(unittest.TestCase):
             PROJECT_ROOT / "mods/rear_lcd_60fps/RearLcd60fps.mod",
             PROJECT_ROOT / "mods/ilce_6400a/PhotonBin6MP.mod",
             PROJECT_ROOT / "mods/ilce_6400a/RearLcd60fps.mod",
+            PROJECT_ROOT / "mods/wifisync/WiFiSync.mod",
         ]
         for path in shipped:
             info = parse_smod(path.read_bytes(), filename=path.name)
@@ -1161,6 +1162,7 @@ class TestIlce6400aSupport(unittest.TestCase):
                 "arrivederci",
                 "open_gate_sensor",
                 "open_gate_32",
+                "wifisync",
                 "open_gate_5400_test",
                 "photon_bin_6mp",
                 "rcraw_enable_test",
@@ -1395,6 +1397,37 @@ class TestRearLcd60fpsMod(unittest.TestCase):
         run_suite(mod_6400, "ilce_6400", bias_backup=0x00300000, bias_view=-0x00400000)
         run_suite(mod_6400a, "ilce_6400a", bias_backup=0, bias_view=0)
         run_suite(mod_6400a, "ilce_6400a", bias_backup=0x00300000, bias_view=-0x00400000)
+
+
+class TestWiFiSyncMod(unittest.TestCase):
+    """WiFiSync ships like the other mods: a committed package, listed on both catalog targets."""
+
+    def test_one_package_listed_on_both_targets(self):
+        path = PROJECT_ROOT / "mods" / "wifisync" / "WiFiSync.mod"
+        info = parse_smod(path.read_bytes(), filename="WiFiSync.mod")
+        self.assertEqual(info.version, 2)
+        self.assertEqual(info.name, "WiFiSync")
+        self.assertEqual(info.hook_count, 0)  # the mod writes its capture hook itself at ON
+        self.assertTrue(info.has_reloc)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            for target_id in ("ilce_6400", "ilce_6400a"):
+                cat = build_catalog(root=PROJECT_ROOT, data_dir=Path(tmp) / target_id, target_id=target_id)
+                mod = next(m for m in cat["runtime_mods"] if m["id"] == "wifisync")
+                self.assertTrue(mod["available"], target_id)
+                self.assertEqual(Path(mod["path"]).name, "WiFiSync.mod")
+                self.assertEqual(mod["smod"]["name"], "WiFiSync")
+                self.assertEqual(mod["persistence"], "ram_only")
+                # Run on one camera without a verification record: "usable", off by default,
+                # so not in Guided Setup's Recommended preset (app.js presetMods() takes
+                # status "verified" with default_enabled).
+                self.assertEqual(mod["status"], "usable")
+                self.assertFalse(mod["default_enabled"])
+                self.assertTrue(mod["requires_ack"])
+                self.assertIn("before power-off", mod["warning"])
+
+            with self.assertRaises(SmodError):
+                import_custom_mod_bytes("WiFiSync.mod", path.read_bytes(), Path(tmp) / "custom")
 
 
 def _install_fake_pmca_modules() -> dict[str, object]:

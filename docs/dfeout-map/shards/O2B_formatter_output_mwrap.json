@@ -40,8 +40,10 @@
         "E4003",
         "E4006"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "DECOMPILED",
+      "evidence": [
+        "E8102"
+      ]
     },
     {
       "page": "0xfc0a7000",
@@ -59,6 +61,260 @@
     }
   ],
   "registers": [
+    {
+      "address": "0xfc0a1500",
+      "offset": "0x500",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [
+        "0x00000000",
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a1508",
+      "offset": "0x508",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a1510",
+      "offset": "0x510",
+      "reads": 10,
+      "writes": 2,
+      "functions": 6,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a1514",
+      "offset": "0x514",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a1518",
+      "offset": "0x518",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a151c",
+      "offset": "0x51c",
+      "reads": 1,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a1520",
+      "offset": "0x520",
+      "reads": 4,
+      "writes": 3,
+      "functions": 3,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a1524",
+      "offset": "0x524",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a1528",
+      "offset": "0x528",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a152c",
+      "offset": "0x52c",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a2500",
+      "offset": "0x500",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [
+        "0x00000000",
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a2508",
+      "offset": "0x508",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a2510",
+      "offset": "0x510",
+      "reads": 10,
+      "writes": 2,
+      "functions": 6,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a2514",
+      "offset": "0x514",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a2518",
+      "offset": "0x518",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a251c",
+      "offset": "0x51c",
+      "reads": 1,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a2520",
+      "offset": "0x520",
+      "reads": 4,
+      "writes": 3,
+      "functions": 3,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a2524",
+      "offset": "0x524",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a2528",
+      "offset": "0x528",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0a252c",
+      "offset": "0x52c",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
     {
       "address": "0xfc0a7000",
       "offset": "0x000",
@@ -750,6 +1006,133 @@
       "evidence": [
         "E8100"
       ]
+    },
+    {
+      "address": "0xfc0ab500",
+      "offset": "0x500",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [
+        "0x00000000",
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0ab508",
+      "offset": "0x508",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0ab510",
+      "offset": "0x510",
+      "reads": 10,
+      "writes": 2,
+      "functions": 6,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0ab514",
+      "offset": "0x514",
+      "reads": 0,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [
+        "0x00000001"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0ab518",
+      "offset": "0x518",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0ab51c",
+      "offset": "0x51c",
+      "reads": 1,
+      "writes": 1,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0ab520",
+      "offset": "0x520",
+      "reads": 4,
+      "writes": 3,
+      "functions": 3,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0ab524",
+      "offset": "0x524",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0ab528",
+      "offset": "0x528",
+      "reads": 1,
+      "writes": 0,
+      "functions": 1,
+      "constant_values": [],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "address": "0xfc0ab52c",
+      "offset": "0x52c",
+      "reads": 0,
+      "writes": 2,
+      "functions": 2,
+      "constant_values": [
+        "0x00000000"
+      ],
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     }
   ],
   "functions": [
@@ -913,6 +1296,27 @@
       ]
     },
     {
+      "va": "0x637871d8",
+      "size": 0,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a1000",
+        "0xfc0a2000",
+        "0xfc0ab000"
+      ],
+      "reads": 6,
+      "writes": 3,
+      "bases": 0,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
       "va": "0x63787264",
       "size": 82,
       "origins": [
@@ -927,8 +1331,52 @@
       "bases": 1,
       "direct_callers": 1,
       "chain_roots": 0,
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "SPEC_READY",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "va": "0x637872b4",
+      "size": 0,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a1000",
+        "0xfc0a2000",
+        "0xfc0ab000"
+      ],
+      "reads": 9,
+      "writes": 0,
+      "bases": 0,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "va": "0x63787310",
+      "size": 1756,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a1000",
+        "0xfc0a2000",
+        "0xfc0ab000"
+      ],
+      "reads": 18,
+      "writes": 6,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     },
     {
       "va": "0x63cd7956",
@@ -1043,6 +1491,155 @@
       "evidence": [
         "E8100"
       ]
+    },
+    {
+      "va": "0x63cda932",
+      "size": 76,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a0000",
+        "0xfc0a1000",
+        "0xfc0a2000",
+        "0xfc0ab000"
+      ],
+      "reads": 0,
+      "writes": 6,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "va": "0x63cda97e",
+      "size": 20,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a1000",
+        "0xfc0a2000",
+        "0xfc0ab000"
+      ],
+      "reads": 3,
+      "writes": 0,
+      "bases": 0,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "va": "0x63cda992",
+      "size": 84,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a1000",
+        "0xfc0a2000",
+        "0xfc0ab000"
+      ],
+      "reads": 3,
+      "writes": 0,
+      "bases": 0,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "va": "0x63cda9e6",
+      "size": 42,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a1000",
+        "0xfc0a2000",
+        "0xfc0ab000"
+      ],
+      "reads": 0,
+      "writes": 3,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "va": "0x63cdaa10",
+      "size": 110,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a0000",
+        "0xfc0a1000",
+        "0xfc0a2000",
+        "0xfc0ab000"
+      ],
+      "reads": 6,
+      "writes": 10,
+      "bases": 0,
+      "direct_callers": 0,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "va": "0x63cdaae6",
+      "size": 50,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a1000",
+        "0xfc0a2000",
+        "0xfc0ab000"
+      ],
+      "reads": 6,
+      "writes": 9,
+      "bases": 0,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
+    },
+    {
+      "va": "0x63cdab18",
+      "size": 36,
+      "origins": [
+        "objbase-replay"
+      ],
+      "pages": [
+        "0xfc0a1000",
+        "0xfc0a2000",
+        "0xfc0ab000"
+      ],
+      "reads": 3,
+      "writes": 6,
+      "bases": 0,
+      "direct_callers": 1,
+      "chain_roots": 0,
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     }
   ],
   "strings": [
@@ -1104,8 +1701,10 @@
       "referencing_functions": [
         "0x637871da"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     },
     {
       "va": "0x63ef42e5",
@@ -1113,8 +1712,10 @@
       "referencing_functions": [
         "0x637872b6"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     },
     {
       "va": "0x63ef430a",
@@ -1122,15 +1723,19 @@
       "referencing_functions": [
         "0x637872b6"
       ],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     },
     {
       "va": "0x63ef4325",
       "keyword": "trssgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     },
     {
       "va": "0x63ef44bc",
@@ -1150,8 +1755,10 @@
       "va": "0x63ef4cca",
       "keyword": "trssgc",
       "referencing_functions": [],
-      "state": "UNMAPPED",
-      "evidence": []
+      "state": "LOCATED",
+      "evidence": [
+        "E8102"
+      ]
     }
   ]
 }

@@ -11,6 +11,9 @@ bytes and no string text.
   register scripts (`dfeout_objbase`, see the research map §2). Each accessor function
   lists its origins (`scan-deref`, `scan-base`, `avcam-mmio-ref`, `objbase-replay`,
   `objbase-script`).
+- **Register windows:** `dfeout_domains.REGISTER_WINDOWS` declares register blocks
+  smaller than a page that belong to one domain whatever their page (today the three
+  `TrsSgc` blocks, `O2B`). They are not target pages and do not count as pages.
 - **Rebuild (keeps existing states/evidence):**
   `python -m tools.research.dfeout_indexer build <av-cam.bin> --avcam-db artifacts/analysis/avcam-map/avcam_map.sqlite --out artifacts/analysis/dfeout-map --map-out docs/dfeout-map`
 - **Validate locally:** `python -m tools.research.dfeout_dashboard --check --out docs/dfeout-map`

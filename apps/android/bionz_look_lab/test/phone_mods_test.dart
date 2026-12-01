@@ -216,9 +216,17 @@ Finder _inSheet(String id, Finder matching) => find.descendant(
 );
 
 /// Opens a mod's sheet by tapping its row, and its Mod Manager fold.
+/// A mod's sheet: the arrow of a ready mod, the row of one not ready.
 Future<void> _openSheet(WidgetTester tester, String id) async {
-  await _tapKey(tester, 'mod-$id');
+  final info = find.byKey(ValueKey('modInfo-$id'));
+  await _tapKey(tester, info.evaluate().isEmpty ? 'mod-$id' : 'modInfo-$id');
   await _tapKey(tester, 'modMacFold');
+}
+
+/// The "How it works" sheet's technical details.
+Future<void> _openDetails(WidgetTester tester) async {
+  await _tapKey(tester, 'modsHelp');
+  await _tapKey(tester, 'modsTechDetails');
 }
 
 /// Closes a sheet or a dialog.
@@ -271,21 +279,40 @@ void main() {
       ];
       expect(files('8.2.5.7'), [
         'MenuTouchFull.mod',
+        'RearLcd60fps.mod',
         'OpenGateSensor.mod',
         'OpenGate32.mod',
+        'WiFiSync.mod',
       ]);
       expect(files('8.2.6.0'), [
         'MenuTouchFull.mod',
         'RearLcd60fps.mod',
+        'ModsTabLook.mod',
         'OpenGateSensor.mod',
         'OpenGate32.mod',
+        'WiFiSync.mod',
       ]);
+      // WiFiSync: one package for both builds, the file the repository commits.
+      expect(t.entry('wifisync')!.builds, ['8.2.5.7', '8.2.6.0']);
+      expect(
+        t.pin('wifisync', '8.2.5.7')!.sha256,
+        t.pin('wifisync', '8.2.6.0')!.sha256,
+      );
+      expect(
+        t.pin('wifisync', '8.2.5.7')!.source!.label,
+        'mods/wifisync/WiFiSync.mod @ 0c0248f5',
+      );
       // An unknown build: no file made for one build (controller ruling).
       expect(files('9.9.9.9'), isEmpty);
       expect(t.pin('menu_touch_full', null)!.available, isFalse);
       // Before a read, the screen shows the builds that have a file.
       expect(t.pin('rear_lcd_60fps', null, anyBuild: true)!.available, isTrue);
-      expect(t.entry('rear_lcd_60fps')!.builds, ['8.2.6.0']);
+      expect(t.entry('rear_lcd_60fps')!.builds, ['8.2.5.7', '8.2.6.0']);
+      // One file serves both builds (same offsets and code, checked offline).
+      expect(
+        t.pin('rear_lcd_60fps', '8.2.5.7')!.sha256,
+        t.pin('rear_lcd_60fps', '8.2.6.0')!.sha256,
+      );
       // Controller ruling: Arrivederci stays on the computer, on every target.
       for (final target in m.targets) {
         final arri = target.pin('arrivederci', target.builds.first)!;
@@ -308,9 +335,15 @@ void main() {
         v1.note,
         contains('Not run from the phone on an 8.2.6.0 camera yet'),
       );
-      final tabLook = t.pin('mods_tab_look', '8.2.6.0')!;
+      // ModsTabLook: the 8.2.6.0 file; the 8.2.5.7 port waits for a Mod Loader
+      // release that looks for its hook there.
+      expect(t.pin('mods_tab_look', '8.2.6.0')!.available, isTrue);
+      final tabLook = t.pin('mods_tab_look', '8.2.5.7')!;
       expect(tabLook.available, isFalse);
-      expect(tabLook.reason, contains('published'));
+      expect(
+        tabLook.reason,
+        contains('looks for its hook at the 8.2.6.0 address only'),
+      );
     });
 
     test('the ILCE-6400A has its catalog and no Mod Loader yet', () {
@@ -538,55 +571,48 @@ void main() {
       'lists what this build can install, says why not for the rest',
       (tester) async {
         await _open(tester);
-        // The phone's files, in the card's technical details.
-        await _tapKey(tester, 'modsTechDetails');
+        // The phone's files, in the technical details of "How it works".
+        await _openDetails(tester);
         expect(
           find.text('ILCE-6400 · firmware 2.00 · internal build 8.2.5.7'),
           findsOneWidget,
         );
+        await _dismiss(tester);
         // The Mac's default: the recommended touch mod on.
         expect(_ticked(tester, 'menu_touch_full'), isTrue);
-        // What the phone cannot install is folded, each with why.
-        expect(find.byKey(const ValueKey('mod-arrivederci')), findsNothing);
-        await _tapKey(tester, 'modsNotAvailable');
-        // Arrivederci: on the computer for now (it can leave a colour matrix
-        // in Backup.bin).
+        // What the phone cannot install is listed apart, each with why.
         expect(
           find.byKey(const ValueKey('phoneMod-arrivederci')),
           findsNothing,
         );
         expect(
-          _inRow('arrivederci', find.text('Computer only, for now')),
-          findsOneWidget,
-        );
-        expect(
           _inRow(
-            'rear_lcd_60fps',
-            find.text('Not available for your camera yet'),
-          ),
-          findsOneWidget,
-        );
-        // Its sheet says why in one sentence; the tools' own words folded.
-        await _openSheet(tester, 'rear_lcd_60fps');
-        expect(
-          _inSheet(
-            'rear_lcd_60fps',
+            'arrivederci',
             find.text(
-              "No file exists yet for your camera's version (firmware 2.00, "
-              'internal build 8.2.5.7).',
+              'Keeps a setting in the camera after it is switched off: not '
+              'offered on the phone yet.',
             ),
           ),
           findsOneWidget,
         );
         expect(
-          _inSheet(
-            'rear_lcd_60fps',
-            find.textContaining('No RearLcd60fps.mod is published'),
+          _inRow(
+            'mods_tab_look',
+            find.text(
+              'Exists for version 8.2.6.0, not yet for your version 8.2.5.7.',
+            ),
           ),
           findsOneWidget,
         );
+        // Its sheet says why first; the computer's own words folded.
+        await _openSheet(tester, 'mods_tab_look');
         expect(
-          _inSheet('rear_lcd_60fps', find.text('Phone app note')),
+          _inSheet(
+            'mods_tab_look',
+            find.text(
+              'Exists for version 8.2.6.0, not yet for your version 8.2.5.7.',
+            ),
+          ),
           findsOneWidget,
         );
         expect(
@@ -595,18 +621,18 @@ void main() {
           reason: 'nothing to tick',
         );
         await _dismiss(tester);
-        // An installable mod names the phone's file in its sheet.
+        // An installable mod: how it was tried on this build.
         await _openSheet(tester, 'open_gate_sensor');
         expect(
           _inSheet(
             'open_gate_sensor',
-            find.text('8.2.5.7 port, emulator only, repository f958fd4e'),
+            find.text('Experimental · Only tried in simulation'),
           ),
           findsOneWidget,
         );
         await _dismiss(tester);
         expect(_enabled(tester, 'installMods'), isTrue);
-        expect(find.text('Install 1 mod'), findsOneWidget);
+        expect(find.text('Install 1 mod on the A6400'), findsOneWidget);
       },
     );
 
@@ -619,59 +645,91 @@ void main() {
         find.byKey(const ValueKey('phoneMod-menu_touch_full')),
         findsNothing,
       );
-      expect(
-        _inRow(
-          'menu_touch_full',
-          find.text('Not available for your camera yet'),
-        ),
-        findsOneWidget,
-      );
       await _openSheet(tester, 'menu_touch_full');
       expect(
-        find.text(
-          "Install it from a computer for now: the phone can't install mods "
-          'on the ILCE-6400A yet.',
+        _inSheet(
+          'menu_touch_full',
+          find.text(
+            "The phone can't install mods on your A6400A yet. For now, use a "
+            'computer.',
+          ),
         ),
         findsOneWidget,
       );
       expect(
-        find.text('For ILCE-6400A, firmware 1.01. Up to 12 mods on at once.'),
+        find.text('For A6400A, firmware 1.01. Up to 12 mods on at once.'),
         findsOneWidget,
       );
       await _dismiss(tester);
-      expect(_enabled(tester, 'installMods'), isFalse);
-      expect(find.text('Install'), findsOneWidget);
+      expect(find.byKey(const ValueKey('installMods')), findsNothing);
     });
 
     testWidgets('build 8.2.6.0 read: its own files, RearLcd60fps too', (
       tester,
     ) async {
       await _open(tester, scan: _read(build: '8.2.6.0'));
-      await _tapKey(tester, 'modsTechDetails');
+      await _openDetails(tester);
       expect(find.text('8.2.6.0'), findsOneWidget);
       expect(
         find.text('ILCE-6400 · firmware 2.00 · internal build 8.2.6.0'),
         findsOneWidget,
       );
+      await _dismiss(tester);
       final rear = find.byKey(const ValueKey('phoneMod-rear_lcd_60fps'));
       await tester.ensureVisible(rear);
       expect(tester.widget<Checkbox>(rear).onChanged, isNotNull);
-      // Its only proof is "Unicorn Verified": tested in simulation only.
+      // Its only proof is "Unicorn Verified": tried in simulation only.
       expect(
-        _inRow('rear_lcd_60fps', find.text('Only tested in simulation')),
+        _inRow('rear_lcd_60fps', find.text('Only tried in simulation')),
         findsOneWidget,
       );
       await _tapKey(tester, 'phoneMod-rear_lcd_60fps');
-      expect(find.text('Install 2 mods'), findsOneWidget);
-      // The Mac's SMOD v1 touch mod, with the phone's own note.
-      await _openSheet(tester, 'menu_touch_full');
+      expect(find.text('Install 2 mods on the A6400'), findsOneWidget);
+      // The Mac's touch mod: run on a real camera from the computer.
+      expect(
+        _inRow('menu_touch_full', find.text('Tried on a real A6400')),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('WiFiSync on build 8.2.5.7: tried on a real camera', (
+      tester,
+    ) async {
+      await _open(tester, scan: _read(build: '8.2.5.7'));
+      final row = find.byKey(const ValueKey('phoneMod-wifisync'));
+      await tester.ensureVisible(row);
+      expect(tester.widget<Checkbox>(row).onChanged, isNotNull);
+      expect(
+        _inRow('wifisync', find.text('Photos to your phone over Wi-Fi')),
+        findsOneWidget,
+      );
+      expect(
+        _inRow('wifisync', find.text('Tried on a real A6400')),
+        findsOneWidget,
+      );
+      await _openSheet(tester, 'wifisync');
       expect(
         _inSheet(
-          'menu_touch_full',
-          find.textContaining(
-            'Not run from the phone on an 8.2.6.0 camera yet',
+          'wifisync',
+          find.text(
+            'Sends your photos to the phone over Wi-Fi. The camera '
+            'makes its own Wi-Fi network and the phone picks up new photos '
+            'in the background.',
           ),
         ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('WiFiSync on build 8.2.6.0: tried in simulation only', (
+      tester,
+    ) async {
+      await _open(tester, scan: _read(build: '8.2.6.0'));
+      final row = find.byKey(const ValueKey('phoneMod-wifisync'));
+      await tester.ensureVisible(row);
+      expect(tester.widget<Checkbox>(row).onChanged, isNotNull);
+      expect(
+        _inRow('wifisync', find.text('Only tried in simulation')),
         findsOneWidget,
       );
     });
@@ -682,18 +740,20 @@ void main() {
         find.byKey(const ValueKey('phoneMod-menu_touch_full')),
         findsNothing,
       );
-      // Nothing installable: the others are shown open.
       await _openSheet(tester, 'menu_touch_full');
       expect(
-        find.text(
-          "The phone could not tell your camera's internal build, so it "
-          'sends no file made for one version.',
+        _inSheet(
+          'menu_touch_full',
+          find.text(
+            "Made for version 8.2.5.7, 8.2.6.0: the phone didn't recognize "
+            "your camera's version.",
+          ),
         ),
         findsOneWidget,
       );
       await _dismiss(tester);
-      expect(_enabled(tester, 'installMods'), isFalse);
-      await _tapKey(tester, 'modsTechDetails');
+      expect(find.byKey(const ValueKey('installMods')), findsNothing);
+      await _openDetails(tester);
       expect(find.text('Unknown (61e41f02)'), findsOneWidget);
     });
 
@@ -751,7 +811,7 @@ void main() {
         // The staged mod starts ticked; the owner unticks it and ticks another.
         await _tapKey(tester, 'phoneMod-open_gate_sensor');
         await _tapKey(tester, 'phoneMod-open_gate_32');
-        expect(find.text('Install 2 mods'), findsOneWidget);
+        expect(find.text('Install 2 mods on the A6400'), findsOneWidget);
         final scansBefore = camera.scans;
 
         await _tapKey(tester, 'installMods');
@@ -792,7 +852,7 @@ void main() {
         expect(find.text('Read before you continue'), findsOneWidget);
         expect(
           find.text(
-            'Open Gate video, 3:2: Only tested in simulation so far. Check '
+            'Open Gate video, 3:2: Only tried in simulation so far. Check '
             'step 1 first. Only one Open Gate mod at a time.',
           ),
           findsOneWidget,
@@ -894,7 +954,7 @@ void main() {
       );
       await _installThrough(tester);
       await _tapKey(tester, 'phoneModsClose');
-      await _tapKey(tester, 'modsTechDetails');
+      await _openDetails(tester);
       await _tapKey(tester, 'modsRawLog');
       expect(
         find.byWidgetPredicate(
@@ -1018,9 +1078,9 @@ void main() {
       expect(_enabled(tester, 'installMods'), isFalse);
       expect(
         _barNote(tester),
-        'The phone could not confirm this is a ILCE-6400 with firmware 2.00, '
-        "so it won't write anything. Unplug the camera, plug it back in, and "
-        'check it again.',
+        'The phone could not confirm this camera is the A6400 with firmware '
+        "2.00, so it won't write anything. Unplug the camera, plug it back "
+        'in, and check it again.',
       );
     });
 
@@ -1040,7 +1100,7 @@ void main() {
       await _tapKey(tester, 'installMods');
       expect(find.text("Can't install right now"), findsOneWidget);
       expect(
-        find.textContaining('could not confirm this is a ILCE-6400'),
+        find.textContaining('could not confirm this camera is the A6400'),
         findsOneWidget,
       );
       expect(find.text('Nothing was written to the camera.'), findsOneWidget);
@@ -1161,7 +1221,6 @@ void main() {
           error: "Mod filename 'Foo.MOD' must be ASCII alphanumeric/._- and end with .mod",
           errorCode: 'name',
         );
-        await _tapKey(tester, 'ownModsFold');
         await _tapKey(tester, 'addCustomMod');
         expect(
           find.text(
@@ -1184,13 +1243,13 @@ void main() {
         expect(find.text('Not from the official release'), findsOneWidget);
         expect(find.text('Your file · 1 KB'), findsOneWidget);
         expect(_ticked(tester, 'custom:WiFiSyncTest.mod'), isTrue);
-        expect(find.text('Install 2 mods'), findsOneWidget);
+        expect(find.text('Install 2 mods on the A6400'), findsOneWidget);
         await _tapKey(tester, 'removeCustom-custom:WiFiSyncTest.mod');
         expect(
           find.byKey(const ValueKey('phoneMod-custom:WiFiSyncTest.mod')),
           findsNothing,
         );
-        expect(find.text('Install 1 mod'), findsOneWidget);
+        expect(find.text('Install 1 mod on the A6400'), findsOneWidget);
       },
     );
 

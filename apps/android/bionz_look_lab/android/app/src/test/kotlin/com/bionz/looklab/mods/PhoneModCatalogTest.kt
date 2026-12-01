@@ -50,18 +50,28 @@ class PhoneModCatalogTest {
         assertEquals("ilce_6400", catalog.catalogTargetId)
         assertEquals("ILCE-6400" to "8.2.5.7", catalog.model to catalog.build)
         assertEquals(
-            listOf("menu_touch_full", "arrivederci", "rear_lcd_60fps", "mods_tab_look", "open_gate_sensor", "open_gate_32"),
+            listOf("menu_touch_full", "arrivederci", "rear_lcd_60fps", "mods_tab_look", "open_gate_sensor", "open_gate_32", "wifisync"),
             catalog.mods.map { it.id },
         )
-        assertEquals(setOf("menu_touch_full", "open_gate_sensor", "open_gate_32"), catalog.mods.filter { it.available }.map { it.id }.toSet())
+        assertEquals(
+            setOf("menu_touch_full", "rear_lcd_60fps", "open_gate_sensor", "open_gate_32", "wifisync"),
+            catalog.mods.filter { it.available }.map { it.id }.toSet(),
+        )
+        // RearLcd60fps: the 8.2.6.0 file, its hook and calls checked on 8.2.5.7 (same offsets and code).
+        assertEquals(
+            Artifact("ilce_6400-8.2.5.7/RearLcd60fps.mod", 768, "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"),
+            catalog.byId("rear_lcd_60fps")!!.artifact,
+        )
         // The touch mod is the loader release's own file.
         val touch = catalog.byId("menu_touch_full")!!.artifact!!
         assertEquals("ilce_6400-8.2.5.7/MenuTouchFull.mod", touch.name)
         assertEquals(ReleaseBuild5.TOUCH_MOD.size to ReleaseBuild5.TOUCH_MOD.sha256, touch.size to touch.sha256)
         for (m in catalog.mods.filter { !it.available }) {
             assertNull(m.artifact)
-            assertTrue(m.id, m.reason!!.contains("published") || m.reason!!.startsWith("Computer only for now"))
+            assertTrue(m.id, m.id == "mods_tab_look" || m.reason!!.startsWith("Computer only for now"))
         }
+        // ModsTabLook's 8.2.5.7 port waits for a Mod Loader release that looks for its hook there.
+        assertTrue(catalog.byId("mods_tab_look")!!.reason!!.contains("looks for its hook at the 8.2.6.0 address only"))
         // Controller ruling: Arrivederci stays on the computer (it can leave a colour matrix in Backup.bin).
         assertTrue(catalog.byId("arrivederci")!!.reason!!.startsWith("Computer only for now"))
         assertEquals("ILCE-6400 firmware 2.00, build 8.2.5.7", catalog.cameraWords)
@@ -71,13 +81,33 @@ class PhoneModCatalogTest {
     fun build8260GetsTheFilesTheModManagerBundles() {
         val c = a6400.catalog("8.2.6.0")
         assertEquals("8.2.6.0", c.build)
-        assertEquals(setOf("menu_touch_full", "rear_lcd_60fps", "open_gate_sensor", "open_gate_32"), c.mods.filter { it.available }.map { it.id }.toSet())
+        assertEquals(
+            setOf("menu_touch_full", "rear_lcd_60fps", "mods_tab_look", "open_gate_sensor", "open_gate_32", "wifisync"),
+            c.mods.filter { it.available }.map { it.id }.toSet(),
+        )
         assertEquals(
             Artifact("ilce_6400-8.2.6.0/RearLcd60fps.mod", 768, "7767a887ffed98217d99fe7a6b7701a7e33bca2c299e7b2109c312700d3eb2af"),
             c.byId("rear_lcd_60fps")!!.artifact,
         )
         assertFalse(c.byId("arrivederci")!!.available)
-        assertFalse(c.byId("mods_tab_look")!!.available)
+        assertEquals(
+            Artifact("ilce_6400-8.2.6.0/ModsTabLook.mod", 2000, "07a684c6c29e08b4001708b92cc10c4847a05ec8247f60859de5e8b110e05f15"),
+            c.byId("mods_tab_look")!!.artifact,
+        )
+    }
+
+    @Test
+    fun wifiSyncIsOneFileForEveryTargetAndBuild() {
+        val sha = "3d9e46b30c22ce664116b8aed41f9d51c38523173784fd2b1e06237a6175075d"
+        assertEquals(
+            listOf(
+                Artifact("ilce_6400-8.2.5.7/WiFiSync.mod", 72452, sha),
+                Artifact("ilce_6400-8.2.6.0/WiFiSync.mod", 72452, sha),
+                Artifact("ilce_6400a/WiFiSync.mod", 72452, sha),
+            ),
+            listOf(catalog, a6400.catalog("8.2.6.0"), library.target("ilce_6400a")!!.catalog())
+                .map { it.byId("wifisync")!!.artifact },
+        )
     }
 
     @Test

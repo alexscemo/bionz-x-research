@@ -2,8 +2,12 @@ import 'package:flutter/painting.dart';
 
 import '../l10n/l10n.dart';
 import '../models/mods_models.dart';
+import '../models/mods_trials.dart';
 import '../models/phone_mods.dart';
+import '../onboarding/camera_catalog.dart';
 import 'tokens.dart';
+
+export '../models/mods_trials.dart' show testedInSimulationOnly;
 
 /// Where the camera stands for mods, as the camera card says it.
 enum ModsPhase {
@@ -75,17 +79,19 @@ class ModsErrorFacts {
   final String firmware;
 }
 
-/// "Testé seulement en simulation" is never invented: the catalog says it
-/// (QEMU, Unicorn, "Emulator-verified" in its compatibility or warning) or
-/// the phone's own file does ("emulator only").
-bool testedInSimulationOnly(CatalogMod mod, {PhoneModPin? pin}) {
-  final emulator = RegExp('qemu|unicorn|emulator', caseSensitive: false);
-  bool says(String? text) => text != null && emulator.hasMatch(text);
-  return says(mod.targetNote) ||
-      says(mod.warning) ||
-      says(pin?.version) ||
-      says(pin?.note);
+/// The name a person knows a body by, as the Mods tab writes it: "A6400"
+/// for the ILCE-6400 (its short name, capitalised), the model code for a
+/// body without one.
+String modsCameraName(String model) {
+  final nick = CameraCatalog.byCode(model)?.nickname;
+  if (nick == null || nick.isEmpty) return model;
+  return nick[0].toUpperCase() + nick.substring(1);
 }
+
+/// "yes" when a French article before [name] is elided ("l'A6400"), for
+/// the "vowel" select of the Mods texts; "other" otherwise ("le ZV-E10").
+String vowelOf(String name) =>
+    RegExp(r'^[AEIOUYÀÂÉÈÊÎÔÛaeiouy]').hasMatch(name) ? 'yes' : 'other';
 
 /// The ILCE-6400A's developer tests, folded in their own group.
 const Set<String> devTestModIds = {
@@ -99,7 +105,7 @@ const Set<String> devTestModIds = {
 /// Mods tab words that depend on catalog or camera values.
 extension ModsText on AppLocalizations {
   String modsHeadline(ModsPhase phase, String? model, {String? stage}) {
-    final m = model ?? modsUnknownModel;
+    final m = model == null ? modsUnknownModel : modsCameraName(model);
     return switch (phase) {
       ModsPhase.checking => modsChecking,
       ModsPhase.unavailable => modsStateUnavailable,
@@ -177,11 +183,6 @@ extension ModsText on AppLocalizations {
     ModLoaderState.none => modsValueStopped,
   };
 
-  String persistenceBadge(ModPersistence p) => switch (p) {
-    ModPersistence.ramOnly => modsBadgeMemory,
-    ModPersistence.permanent => modsBadgePermanent,
-  };
-
   /// A mod's plain title; null for one without (a newer catalog mod): the
   /// Mod Manager's title is shown instead.
   String? modTitle(String id) => switch (id) {
@@ -191,6 +192,7 @@ extension ModsText on AppLocalizations {
     'mods_tab_look' => modTitleModsTabLook,
     'open_gate_sensor' => modTitleOpenGateSensor,
     'open_gate_32' => modTitleOpenGate32,
+    'wifisync' => modTitleWifiSync,
     'open_gate_5400_test' => modTitleOpenGate5400Test,
     'rcraw_enable_test' => modTitleRcrawEnableTest,
     'rcraw_w2_probe' => modTitleRcrawW2Probe,
@@ -208,6 +210,7 @@ extension ModsText on AppLocalizations {
     'mods_tab_look' => modPlainModsTabLook,
     'open_gate_sensor' => modPlainOpenGateSensor,
     'open_gate_32' => modPlainOpenGate32,
+    'wifisync' => modPlainWifiSync,
     'open_gate_5400_test' => modPlainOpenGate5400Test,
     'rcraw_enable_test' => modPlainRcrawEnableTest,
     'rcraw_w2_probe' => modPlainRcrawW2Probe,
@@ -221,6 +224,7 @@ extension ModsText on AppLocalizations {
     'arrivederci' => modWarnArrivederci,
     'open_gate_sensor' => modWarnOpenGateSensor,
     'open_gate_32' => modWarnOpenGate32,
+    'wifisync' => modWarnWifiSync,
     _ => null,
   };
 
@@ -240,27 +244,6 @@ extension ModsText on AppLocalizations {
   /// the plain "good to know", else the Mod Manager's own (translated).
   String? modShortWarning(CatalogMod m) =>
       modWarning(m.id) ?? modKnow(m.id) ?? m.warningIn(localeName);
-
-  String? tweakTitle(String id) => switch (id) {
-    'recLimit' => tweakTitleRecLimit,
-    'recLimit4k' => tweakTitleRecLimit4k,
-    'language' => tweakTitleLanguage,
-    'palNtscSelector' => tweakTitlePalNtscSelector,
-    _ => null,
-  };
-
-  String? tweakPlain(String id) => switch (id) {
-    'recLimit' => tweakPlainRecLimit,
-    'recLimit4k' => tweakPlainRecLimit4k,
-    'language' => tweakPlainLanguage,
-    'palNtscSelector' => tweakPlainPalNtsc,
-    _ => null,
-  };
-
-  String? tweakKnow(String id) => switch (id) {
-    'recLimit4k' => tweakKnowRecLimit4k,
-    _ => null,
-  };
 
   /// How well a mod is tested, in human words, from the catalog's status
   /// and [testedInSimulationOnly] (which wins over "Works, less tested").
@@ -285,6 +268,14 @@ extension ModsText on AppLocalizations {
     };
   }
 
+  /// A row's test line for [trial] on a [model] (its display name); null
+  /// when nothing says how it was tried.
+  String? modTrialLine(ModTrial? trial, String model) => switch (trial) {
+    ModTrial.camera => modsTriedReal(model),
+    ModTrial.simulation => modsTriedSimulation,
+    null => null,
+  };
+
   /// The plain sentence of a refusal or a failure, chosen by the native
   /// side's stable code (ModsErrors.kt); the raw text stays folded.
   String modsErrorText(String code, ModsErrorFacts f) => switch (code) {
@@ -292,7 +283,7 @@ extension ModsText on AppLocalizations {
     'not_ready' => modsErrNotReady,
     'busy' => modsErrBusy,
     'no_loader' => modsErrNoLoader,
-    'loader_not_published' => phoneModsNoLoader(f.model),
+    'loader_not_published' => phoneModsNoLoader(modsCameraName(f.model)),
     'plan_not_shown' => modsErrPlanNotShown,
     'other_camera' => modsErrOtherCamera,
     'card_mounted' => modsErrCardMounted,
@@ -302,7 +293,10 @@ extension ModsText on AppLocalizations {
     'unplugged' => modsErrUnplugged(f.wrote ? 'yes' : 'no'),
     'camera_changed' => modsErrCameraChanged,
     'needs_computer' => modsErrNeedsComputer,
-    'identity' => phoneModsIdentityUnconfirmed(f.model, f.firmware),
+    'identity' => phoneModsIdentityUnconfirmed(
+      modsCameraName(f.model),
+      f.firmware,
+    ),
     'no_room' => modsErrNoRoom,
     'memory_full' => modsErrMemoryFull,
     'not_ram' => modsErrNotRam(f.wrote ? 'yes' : 'no'),

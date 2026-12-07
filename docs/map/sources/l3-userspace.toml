@@ -42,6 +42,7 @@ records = [
   "E2753",
   "E2754",
   "E2755",
+  "E2771",
   "E8501",
   "E8502",
   "E8503",
@@ -1398,3 +1399,10 @@ entities = ["lib.viewunified2"]
 status = "verified-offline"
 text = "Shard V2C (`docs/viewunified2-map/shards/V2C_still_drive_wb_iso.json`) reads eight viewUnified2.so still/drive/WB/ISO exports in full from the updater 2.00 image (`1e2867b6...`, 11,530,552 B, load base 0) and moves them `UNMAPPED -> DECOMPILED` (E9560): `CmnViewIsoDataMgr::isMfNR` 0x002c65b4 (18 B), `CmnViewStillAFSlectionStateMgr::setStateAFSelection` 0x003f50c8 (14 B), `setStateNormal` 0x003f50d6 (14 B), `isStateAFSelection` 0x003f5118 (20 B), `CmnViewBigModelUtil::isSimultaneousStillOn` 0x00419540 (40 B), `CmnViewIsoUtil::isAutoAct` 0x00438f40 (22 B), `CmnForUseMultipleViewStatus::getStillShootingStatus` 0x00411c4c (24 B) and `setViewIntervalShoot` 0x004120fc (24 B), 176 B total; all eight are Thumb (`dynsym` `st_value` odd) and decode exactly to their `dynsym` size. The shard function block moves `unmapped 57 -> 49`, `decompiled 0 -> 8`; V2C maturity 0.00 -> 7.87 % and overall 6.74 -> 6.79 %. No tag, ABI item, import or function outside V2C moves, and nothing is `SPEC_READY`: no original byte was executed."
 evidence = ["E9560:viewunified2"]
+
+[[claim]]
+id = "C8589"
+entities = ["lib.libmpr"]
+status = "verified-offline"
+text = "Shard M2B (`docs/libmpr-map/shards/M2B_xavcs_mp4_muxer.json`) promotes three exports `LOCATED -> SPEC_READY` via 0-stub linked Unicorn replay of captured ILCE-6400 `libmpr.so` (`bb31351c...`) against `libc-2.11.2.so` (`2b294f4c...`) and `libpthread-2.11.2.so` (`1b7d3584...`) with ARM kuser helpers (`E2771`): `DubPlayRecToMp4::GetFilterConfigParam` (`0x00384fdd` captured / `0x00386404` updater, 56 B -> `FltConfig::GetFilterConfigParam` `0x00374c04` + `libc!memset`, populating the 36-byte `FltConfig::MovieWrite` struct from `0x009adf04` + `0x00c0a58c`), `MsmAvi::SetXavcTvSystem` (`0x00897ae9` / `0x008a6f68`, 32 B, mutex-locked write to `this+0x60`), and `MsmAvi::SetMp4TvSystem` (`0x00897b29` / `0x008a6fa8`, 32 B, mutex-locked write to `this+0x58`). M2B functions move `located 5 -> 2`, `spec_ready 4 -> 7`; overall `libmpr.so` maturity `30.91 -> 30.92 %`."
+evidence = ["E2771"]
